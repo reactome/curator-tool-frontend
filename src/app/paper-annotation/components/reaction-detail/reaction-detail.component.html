@@ -64,7 +64,7 @@
   <section class="existing" *ngFor="let m of myMatches">
     <mat-icon>content_copy</mat-icon>
     <div>
-      <strong>{{ m.level === 'same' ? 'Reactome appears to have this reaction already' : 'Similar to an existing reaction' }}:</strong>
+      <strong>{{ m.level === 'same' ? 'Reactome appears to have this reaction already' : 'Similar to an existing reaction' }}: </strong>
       <app-db-instance-link [dbId]="m.db_id" [name]="m.display_name"></app-db-instance-link>
       <span class="stid" *ngIf="m.st_id">{{ m.st_id }}</span>
       <span class="why">{{ m.reasons.join(' · ') }}</span>
