@@ -1,6 +1,13 @@
+### Build on December 1, 2026
+
+- Fixed: a pathway diagram could be uploaded with leftovers from editing mode, the extra label of a compartment and the points used to bend lines. It happened when the diagram shown had come back from **Undo**, from a backup, or from another tab. The server then lost most of the inputs of the affected reactions and gave compartments the size of their label. These leftovers are now removed whenever a diagram is shown and again before every upload. If a diagram you uploaded since November 23 now has reactions missing inputs or compartments that shrank, open it, fix it, and upload it again. The WNT diagram (3858498) was affected this way.
+- Fixed: the buttons in the header of the attribute table (sort by name, show edited attributes, show attributes that differ) could get out of step with the mouse, showing when the pointer was elsewhere and disappearing when you went to click them. They now show whenever the pointer is over the header row.
+- Changed: in **Paper2Path**, the compartment label of a set member now says, when you point at it, that the member is placed where the set is, since a set's members share its compartment.
+
 ### Build on November 24, 2026
 
 - Changed: **merge with database copy** has been replaced by the comparison's own `undo` (**reset to the db value**) button. When someone commits an instance after you started editing it, compare it with the database copy. A note above the table says your copy is out of sync. `modified` and `modifiedList` now show a lock in the comparison: click the lock to unlock them, then click `undo` to take the database value, and your copy can be committed again. `modified` and `modifiedList` are unlocked and reset together, so `modified` always stays the last entry of `modifiedList`. Every other attribute that cannot be edited by hand has its own lock, so you no longer have to take all or none of them from the database. Attributes that someone else changed and you did not touch are marked *changed in database*, and they now have an `undo` button too, so you can keep the other person's change instead of overwriting it. The **Take** column, **Apply Merge**, and the `merge` button beside **Database Value** are gone.
+- Fixed: in a pathway diagram, dragging several selected objects together could throw a compartment far out of the diagram, where even zooming out would not find it. It happened when one of the selected objects was a compartment, as it is right after **Insert Compartment** (both of its outlines stay selected until you click elsewhere). A compartment in the selection now moves with the other objects by the same distance. Dragging a selection also now adds one undo step instead of one per selected object, so a single **Undo** puts everything back. If a compartment disappeared this way, use **Undo**, or reload the diagram without uploading it.
 
 ### Build on November 23, 2026
 
@@ -11,10 +18,6 @@
 ### Build on November 20, 2026
 
 - Changed: **merge with database copy** now happens in the database comparison, not in a separate window. The `merge` button in **Updated Instances**, and a commit refused with "Instance has been updated elsewhere", open the instance with the comparison on and only the attributes that differ listed. Your value and the database value are shown as they are in the comparison, with complexes and reactions as links and stoichiometry shown as counts. A **Take** column between them sets which value each attribute keeps, the kept side is tinted green, and **Apply Merge** and **Cancel** are above the table. The instance editor has a `merge` button of its own, and pressing **Upload** in the editor on an instance that changed in the database opens the merge too. After **Apply Merge** the comparison stays open, showing what is left to commit. If your copy is edited somewhere else while the merge is open, **Apply Merge** shows you the new values first instead of overwriting the edit.
-
-### Build on November 24, 2026
-
-- Fixed: in a pathway diagram, dragging several selected objects together could throw a compartment far out of the diagram, where even zooming out would not find it. It happened when one of the selected objects was a compartment, as it is right after **Insert Compartment** (both of its outlines stay selected until you click elsewhere). A compartment in the selection now moves with the other objects by the same distance. Dragging a selection also now adds one undo step instead of one per selected object, so a single **Undo** puts everything back. If a compartment disappeared this way, use **Undo**, or reload the diagram without uploading it.
 
 ### Build on November 16, 2026
 
