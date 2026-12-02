@@ -1,3 +1,4 @@
+import { AnnotationActivityService } from '../../services/annotation-activity.service';
 import { Location } from '@angular/common';
 import { fakeAsync, tick, discardPeriodicTasks } from '@angular/core/testing';
 import { MatDialog } from '@angular/material/dialog';
@@ -70,7 +71,7 @@ describe('WorkspaceComponent', () => {
     const route = { paramMap: of(convertToParamMap({ id: 's1' })) } as unknown as ActivatedRoute;
     references = jasmine.createSpyObj('ReferencePreparer', ['prepare']);
     references.prepare.and.callFake((e: any) => of({ exported: e, report: noReferences }));
-    component = new WorkspaceComponent(api, route, location, dialog, snack, userInstances, references);
+    component = new WorkspaceComponent(api, route, location, dialog, snack, userInstances, references, new AnnotationActivityService());
     localStorage.removeItem(LOADED_SESSION_KEY);
     localStorage.removeItem(LOADED_DB_IDS_KEY);
   };
@@ -265,6 +266,26 @@ describe('WorkspaceComponent', () => {
     component.reload();
     tick(0);
     expect(component.selectedKey).toBe('r0');
+    component.ngOnDestroy();
+    discardPeriodicTasks();
+  }));
+
+  it('counts its re-read as page activity, so decisions wait until the page shows the new state', fakeAsync(() => {
+    make();
+    component.ngOnInit();
+    tick(0);
+    const reply = new Subject<any>();
+    api.session.and.returnValue(reply);
+    component.reload();
+    expect(component.activity.busy).toBeTrue();
+    reply.next(session('ready'));
+    reply.complete();
+    tick(0);
+    expect(component.activity.busy).toBeFalse();
+    api.session.and.returnValue(throwError(() => new LlmApiError(500, 'down')));
+    component.reload();
+    tick(0);
+    expect(component.activity.busy).toBeFalse();              // a failed re-read does not leave the page waiting
     component.ngOnDestroy();
     discardPeriodicTasks();
   }));
@@ -495,7 +516,7 @@ describe('WorkspaceComponent', () => {
       component.setChecked('r1', true);
       component.ngOnDestroy(); discardPeriodicTasks();
       const again = new WorkspaceComponent(api, { paramMap: of(convertToParamMap({ id: 's1' })) } as unknown as ActivatedRoute,
-                                           location, dialog, snack, userInstances, references);
+                                           location, dialog, snack, userInstances, references, new AnnotationActivityService());
       again.ngOnInit(); tick(0);
       expect(again.isChecked('r1')).toBeTrue();
       expect(again.checkedCount).toBe(1);
@@ -616,7 +637,7 @@ describe('WorkspaceComponent', () => {
     it('starts at the default width, or at the width the curator left it', () => {
       make();
       expect(component.detailWidth).toBe(WorkspaceComponent.DEFAULT_DETAIL_WIDTH);
-      const again = () => new WorkspaceComponent(api, {} as ActivatedRoute, location, dialog, snack, userInstances, references).detailWidth;
+      const again = () => new WorkspaceComponent(api, {} as ActivatedRoute, location, dialog, snack, userInstances, references, new AnnotationActivityService()).detailWidth;
       localStorage.setItem(WorkspaceComponent.DETAIL_WIDTH_KEY, '520');
       expect(again()).toBe(520);
       localStorage.setItem(WorkspaceComponent.DETAIL_WIDTH_KEY, 'junk');

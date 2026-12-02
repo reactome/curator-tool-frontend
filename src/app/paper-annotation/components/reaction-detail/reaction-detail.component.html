@@ -23,13 +23,13 @@
       <!-- Asking keeps the layout still: the button keeps its place (hidden) and Cancel takes exactly that place, so a
            click that does not move the mouse cancels; Remove opens to its left. -->
       <span class="remove-slot">
-        <button mat-stroked-button color="warn" class="remove" [class.asking]="confirmRemove" [disabled]="qaBusy || removing"
+        <button mat-stroked-button color="warn" class="remove" [class.asking]="confirmRemove" [disabled]="qaBusy || activity.busy"
                 (click)="askRemove()" matTooltip="Take this reaction out of the annotation">
           <mat-icon>delete</mat-icon> Remove this reaction</button>
         <ng-container *ngIf="confirmRemove">
           <span class="confirm-remove" role="alertdialog" aria-label="Confirm removing the reaction">
             <span>Remove {{ reactionKey }}, with its issues and suggested fixes?</span>
-            <button mat-flat-button color="warn" class="confirm" [disabled]="removing" (click)="remove()">Remove</button>
+            <button mat-flat-button color="warn" class="confirm" [disabled]="activity.busy" (click)="remove()">Remove</button>
           </span>
           <button mat-stroked-button class="cancel" #cancelRemoveButton [disabled]="removing" (click)="confirmRemove = false"
                   (keydown.escape)="confirmRemove = false">Cancel: keep it</button>
@@ -55,9 +55,9 @@
       <div class="why lookalike" *ngFor="let r of lookalikes"><mat-icon inline>content_copy</mat-icon> {{ r.message }}</div>
     </div>
     <div class="decide">
-      <button mat-flat-button color="warn" [disabled]="deciding || removing" (click)="removeFromDecision()"
+      <button mat-flat-button color="warn" [disabled]="activity.busy" (click)="removeFromDecision()"
               matTooltip="Take it out of the annotation (out of the pathway and the order of reactions too)">Remove</button>
-      <button mat-stroked-button [disabled]="deciding || removing" (click)="keep()">Keep</button>
+      <button mat-stroked-button [disabled]="activity.busy" (click)="keep()">Keep</button>
     </div>
   </section>
 

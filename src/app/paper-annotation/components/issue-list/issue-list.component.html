@@ -20,11 +20,11 @@
         </div>
         <div class="actions">
           <ng-container *ngIf="i.status === 'open'; else reopen">
-            <button mat-button [disabled]="busy.has(i.id)" (click)="setStatus(i, 'resolved')">Resolve</button>
-            <button mat-button [disabled]="busy.has(i.id)" (click)="setStatus(i, 'dismissed')">Dismiss</button>
+            <button mat-button [disabled]="activity.busy" (click)="setStatus(i, 'resolved')">Resolve</button>
+            <button mat-button [disabled]="activity.busy" (click)="setStatus(i, 'dismissed')">Dismiss</button>
           </ng-container>
           <ng-template #reopen>
-            <button mat-button [disabled]="busy.has(i.id)" (click)="setStatus(i, 'open')">Reopen</button>
+            <button mat-button [disabled]="activity.busy" (click)="setStatus(i, 'open')">Reopen</button>
           </ng-template>
         </div>
       </div>

@@ -1,4 +1,8 @@
 <div class="workspace">
+  <!-- A decision is being applied, or the page is re-reading the annotation after one: decision buttons wait.
+       Not a blocking pane: the page stays readable while the service works. -->
+  <mat-progress-bar *ngIf="activity.busy" class="activity" mode="indeterminate"
+                    aria-label="Updating the annotation"></mat-progress-bar>
   <!-- Find in PubMed: wait for it, so the ID is not saved or left before it is found -->
   <div class="blocker" *ngIf="pmidFinding" role="status" aria-live="polite">
     <div class="blocker-box">

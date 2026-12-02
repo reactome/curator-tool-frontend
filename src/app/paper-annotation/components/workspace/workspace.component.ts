@@ -11,6 +11,7 @@ import { UserInstances } from 'src/app/core/models/reactome-instance.model';
 import { LlmApiError, LlmApiService } from '../../services/llm-api.service';
 import { LoadStagingDialogComponent } from '../load-staging-dialog/load-staging-dialog.component';
 import { ReferencePreparer } from '../../services/reference-preparer.service';
+import { AnnotationActivityService } from '../../services/annotation-activity.service';
 import { CHECKED_REACTIONS_KEY, LOADED_DB_IDS_KEY, LOADED_SESSION_KEY, selectReactions } from '../../services/staging';
 
 @Component({
@@ -62,7 +63,7 @@ export class WorkspaceComponent implements OnInit, OnDestroy {
 
   constructor(private api: LlmApiService, private route: ActivatedRoute, private location: Location,
               private dialog: MatDialog, private snack: MatSnackBar, private userInstances: UserInstancesService,
-              private references: ReferencePreparer) {}
+              private references: ReferencePreparer, public activity: AnnotationActivityService) {}
 
   ngOnInit(): void {
     this.route.paramMap.pipe(takeUntil(this.destroy$)).subscribe(p => {
@@ -214,7 +215,8 @@ export class WorkspaceComponent implements OnInit, OnDestroy {
   /** Re-read the session and everything the tabs show (after an edit, QA, a status change or a decided fix). */
   reload(): void {
     this.usageStamp++;
-    forkJoin({ session: this.api.session(this.id), review: this.review() })
+    // counted as page activity: decisions wait for it (the page shows the old state until it is done)
+    this.activity.reload(forkJoin({ session: this.api.session(this.id), review: this.review() }))
       .subscribe({
         next: r => {
           this.session = r.session;
