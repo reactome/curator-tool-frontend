@@ -68,6 +68,8 @@ export class ReactionDetailComponent implements OnChanges, OnDestroy {
   deciding = false;
   /** "As Reactome instances": what loading creates, the panel's main output, so it starts open. */
   showInstances = true;
+  /** "Human reaction inferred from it" (a model organism's reaction): open, it is what the pathway gets. */
+  showInferred = true;
 
   /** The Cancel button of an open remove question: it takes the focus, so Enter or Escape keeps the reaction. */
   @ViewChild('cancelRemoveButton', { read: ElementRef }) cancelRemoveButton?: ElementRef<HTMLButtonElement>;

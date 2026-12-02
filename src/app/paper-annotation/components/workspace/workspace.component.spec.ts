@@ -330,6 +330,24 @@ describe('WorkspaceComponent', () => {
       expect(snack.open.calls.mostRecent().args[0]).toContain('b.json');
     });
 
+    it('loads the human reaction inferred from a checked mouse reaction, and says so', () => {
+      const withHuman = session('ready');
+      withHuman.reactions[0] = { ...withHuman.reactions[0], species: 'Mus musculus', inferred: { dbId: -7, name: 'PINK1 phosphorylates UB' } };
+      component.session = withHuman;
+      api.exportInstances.and.returnValue(of({ ...exported, newInstances: [...exported.newInstances,
+        { dbId: -7, schemaClassName: 'Reaction', attributes: { inferredFrom: [ref(-5, 'Reaction')] } }] }));
+      answer(true);
+      component.loadIntoStaging();
+      expect(loadedIds()).toEqual([-5, -2, -7]);
+      expect(snack.open.calls.mostRecent().args[0]).toContain('Loaded 1 reaction and the 1 human reaction inferred from them');
+    });
+
+    it('names the organism of a model organism reaction briefly', () => {
+      expect(component.shortSpecies('Mus musculus')).toBe('Mouse');
+      expect(component.shortSpecies('Bos indicus')).toBe('B. indicus');
+      expect(component.shortSpecies(undefined)).toBe('Model organism');
+    });
+
     it('remembers which exported dbId each renumbered instance came from, for its evidence', () => {
       answer(true);
       userInstances.loadAnnotationInstances.and.returnValue(of({ replaced: 0, backedUp: false, loaded: 2, keptDefaultPerson: false,

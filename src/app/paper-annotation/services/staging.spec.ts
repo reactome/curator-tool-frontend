@@ -136,6 +136,34 @@ describe('renumberNewInstances', () => {
   });
 });
 
+/** A mouse reaction and the human reaction inferred from it (curator-tool-llm, services/orthology.py): nothing in the
+ *  mouse reaction points to the human one, which the pathway lists, so the workspace selects both. */
+describe('selectReactions with a reaction inferred from a mouse reaction', () => {
+  const r = (dbId: number, schemaClassName: string) => ({ dbId, displayName: 'x', schemaClassName });
+  const mouseHuman = (): SessionUserInstances => ({
+    newInstances: [
+      { dbId: -1, displayName: 'Smurf1', schemaClassName: 'EntityWithAccessionedSequence' },
+      { dbId: -2, displayName: 'Smurf1 binds Ptch1', schemaClassName: 'Reaction', attributes: { input: [r(-1, 'EntityWithAccessionedSequence')] } },
+      { dbId: -3, displayName: 'SMURF1', schemaClassName: 'EntityWithAccessionedSequence' },
+      { dbId: -4, displayName: 'SMURF1 binds PTCH1', schemaClassName: 'Reaction',
+        attributes: { input: [r(-3, 'EntityWithAccessionedSequence')], inferredFrom: [r(-2, 'Reaction')] } },
+      { dbId: -5, displayName: 'Hh', schemaClassName: 'Pathway', attributes: { hasEvent: [r(-4, 'Reaction')] } },
+    ], updatedInstances: [], deletedInstances: [], bookmarks: [] } as unknown as SessionUserInstances);
+  const kept = (e: SessionUserInstances) => (e.newInstances as any[]).map(i => i.dbId).sort((a, b) => b - a);
+
+  it('loads only the mouse reaction when the human one is not selected: nothing points to it', () => {
+    expect(kept(selectReactions(mouseHuman(), [-2]))).toEqual([-1, -2]);
+  });
+
+  it('with both selected, loads the human reaction, its link to the mouse one, and the pathway listing it', () => {
+    const picked = selectReactions(mouseHuman(), [-2, -4], true);
+    expect(kept(picked)).toEqual([-1, -2, -3, -4, -5]);
+    const byId = new Map((picked.newInstances as any[]).map(i => [i.dbId, i]));
+    expect(byId.get(-4).attributes.inferredFrom).toEqual([r(-2, 'Reaction')]);
+    expect(byId.get(-5).attributes.hasEvent).toEqual([r(-4, 'Reaction')]);
+  });
+});
+
 describe('exportedDbIdOf', () => {
   afterEach(() => localStorage.removeItem(LOADED_DB_IDS_KEY));
 

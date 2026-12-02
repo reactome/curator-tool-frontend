@@ -107,6 +107,9 @@
                             [matTooltip]="canCheck(r.key) ? 'Load this reaction into staged instances' : 'This reaction cannot be loaded'"
                             matTooltipShowDelay="600"></mat-checkbox>
               <span class="name">{{ r.name }}<span class="rkey" [matTooltip]="r.equation ?? ''">{{ r.key }}</span>
+                <span class="organism" *ngIf="r.inferred"
+                      [matTooltip]="'Shown in ' + r.species + '. Loaded with it: the human reaction inferred from it, ' + r.inferred.name"
+                      matTooltipShowDelay="300">{{ shortSpecies(r.species) }} → human</span>
                 <span class="confidence" *ngIf="confidence(r.key) as c" [matTooltip]="c.tip" matTooltipShowDelay="300"
                       [attr.aria-label]="c.tip">
                   <span class="track"><span class="fill" [ngClass]="'conf-' + c.level" [style.width.%]="c.pct"></span></span>

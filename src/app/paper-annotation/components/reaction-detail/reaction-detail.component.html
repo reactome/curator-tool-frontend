@@ -80,6 +80,15 @@
     <app-instance-model *ngIf="showInstances" [dbId]="d.dbId" [instances]="instances"></app-instance-model>
   </section>
 
+  <section class="model inferred" *ngIf="d.inferred as h" aria-label="Human reaction inferred from it">
+    <h3><button type="button" class="toggle" (click)="showInferred = !showInferred" [attr.aria-expanded]="showInferred">
+      <mat-icon inline>{{ showInferred ? 'expand_more' : 'chevron_right' }}</mat-icon> Human reaction inferred from it</button></h3>
+    <p class="hint">This reaction is shown in {{ d.species }}. Reactome's human reaction, <strong>{{ h.name }}</strong>,
+      is made from it with the human orthologs and marked as inferred from it; it is loaded with it and is the one the
+      pathway lists. Edit this reaction: the human one follows.</p>
+    <app-instance-model *ngIf="showInferred" [dbId]="h.dbId" [instances]="instances"></app-instance-model>
+  </section>
+
   <section class="entities" aria-label="About its entities">
     <h3>About its entities</h3>
     <p class="compartments" *ngIf="reactionCompartments">Compartments (from the paper): {{ reactionCompartments }}</p>
