@@ -42,6 +42,16 @@ export class InstanceListTableComponent implements OnInit, OnDestroy {
   @Input() isLocal: boolean = false;
   @Input() highlightRow: boolean = false;
   // @Input() instanceURL: string | undefined; 
+  /**
+   * Open the dbId and display-name links in a new browser tab. Ask the Graph sets this (through
+   * InstanceListViewComponent.openInNewTab): its conversation lives only in the page component, so
+   * following a link in the same tab threw the whole conversation away, and going Back showed an
+   * empty page. Before this input existed, openInNewTab reached only navigateUrl(), which these
+   * routerLink anchors never call when blockRoute is off, so the links still opened in place.
+   * The links keep their routerLink: with a target other than _self, RouterLink leaves the click
+   * to the browser, so middle-click and "copy link" keep working too.
+   */
+  @Input() openInNewTab: boolean = false;
   @Output() urlClickEvent = new EventEmitter<Instance>();
   @Output() selectionChangeEvent = new EventEmitter<Instance[]>();
   @Output() checkedEvent = new EventEmitter<Instance>();
@@ -129,6 +139,11 @@ export class InstanceListTableComponent implements OnInit, OnDestroy {
     //this.getInstanceUrl(instance);
     this.urlClickEvent.emit(instance);
     this.instUtils.setLastClickedDbId(instance.dbId);
+  }
+
+  /** The target of the routerLink anchors: a new tab when openInNewTab is set, otherwise none (same tab). */
+  get linkTarget(): string | undefined {
+    return this.openInNewTab ? '_blank' : undefined;
   }
 
   setNavigationUrl(instance: Instance) {
