@@ -1,3 +1,7 @@
+### Next build
+
+- Changed: when you change an instance's schema class to **FailedReaction**, its `output` is now left empty instead of keeping the outputs of the old class, because a failed reaction has no outputs. Its other attributes, such as `input`, are kept as before.
+
 ### Build on December 1, 2026
 
 - Fixed: in **Paper2Path**, loading a mouse reaction (or one from another model organism) into your staged instances did not bring the human reaction inferred from it, and loading every reaction brought the annotation's pathway without its human reactions. Checking such a reaction now loads its human reaction too, and the message after loading says how many came. If you loaded an annotation of a mouse paper before, load it again. This needs the annotation service of December 2 or later.
