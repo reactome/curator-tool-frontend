@@ -1,4 +1,8 @@
 <div class="workspace">
+  <!-- A decision is being applied, or the page is re-reading the annotation after one: decision buttons wait.
+       Not a blocking pane: the page stays readable while the service works. -->
+  <mat-progress-bar *ngIf="activity.busy" class="activity" mode="indeterminate"
+                    aria-label="Updating the annotation"></mat-progress-bar>
   <!-- Find in PubMed: wait for it, so the ID is not saved or left before it is found -->
   <div class="blocker" *ngIf="pmidFinding" role="status" aria-live="polite">
     <div class="blocker-box">
@@ -107,6 +111,9 @@
                             [matTooltip]="canCheck(r.key) ? 'Load this reaction into staged instances' : 'This reaction cannot be loaded'"
                             matTooltipShowDelay="600"></mat-checkbox>
               <span class="name">{{ r.name }}<span class="rkey" [matTooltip]="r.equation ?? ''">{{ r.key }}</span>
+                <span class="organism" *ngIf="r.inferred"
+                      [matTooltip]="'Shown in ' + r.species + '. Loaded with it: the human reaction inferred from it, ' + r.inferred.name"
+                      matTooltipShowDelay="300">{{ shortSpecies(r.species) }} → human</span>
                 <span class="confidence" *ngIf="confidence(r.key) as c" [matTooltip]="c.tip" matTooltipShowDelay="300"
                       [attr.aria-label]="c.tip">
                   <span class="track"><span class="fill" [ngClass]="'conf-' + c.level" [style.width.%]="c.pct"></span></span>

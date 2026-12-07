@@ -1,3 +1,4 @@
+import { AnnotationActivityService } from '../../services/annotation-activity.service';
 import { SimpleChange } from '@angular/core';
 import { Subject, of, throwError } from 'rxjs';
 import { LlmApiError } from '../../services/llm-api.service';
@@ -10,7 +11,7 @@ describe('ReactionDetailComponent QA review', () => {
 
   beforeEach(() => {
     api = jasmine.createSpyObj('LlmApiService', ['reaction', 'qa']);
-    panel = new ReactionDetailComponent(api);
+    panel = new ReactionDetailComponent(api, new AnnotationActivityService());
     panel.sessionId = 's1';
     panel.reactionKey = 'r3';
   });
@@ -50,7 +51,7 @@ describe('ReactionDetailComponent refresh', () => {
 
   beforeEach(() => {
     api = jasmine.createSpyObj('LlmApiService', ['reaction', 'qa']);
-    panel = new ReactionDetailComponent(api);
+    panel = new ReactionDetailComponent(api, new AnnotationActivityService());
     panel.sessionId = 's1';
     panel.reactionKey = 'r3';
   });
@@ -91,7 +92,7 @@ describe('ReactionDetailComponent remove', () => {
 
   beforeEach(() => {
     api = jasmine.createSpyObj('LlmApiService', ['reaction', 'qa', 'removeReaction']);
-    panel = new ReactionDetailComponent(api);
+    panel = new ReactionDetailComponent(api, new AnnotationActivityService());
     panel.sessionId = 's1';
     panel.reactionKey = 'r3';
   });
@@ -127,7 +128,7 @@ describe('ReactionDetailComponent remove', () => {
 });
 
 describe('ReactionDetailComponent compartments', () => {
-  const panel = new ReactionDetailComponent(jasmine.createSpyObj('LlmApiService', ['reaction']));
+  const panel = new ReactionDetailComponent(jasmine.createSpyObj('LlmApiService', ['reaction']), new AnnotationActivityService());
   const base = { kind: 'ewas' as const, key: 'k', name: 'CTNNB1', needs_resolution: [] };
 
   it('shows where the paper places a participant, with its quote', () => {
@@ -158,7 +159,7 @@ describe('ReactionDetailComponent issues, fixes and the keep question', () => {
 
   beforeEach(() => {
     api = jasmine.createSpyObj('LlmApiService', ['reaction', 'setIssueStatus', 'reject', 'removeReaction']);
-    panel = new ReactionDetailComponent(api);
+    panel = new ReactionDetailComponent(api, new AnnotationActivityService());
     panel.sessionId = 's1';
     panel.reactionKey = 'r3';
     panel.detail = { reaction: {} as any, dbId: -1, evidence: [], participants: {
@@ -220,5 +221,29 @@ describe('ReactionDetailComponent issues, fixes and the keep question', () => {
     panel.removeFromDecision();
     expect(api.removeReaction).toHaveBeenCalledWith('s1', 'r3');
     expect(removed).toEqual(['r3']);
+  });
+
+  it('waits while another decision on the page is being applied', () => {
+    const other = new Subject<void>();
+    panel.activity.decide(other).subscribe();
+    panel.keep();
+    panel.remove();
+    expect(api.setIssueStatus).not.toHaveBeenCalled();
+    expect(api.removeReaction).not.toHaveBeenCalled();
+    other.complete();
+    api.setIssueStatus.and.returnValue(of({}));
+    api.reject.and.returnValue(of({}));
+    panel.keep();
+    expect(api.setIssueStatus).toHaveBeenCalled();
+  });
+
+  it('passes a decided fix on, without also asking for a re-read (the page re-reads for the fix: once, not twice)', () => {
+    const got: Proposal[] = [];
+    let changes = 0;
+    panel.proposalDecided.subscribe(p => got.push(p));
+    panel.changed.subscribe(() => changes++);
+    panel.onFixDecided(panel.proposals[0]);
+    expect(got.length).toBe(1);
+    expect(changes).toBe(0);
   });
 });

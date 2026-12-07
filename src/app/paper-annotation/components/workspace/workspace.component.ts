@@ -11,6 +11,7 @@ import { UserInstances } from 'src/app/core/models/reactome-instance.model';
 import { LlmApiError, LlmApiService } from '../../services/llm-api.service';
 import { LoadStagingDialogComponent } from '../load-staging-dialog/load-staging-dialog.component';
 import { ReferencePreparer } from '../../services/reference-preparer.service';
+import { AnnotationActivityService } from '../../services/annotation-activity.service';
 import { CHECKED_REACTIONS_KEY, LOADED_DB_IDS_KEY, LOADED_SESSION_KEY, selectReactions } from '../../services/staging';
 
 @Component({
@@ -62,7 +63,7 @@ export class WorkspaceComponent implements OnInit, OnDestroy {
 
   constructor(private api: LlmApiService, private route: ActivatedRoute, private location: Location,
               private dialog: MatDialog, private snack: MatSnackBar, private userInstances: UserInstancesService,
-              private references: ReferencePreparer) {}
+              private references: ReferencePreparer, public activity: AnnotationActivityService) {}
 
   ngOnInit(): void {
     this.route.paramMap.pipe(takeUntil(this.destroy$)).subscribe(p => {
@@ -214,7 +215,8 @@ export class WorkspaceComponent implements OnInit, OnDestroy {
   /** Re-read the session and everything the tabs show (after an edit, QA, a status change or a decided fix). */
   reload(): void {
     this.usageStamp++;
-    forkJoin({ session: this.api.session(this.id), review: this.review() })
+    // counted as page activity: decisions wait for it (the page shows the old state until it is done)
+    this.activity.reload(forkJoin({ session: this.api.session(this.id), review: this.review() }))
       .subscribe({
         next: r => {
           this.session = r.session;
@@ -247,6 +249,7 @@ export class WorkspaceComponent implements OnInit, OnDestroy {
     this.loading = true;
     this.loadStep = 'Filling in the cited papers from PubMed…';
     const reactions = this.checkedCount;
+    const inferred = this.checkedInferredCount;
     const dbIds = this.checkedDbIds;
     // the annotation's pathway holds all its reactions, so it comes only when every one of them is loaded
     const pathway = this.allChecked;
@@ -276,7 +279,8 @@ export class WorkspaceComponent implements OnInit, OnDestroy {
               const kept = mine.length ? ` Kept as they are: your ${mine.join(' and ')}.` : '';
               const pdfs = report.pdfs.length
                 ? ` ${report.pdfs.length} reference${report.pdfs.length === 1 ? ' needs a PubMed ID' : 's need PubMed IDs'}.` : '';
-              this.snack.open(`Loaded ${reactions} reaction${reactions === 1 ? '' : 's'} (${r.loaded} instances).${backup}${kept}${pdfs}`, 'Open schema view', { duration: 12000 })
+              const human = inferred ? ` and the ${inferred} human reaction${inferred === 1 ? '' : 's'} inferred from them` : '';
+              this.snack.open(`Loaded ${reactions} reaction${reactions === 1 ? '' : 's'}${human} (${r.loaded} instances).${backup}${kept}${pdfs}`, 'Open schema view', { duration: 12000 })
                 .onAction().subscribe(() => this.openSchemaView());
             },
             error: (e: Error) => { this.loading = false; this.error = e.message; }
@@ -309,8 +313,30 @@ export class WorkspaceComponent implements OnInit, OnDestroy {
     return this.loadableReactions.length > 0 && this.checkedCount === this.loadableReactions.length;
   }
 
+  /** The checked reactions' dbIds, and for a model organism's reaction the human reaction inferred from it: that one is
+   *  not a reaction of the draft, and nothing in the mouse reaction points to it, so it is added here (the pathway lists
+   *  the human reactions). */
   private get checkedDbIds(): number[] {
-    return this.loadableReactions.filter(r => this.checkedKeys.has(r.key)).map(r => r.dbId!);
+    return this.loadableReactions.filter(r => this.checkedKeys.has(r.key))
+      .flatMap(r => r.inferred ? [r.dbId!, r.inferred.dbId] : [r.dbId!]);
+  }
+
+  /** How many inferred human reactions the checked reactions bring. */
+  get checkedInferredCount(): number {
+    return this.loadableReactions.filter(r => this.checkedKeys.has(r.key) && r.inferred).length;
+  }
+
+  /** "Mouse" for Mus musculus, and so on; another organism as "G. species". */
+  shortSpecies(species?: string): string {
+    const common: Record<string, string> = {
+      'Mus musculus': 'Mouse', 'Rattus norvegicus': 'Rat', 'Danio rerio': 'Zebrafish', 'Drosophila melanogaster': 'Fly',
+      'Caenorhabditis elegans': 'Worm', 'Saccharomyces cerevisiae': 'Yeast', 'Schizosaccharomyces pombe': 'Fission yeast',
+      'Xenopus laevis': 'Frog', 'Xenopus tropicalis': 'Frog', 'Gallus gallus': 'Chicken', 'Bos taurus': 'Cow',
+      'Sus scrofa': 'Pig', 'Canis familiaris': 'Dog' };
+    if (!species) return 'Model organism';
+    if (common[species]) return common[species];
+    const [genus, ...rest] = species.split(' ');
+    return rest.length ? `${genus[0]}. ${rest.join(' ')}` : species;
   }
 
   isChecked(key: string | null): boolean {
