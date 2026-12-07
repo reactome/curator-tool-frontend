@@ -406,9 +406,20 @@ export class InstanceUtilities {
     }
 
     /**
+     * Attributes that the new class still defines but whose values must NOT be carried over when
+     * an instance is switched to that class. A FailedReaction inherits `output` from
+     * ReactionlikeEvent, but by curation rule a failed reaction produces nothing, so converting a
+     * Reaction into a FailedReaction must leave `output` empty rather than copy the old products.
+     */
+    static readonly CLASS_CHANGE_CLEARED_ATTRIBUTES: { [className: string]: string[] } = {
+        'FailedReaction': ['output'],
+    };
+
+    /**
      * Change an instance's schema class in place, preserving the original dbId. Attribute values
      * whose attribute name is not defined on the new class are dropped; every attribute the new
-     * class still defines is preserved. Updates schemaClassName and schemaClass. The caller is
+     * class still defines is preserved, except those listed for the new class in
+     * CLASS_CHANGE_CLEARED_ATTRIBUTES. Updates schemaClassName and schemaClass. The caller is
      * responsible for regenerating the display name (via InstanceNameGenerator) and staging the
      * change, since the display name derives from the schema class.
      */
@@ -417,9 +428,10 @@ export class InstanceUtilities {
         const allowedNames = new Set<string>((newSchemaClass.attributes ?? []).map(a => a.name));
         // Universal keys that are not schema attributes but must survive the class switch.
         const alwaysKeep = new Set<string>(['dbId', 'DB_ID', 'schemaClass', 'schemaClassName', 'displayName']);
+        const cleared = InstanceUtilities.CLASS_CHANGE_CLEARED_ATTRIBUTES[newSchemaClass.name] ?? [];
         if (instance.attributes instanceof Map) {
             for (const key of Array.from(instance.attributes.keys())) {
-                if (!allowedNames.has(key) && !alwaysKeep.has(key))
+                if ((!allowedNames.has(key) && !alwaysKeep.has(key)) || cleared.includes(key))
                     instance.attributes.delete(key);
             }
         }

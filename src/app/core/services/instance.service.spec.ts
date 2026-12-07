@@ -376,6 +376,32 @@ describe('InstanceUtilities commit danger: a referenced partner switched to a di
     expect(interactorClone.schemaClassName).toBe('EntityWithAccessionedSequence');
     expect(interactorClone.attributes).toBeUndefined();
   });
+
+  // FailedReaction inherits `output` from ReactionlikeEvent, so the generic "keep every attribute
+  // the new class defines" rule would copy a Reaction's products over. A failed reaction must not
+  // have outputs, so the class change clears `output` while keeping the other shared attributes.
+  it('clears output when an instance is switched to FailedReaction', () => {
+    const instAttr = (name: string): SchemaAttribute => ({
+      name, cardinality: '+', origin: 'ReactionlikeEvent',
+      category: AttributeCategory.OPTIONAL, definingType: AttributeDefiningType.NONE_DEFINING, type: AttributeDataType.INSTANCE,
+    });
+    const failedReactionSchema: SchemaClass = {
+      name: 'FailedReaction',
+      attributes: [instAttr('input'), instAttr('output')],
+    };
+    const input = { dbId: 11, displayName: 'A', schemaClassName: 'SimpleEntity', attributes: new Map() };
+    const output = { dbId: 12, displayName: 'B', schemaClassName: 'SimpleEntity', attributes: new Map() };
+    const reaction: Instance = {
+      dbId: 10, displayName: 'A => B', schemaClassName: 'Reaction',
+      attributes: new Map<string, any>([['input', [input]], ['output', [output]]]),
+    };
+
+    utils.changeSchemaClass(reaction, failedReactionSchema);
+
+    expect(reaction.schemaClassName).toBe('FailedReaction');
+    expect(reaction.attributes.has('output')).toBeFalse();
+    expect(reaction.attributes.get('input')).toEqual([input]);
+  });
 });
 
 /**

@@ -2,7 +2,7 @@ export const environment = {
     production: true,
     ApiRoot: "/api/curation",
     authURL: "/api/auth",
-  curatorGraphBaseUrl: "https://curator.reactome.org/curatorgraph",
+  curatorSiteUrl: "https://curator.reactome.org",
     llmURL: "/llm",
     // curator-tool-llm REST service; adjust to wherever the reverse proxy exposes it
     llmApiURL: "/llm/api/llm",

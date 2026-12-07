@@ -1230,10 +1230,10 @@ export class InstanceViewComponent implements OnInit, OnDestroy {
     window.open(`${view}/instance/${this.instance!.dbId}`, view)?.focus();
   }
 
-  openCuratorGraph() {
+  openInCuratorSite() {
     if (!this.instance || this.instance.dbId < 0)
       return;
-    const baseUrl = environment.curatorGraphBaseUrl;
+    const baseUrl = environment.curatorSiteUrl;
     const url = this.isEventClass()
       ? `${baseUrl}/PathwayBrowser/${this.instance!.dbId}`
       : `${baseUrl}/dataSchema/${this.instance!.schemaClassName}/instance/${this.instance!.dbId}`;
