@@ -443,7 +443,7 @@ The title reads **"{SchemaClass}: {displayName} [{dbId}]"**. It turns **red** wh
 - `compare_arrows` — **compare two instances** (opens a *"Compare {name} to"* picker)
 - `merge_type` — **merge with another instance** (opens the [Merge Instances dialog](#98-supporting-dialogs))
 - `swap_horiz` — **change schema class** (opens the [Change Schema Class dialog](#98-supporting-dialogs))
-- `open_in_new` — **open in curator graph** (external; disabled for new instances)
+- `open_in_new` — **open at curator.reactome.org** (external; disabled for new instances)
 - `account_tree` — **open schema view** *(in Event View)* / `timeline` — **open event view** *(in Schema View)* — event classes only
 
 ### 9.3 Attribute Editing Quick Reference
