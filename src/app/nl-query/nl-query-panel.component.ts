@@ -1,4 +1,5 @@
-import { Component, ElementRef, EventEmitter, Output, ViewChild, inject } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, EventEmitter, HostListener, OnDestroy, OnInit, Output, ViewChild, inject } from '@angular/core';
+import { Subscription } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -13,6 +14,7 @@ import { NLQueryResponse, NLQueryService, NLQueryTurn } from './nl-query.service
 import { ResultListing, ResultListingService } from './result-listing.service';
 import { ACTION_BUTTONS } from 'src/app/core/models/reactome-schema.model';
 import { renderMarkdown } from '../shared/markdown';
+import { NLQueryConversationStore, SavedExchange } from './nl-query-conversation-store.service';
 
 interface Exchange {
   question: string;
@@ -34,6 +36,9 @@ interface Exchange {
  * answer, the Cypher that was run, and the result rows. A result holding dbIds is shown in the
  * schema view's instance list, so it can be searched, paged and acted on like any other list;
  * the raw rows are a toggle away. Asking is read-only.
+ *
+ * The conversation is kept in sessionStorage (NLQueryConversationStore) and restored when the
+ * panel is shown again in the same tab, e.g. after Back from an instance.
  *
  * Usage: <app-nl-query-panel (dbIdSelected)="openInstance($event)"></app-nl-query-panel>
  */
@@ -224,9 +229,10 @@ interface Exchange {
                   font-size: 12px; color: var(--on-surface-variant); }
   `],
 })
-export class NLQueryPanelComponent {
+export class NLQueryPanelComponent implements OnInit, AfterViewInit, OnDestroy {
   private service = inject(NLQueryService);
   private resultListing = inject(ResultListingService);
+  private store = inject(NLQueryConversationStore);
 
   /** Emitted when a curator clicks a dbId in the results, so the host can open the instance. */
   @Output() dbIdSelected = new EventEmitter<number>();
@@ -247,6 +253,43 @@ export class NLQueryPanelComponent {
   loading = false;
   exchanges: Exchange[] = [];
 
+  /** The request for the question being answered, cancelled if the panel goes away first. */
+  private pending?: Subscription;
+  /** Where to scroll the restored conversation to, once it is rendered. */
+  private restoredScrollTop?: number;
+  /** The curator this conversation belongs to: whoever was logged in when the panel was shown. */
+  private owner: string | null = null;
+
+  ngOnInit(): void {
+    this.owner = this.store.currentUser();
+    this.restore();
+  }
+
+  ngAfterViewInit(): void {
+    if (this.restoredScrollTop === undefined) return;
+    const scrollTop = this.restoredScrollTop;
+    // Wait a tick, like scrollToBottom, so the restored exchanges are laid out first.
+    setTimeout(() => {
+      const el = this.log?.nativeElement;
+      if (el) el.scrollTop = scrollTop;
+    });
+  }
+
+  /**
+   * Leaving the page inside the app (a link, Back, the menu) destroys the panel; a reload or
+   * closing the tab does not, but fires pagehide. Both save the draft and the scroll position,
+   * which are not saved as they change.
+   */
+  ngOnDestroy(): void {
+    this.pending?.unsubscribe();
+    this.persist();
+  }
+
+  @HostListener('window:pagehide')
+  onPageHide(): void {
+    this.persist();
+  }
+
   ask(): void {
     const question = this.question.trim();
     if (!question || this.loading) return;
@@ -263,15 +306,14 @@ export class NLQueryPanelComponent {
     this.question = '';
     this.loading = true;
     this.scrollToBottom();
+    this.persist();
 
-    this.service.ask(question, history).subscribe({
+    this.pending = this.service.ask(question, history).subscribe({
       next: r => {
-        exchange.response = r;
-        exchange.answerHtml = renderMarkdown(r.answer);
-        exchange.sources = this.resultListing.sources(r);
-        if (exchange.sources.length) this.showSource(exchange, exchange.sources[0]);
+        this.answered(exchange, r);
         this.loading = false;
         this.scrollToBottom();
+        this.persist();
       },
       error: (e: HttpErrorResponse) => {
         exchange.error = e.status === 401 ? 'Your session has expired. Please log in again.'
@@ -279,7 +321,46 @@ export class NLQueryPanelComponent {
           : (e.error?.detail ?? `Request failed (${e.status}).`);
         this.loading = false;
         this.scrollToBottom();
+        this.persist();
       },
+    });
+  }
+
+  /** Show a response: render its answer and list its first source (or the one given). */
+  private answered(exchange: Exchange, r: NLQueryResponse, listSource?: string): void {
+    exchange.response = r;
+    exchange.answerHtml = renderMarkdown(r.answer);
+    exchange.sources = this.resultListing.sources(r);
+    if (exchange.sources.length) {
+      const source = listSource && exchange.sources.includes(listSource) ? listSource : exchange.sources[0];
+      this.buildListing(exchange, source);
+    }
+  }
+
+  /** Bring back the conversation this tab had, if any. */
+  private restore(): void {
+    const saved = this.store.load();
+    if (!saved) return;
+    this.exchanges = saved.exchanges.map(s => {
+      const exchange: Exchange = { question: s.question, error: s.error, view: s.view ?? 'list',
+                                   sources: [], listings: new Map() };
+      if (s.response) this.answered(exchange, s.response, s.listSource);
+      // The request was cancelled when the page was left, so this question has no answer coming.
+      else if (!s.error) exchange.error = 'The page was left before the answer arrived. Ask again to get it.';
+      return exchange;
+    });
+    this.question = saved.draft ?? '';
+    this.restoredScrollTop = saved.scrollTop;
+  }
+
+  /** Save the conversation for this tab (see NLQueryConversationStore). */
+  private persist(): void {
+    this.store.save({
+      user: this.owner,
+      exchanges: this.exchanges.map((ex): SavedExchange =>
+        ({ question: ex.question, response: ex.response, error: ex.error, view: ex.view, listSource: ex.listSource })),
+      draft: this.question,
+      scrollTop: this.log?.nativeElement.scrollTop ?? 0,
     });
   }
 
@@ -301,6 +382,11 @@ export class NLQueryPanelComponent {
 
   /** List a source's instances, built from the result rows the first time it is shown. */
   showSource(exchange: Exchange, source: string): void {
+    this.buildListing(exchange, source);
+    this.persist();
+  }
+
+  private buildListing(exchange: Exchange, source: string): void {
     exchange.listSource = source;
     if (exchange.listings.has(source) || !exchange.response) return;
     exchange.listings.set(source, this.resultListing.listing(exchange.response, source));
@@ -312,6 +398,7 @@ export class NLQueryPanelComponent {
 
   clear(): void {
     this.exchanges = [];
+    this.persist();
     this.input?.nativeElement.focus();
   }
 

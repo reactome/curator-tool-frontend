@@ -1,5 +1,6 @@
 ### Build on December 5, 2026
 
+- Changed: **Ask the Graph** now keeps your conversation when you leave the page and come back in the same tab, for example with **Back** after opening an instance, from the menu, or after a reload. Your questions, the answers and results, the set of instances shown, a question you had started typing, and where you had scrolled to are all restored, and follow-up questions still build on the earlier ones. A new tab starts a new conversation, and **New conversation** starts over as before. A question still waiting for its answer when you left is shown with a note asking you to ask it again. The conversation is only restored for the curator who had it, so another curator logging in in the same tab does not see it.
 - Bug fix: in **Ask the Graph**, clicking a dbId or a name in the instance list of a result opened the instance in the same tab, and the conversation was lost: going **Back** showed an empty page. These links now open the instance in a new tab, as **launch instance** already did, so the conversation stays where it is.
 ### Next build
 

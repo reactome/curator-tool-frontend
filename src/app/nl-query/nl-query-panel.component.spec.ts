@@ -14,6 +14,7 @@ import { NLQueryPanelComponent } from './nl-query-panel.component';
 import { NLQueryResponse, NLQueryService } from './nl-query.service';
 import { DataService } from 'src/app/core/services/data.service';
 import { ResultListingService } from './result-listing.service';
+import { CONVERSATION_KEY } from './nl-query-conversation-store.service';
 
 /** Stands in for the real instance list, which needs the whole schema view behind it. */
 @Component({ selector: 'app-instance-list-view', standalone: true, template: '' })
@@ -64,7 +65,18 @@ describe('NLQueryPanelComponent', () => {
     fixture.detectChanges();
   };
 
+  /** Destroy the panel, as leaving the page does, and show a new one, as coming back does. */
+  const leaveAndComeBack = () => {
+    fixture.destroy();
+    fixture = TestBed.createComponent(NLQueryPanelComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  };
+
   beforeEach(async () => {
+    // The conversation is kept in sessionStorage; start every test without one.
+    sessionStorage.removeItem(CONVERSATION_KEY);
+    localStorage.removeItem('login_username');
     service = jasmine.createSpyObj<NLQueryService>('NLQueryService', ['ask']);
     await TestBed.configureTestingModule({
       imports: [NLQueryPanelComponent, NoopAnimationsModule],
@@ -274,5 +286,86 @@ describe('NLQueryPanelComponent', () => {
     fixture.detectChanges();
     expect(listView()!.sourceInstances![0].dbId).toBe(1);
     expect(resultListing.listing).toHaveBeenCalledTimes(2);
+  });
+
+  describe('keeping the conversation', () => {
+    afterEach(() => {
+      sessionStorage.removeItem(CONVERSATION_KEY);
+      localStorage.removeItem('login_username');
+    });
+
+    it('restores the questions, answers, listed source and draft after leaving the page', () => {
+      askFor(response({ columns: ['r.dbId', 'c.dbId'], rows: [{ 'r.dbId': 1, 'c.dbId': 2 }] }));
+      component.showSource(component.exchanges[0], 'c.dbId');
+      component.question = 'And in mouse?';
+
+      leaveAndComeBack();
+
+      expect(component.exchanges.length).toBe(1);
+      expect(component.exchanges[0].question).toBe('x');
+      expect(fixture.nativeElement.querySelector('.nlq-answer').textContent).toContain('Two reactions have no catalyst.');
+      expect(component.exchanges[0].listSource).toBe('c.dbId');
+      expect(listView()!.sourceInstances![0].dbId).toBe(2);
+      expect(component.question).toBe('And in mouse?');
+    });
+
+    it('sends the restored exchanges as history, so follow-ups keep their context', () => {
+      askFor(response());
+      leaveAndComeBack();
+      service.ask.and.returnValue(of(response()));
+
+      component.question = 'Only the human ones';
+      component.ask();
+
+      expect(service.ask.calls.mostRecent().args[1]).toEqual([
+        { role: 'user', content: 'x' },
+        { role: 'assistant', content: 'Two reactions have no catalyst.' },
+      ]);
+    });
+
+    it('cancels a pending question when the page is left, and says so when it comes back', () => {
+      const answer = new Subject<NLQueryResponse>();
+      service.ask.and.returnValue(answer);
+      component.question = 'Slow question';
+      component.ask();
+
+      leaveAndComeBack();
+
+      expect(answer.observed).toBeFalse();
+      expect(component.loading).toBeFalse();
+      expect(component.exchanges[0].question).toBe('Slow question');
+      expect(component.exchanges[0].error).toContain('Ask again');
+    });
+
+    it('keeps an error answer as it was', () => {
+      service.ask.and.returnValue(throwError(() =>
+        new HttpErrorResponse({ status: 400, error: { detail: 'Question is too long.' } })));
+      component.question = 'x';
+      component.ask();
+
+      leaveAndComeBack();
+
+      expect(component.exchanges[0].error).toBe('Question is too long.');
+    });
+
+    it('starts empty after New conversation', () => {
+      askFor(response());
+      component.clear();
+
+      leaveAndComeBack();
+
+      expect(component.exchanges).toEqual([]);
+      expect(sessionStorage.getItem(CONVERSATION_KEY)).toBeNull();
+    });
+
+    it('does not show one curator the conversation of another who used the tab before', () => {
+      localStorage.setItem('login_username', 'curator1');
+      askFor(response());
+      localStorage.setItem('login_username', 'curator2');
+
+      leaveAndComeBack();
+
+      expect(component.exchanges).toEqual([]);
+    });
   });
 });
