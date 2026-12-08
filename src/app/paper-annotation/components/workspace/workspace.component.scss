@@ -38,6 +38,8 @@ h1 { margin: 8px 0; font-size: 22px; font-weight: 500; }
 .count.sev-warning { background: #ef6c00; }
 .sort { width: 100%; margin: 0 0 6px; }
 .rkey { margin-left: 6px; color: #888; font-size: 11px; font-family: monospace; }
+.organism { margin-left: 6px; padding: 0 5px; border-radius: 8px; background: #eef3e6; color: #4a6b2a; font-size: 11px;
+            white-space: nowrap; }
 .keep { border: 1px solid #c62828; color: #c62828; border-radius: 10px; padding: 0 6px; font-size: 11px; line-height: 16px; }
 .detail { min-width: 0; }
 .network-split { display: grid; grid-template-columns: minmax(0, 1fr) 12px var(--detail-width, 380px); align-items: stretch; }
@@ -94,3 +96,6 @@ h1 { margin: 8px 0; font-size: 22px; font-weight: 500; }
   background: #fff; padding: 16px 24px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0, 0, 0, .15); }
 .blocker-box p { margin: 0; }
 .blocker-hint { color: #666; font-size: 13px; }
+
+/* Pinned to the top of the window, so it shows wherever the curator has scrolled to. */
+.activity { position: fixed; top: 0; left: 0; right: 0; z-index: 1001; }

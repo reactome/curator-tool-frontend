@@ -1,3 +1,4 @@
+import { AnnotationActivityService } from '../../services/annotation-activity.service';
 import { Location } from '@angular/common';
 import { fakeAsync, tick, discardPeriodicTasks } from '@angular/core/testing';
 import { MatDialog } from '@angular/material/dialog';
@@ -70,7 +71,7 @@ describe('WorkspaceComponent', () => {
     const route = { paramMap: of(convertToParamMap({ id: 's1' })) } as unknown as ActivatedRoute;
     references = jasmine.createSpyObj('ReferencePreparer', ['prepare']);
     references.prepare.and.callFake((e: any) => of({ exported: e, report: noReferences }));
-    component = new WorkspaceComponent(api, route, location, dialog, snack, userInstances, references);
+    component = new WorkspaceComponent(api, route, location, dialog, snack, userInstances, references, new AnnotationActivityService());
     localStorage.removeItem(LOADED_SESSION_KEY);
     localStorage.removeItem(LOADED_DB_IDS_KEY);
   };
@@ -269,6 +270,26 @@ describe('WorkspaceComponent', () => {
     discardPeriodicTasks();
   }));
 
+  it('counts its re-read as page activity, so decisions wait until the page shows the new state', fakeAsync(() => {
+    make();
+    component.ngOnInit();
+    tick(0);
+    const reply = new Subject<any>();
+    api.session.and.returnValue(reply);
+    component.reload();
+    expect(component.activity.busy).toBeTrue();
+    reply.next(session('ready'));
+    reply.complete();
+    tick(0);
+    expect(component.activity.busy).toBeFalse();
+    api.session.and.returnValue(throwError(() => new LlmApiError(500, 'down')));
+    component.reload();
+    tick(0);
+    expect(component.activity.busy).toBeFalse();              // a failed re-read does not leave the page waiting
+    component.ngOnDestroy();
+    discardPeriodicTasks();
+  }));
+
   it('summarises issues and matches per reaction', fakeAsync(() => {
     make();
     component.ngOnInit();
@@ -328,6 +349,24 @@ describe('WorkspaceComponent', () => {
       expect(component.loading).toBeFalse();
       expect(snack.open.calls.mostRecent().args[0]).toContain('Loaded 1 reaction (2 instances)');
       expect(snack.open.calls.mostRecent().args[0]).toContain('b.json');
+    });
+
+    it('loads the human reaction inferred from a checked mouse reaction, and says so', () => {
+      const withHuman = session('ready');
+      withHuman.reactions[0] = { ...withHuman.reactions[0], species: 'Mus musculus', inferred: { dbId: -7, name: 'PINK1 phosphorylates UB' } };
+      component.session = withHuman;
+      api.exportInstances.and.returnValue(of({ ...exported, newInstances: [...exported.newInstances,
+        { dbId: -7, schemaClassName: 'Reaction', attributes: { inferredFrom: [ref(-5, 'Reaction')] } }] }));
+      answer(true);
+      component.loadIntoStaging();
+      expect(loadedIds()).toEqual([-5, -2, -7]);
+      expect(snack.open.calls.mostRecent().args[0]).toContain('Loaded 1 reaction and the 1 human reaction inferred from them');
+    });
+
+    it('names the organism of a model organism reaction briefly', () => {
+      expect(component.shortSpecies('Mus musculus')).toBe('Mouse');
+      expect(component.shortSpecies('Bos indicus')).toBe('B. indicus');
+      expect(component.shortSpecies(undefined)).toBe('Model organism');
     });
 
     it('remembers which exported dbId each renumbered instance came from, for its evidence', () => {
@@ -477,7 +516,7 @@ describe('WorkspaceComponent', () => {
       component.setChecked('r1', true);
       component.ngOnDestroy(); discardPeriodicTasks();
       const again = new WorkspaceComponent(api, { paramMap: of(convertToParamMap({ id: 's1' })) } as unknown as ActivatedRoute,
-                                           location, dialog, snack, userInstances, references);
+                                           location, dialog, snack, userInstances, references, new AnnotationActivityService());
       again.ngOnInit(); tick(0);
       expect(again.isChecked('r1')).toBeTrue();
       expect(again.checkedCount).toBe(1);
@@ -598,7 +637,7 @@ describe('WorkspaceComponent', () => {
     it('starts at the default width, or at the width the curator left it', () => {
       make();
       expect(component.detailWidth).toBe(WorkspaceComponent.DEFAULT_DETAIL_WIDTH);
-      const again = () => new WorkspaceComponent(api, {} as ActivatedRoute, location, dialog, snack, userInstances, references).detailWidth;
+      const again = () => new WorkspaceComponent(api, {} as ActivatedRoute, location, dialog, snack, userInstances, references, new AnnotationActivityService()).detailWidth;
       localStorage.setItem(WorkspaceComponent.DETAIL_WIDTH_KEY, '520');
       expect(again()).toBe(520);
       localStorage.setItem(WorkspaceComponent.DETAIL_WIDTH_KEY, 'junk');

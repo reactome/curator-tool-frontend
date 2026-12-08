@@ -16,7 +16,9 @@
   </div>
   <div class="error" *ngIf="error" role="alert">{{ error }}</div>
   <div class="actions" *ngIf="proposal.status === 'pending'">
-    <button mat-flat-button color="primary" [disabled]="busy" (click)="accept()">Accept</button>
-    <button mat-button [disabled]="busy" (click)="reject()">Reject</button>
+    <button mat-flat-button color="primary" [disabled]="activity.busy" (click)="accept()">Accept</button>
+    <button mat-button [disabled]="activity.busy" (click)="reject()">Reject</button>
+    <span class="working" *ngIf="working as w" role="status" aria-live="polite">
+      <mat-spinner diameter="16"></mat-spinner> {{ w }}</span>
   </div>
 </div>

@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { ISSUE_CATEGORY_LABEL, ISSUE_CATEGORY_ORDER, Issue, IssueSeverity, IssueStatus, Proposal } from '../../models/llm-api.models';
 import { LlmApiError, LlmApiService } from '../../services/llm-api.service';
+import { AnnotationActivityService } from '../../services/annotation-activity.service';
 
 const SEVERITY_RANK: Record<IssueSeverity, number> = { action: 0, warning: 1, info: 2 };
 
@@ -24,14 +25,14 @@ export class IssueListComponent {
   @Input() empty = 'No open issues.';
   /** all: issues and notes (notes behind a toggle); issues: no notes; notes: only notes (info without a fix). */
   @Input() kind: 'all' | 'issues' | 'notes' = 'all';
-  /** Emitted after a status change or a decided fix, so the page re-reads the session (every tab follows). */
+  /** Emitted after a status change, so the page re-reads the session (every tab follows). */
   @Output() changed = new EventEmitter<void>();
-  /** Emitted with a fix just accepted or rejected. */
+  /** Emitted with a fix just accepted or rejected; the page re-reads the session for it (so `changed` is not also
+   *  emitted: that re-read everything twice, doubling the wait after every Accept). */
   @Output() proposalDecided = new EventEmitter<Proposal>();
 
   showNotes = false;
   showDone = false;
-  busy = new Set<string>();
   error: string | null = null;
 
   /** The pending fix an issue links to. */
@@ -76,18 +77,17 @@ export class IssueListComponent {
   }
 
   setStatus(i: Issue, status: IssueStatus): void {
-    this.busy.add(i.id);
+    if (this.activity.busy) return;
     this.error = null;
-    this.api.setIssueStatus(this.sessionId, i.id, status).subscribe({
-      next: () => { this.busy.delete(i.id); this.changed.emit(); },
-      error: (e: LlmApiError) => { this.busy.delete(i.id); this.error = e.message; }
+    this.activity.decide(this.api.setIssueStatus(this.sessionId, i.id, status)).subscribe({
+      next: () => this.changed.emit(),
+      error: (e: LlmApiError) => this.error = e.message
     });
   }
 
   onDecided(p: Proposal): void {
     this.proposalDecided.emit(p);
-    this.changed.emit();
   }
 
-  constructor(private api: LlmApiService) {}
+  constructor(private api: LlmApiService, public activity: AnnotationActivityService) {}
 }

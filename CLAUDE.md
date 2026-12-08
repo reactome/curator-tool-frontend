@@ -76,7 +76,7 @@ services, and components. The production build swaps that file for `environment.
 | `llmURL` | `127.0.0.1:5000` | `/llm` | Flask LLM app used by `gene2path` |
 | `llmApiURL` | `localhost:8000/api/llm` | `/llm/api/llm` | curator-tool-llm (paper annotation and chat, SSE streaming) |
 | `nlQueryURL` | `localhost:8095/api/nlquery` | `/api/nlquery` | NL→Cypher sidecar for `graph_query`; validates tokens against ws |
-| `curatorGraphBaseUrl` | newcurator.reactome.org | same | external link |
+| `curatorSiteUrl` | curator.reactome.org | same | external link |
 
 `llmOn` exists only in the dev file, and the only code that reads it is commented out.
 

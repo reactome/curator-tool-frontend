@@ -111,6 +111,16 @@ export interface ReactionRef {
   evidenceIds: string[];
   /** "inputs -> outputs (catalyst X)", to tell apart reactions that share a name (absent from an older service). */
   equation?: string;
+  /** The organism it is shown in: "Mus musculus" for a mouse reaction (absent from an older service: human). */
+  species?: string;
+  /** A model organism's reaction: the human reaction inferred from it, loaded with it (not a reaction of the draft). */
+  inferred?: InferredReaction | null;
+}
+
+/** The human reaction the service infers from a model organism's reaction (Reactome's inferredFrom). */
+export interface InferredReaction {
+  dbId: number;
+  name: string;
 }
 
 export interface SessionDetail extends SessionSummary {
@@ -303,6 +313,9 @@ export interface ReactionDetail {
   dbId: number | null;
   participants: Record<string, Participant>;
   evidence: Evidence[];
+  /** See ReactionRef (absent from an older service). */
+  species?: string;
+  inferred?: InferredReaction | null;
 }
 
 export interface Passage {
