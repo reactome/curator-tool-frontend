@@ -37,6 +37,21 @@ export function getFreeNodeId(preferred: number | string, cy: Core): string {
 }
 
 /**
+ * The selected elements, leaving out modification nodes (PTMs). Count these, not cy.$(':selected'), when a
+ * command needs a set number of selected elements.
+ *
+ * Selecting an entity selects its modification nodes too: PathwayDiagramComponent.handleReactomeEvent() forwards
+ * the diagram's select event to every node whose nodeReactomeId is the entity's, and the library's applyEvent()
+ * calls select() on them. So an entity with two PTMs, shift-selected with a pathway node, made four selected
+ * elements, not two. "Add Flow Line" counts the selection and was never offered for an entity with PTMs, and
+ * "Move Link to Selected Alias" did not work with such an alias either. The PTMs stay selected, so they are still
+ * shown highlighted with their entity.
+ */
+export function getSelectionWithoutModifications(cy: Core): any {
+    return cy.$(':selected').filter((element: any) => !element.hasClass('Modification'));
+}
+
+/**
  * The modification nodes drawn on a node. A modification names its parent node by id (nodeId); older ones only
  * by the parent's reactomeId, which can't tell aliases apart.
  */

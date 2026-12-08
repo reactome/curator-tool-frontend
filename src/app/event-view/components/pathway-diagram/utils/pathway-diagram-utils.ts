@@ -8,7 +8,7 @@ import { DataService } from "src/app/core/services/data.service";
 import { HyperEdge } from "./hyperedge";
 import { InstanceConverter } from "./instance-converter";
 import { REACTION_TYPES } from "src/app/core/models/reactome-schema.model";
-import { getModificationNodes } from "./node-alias";
+import { getModificationNodes, getSelectionWithoutModifications } from "./node-alias";
 import { PathwayDiagramComponent } from "../pathway-diagram.component";
 import { PathwayDiagramValidator } from "./pathway-diagram-validator";
 import { InstanceUtilities } from "src/app/core/services/instance.service";
@@ -396,7 +396,9 @@ export class PathwayDiagramUtilService {
         // Only editing component can support adding a flow line.
         if (!diagramComp.isEditing || !element)
             return false;
-        const selectedElements = diagramComp.diagram.cy.$(':selected');
+        // Not cy.$(':selected'): an entity's PTMs are selected with it, and counting them hid this
+        // action for every entity with PTMs. See getSelectionWithoutModifications().
+        const selectedElements = getSelectionWithoutModifications(diagramComp.diagram.cy);
         if (selectedElements.length == 1) {
             const selectedElement = selectedElements[0];
             if (selectedElement === element)
@@ -421,8 +423,9 @@ export class PathwayDiagramUtilService {
     }
 
     addFlowLine(elementUnderMouse: any, diagramComp: PathwayDiagramComponent) {
-        // Ensure exactly two nodes are selected
-        const selectedElements = diagramComp.diagram.cy.$(':selected');
+        // Ensure exactly two nodes are selected, not counting the PTMs selected with an entity
+        // (see isFlowLineAddable).
+        const selectedElements = getSelectionWithoutModifications(diagramComp.diagram.cy);
         if (selectedElements.length !== 2) {
             return; // Must have exactly two selected nodes
         }
