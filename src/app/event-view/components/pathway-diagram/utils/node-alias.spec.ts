@@ -2,7 +2,7 @@ import * as cytoscapeModule from 'cytoscape';
 import { Core } from 'cytoscape';
 
 import { EDGE_POINT_CLASS } from 'src/app/core/models/reactome-instance.model';
-import { createAlias, getModificationNodes, hasAliasableEnd, isAliasable, moveLinkToAlias } from './node-alias';
+import { createAlias, getModificationNodes, getSelectionWithoutModifications, hasAliasableEnd, isAliasable, moveLinkToAlias } from './node-alias';
 
 // allowSyntheticDefaultImports is off (see tsconfig.json), so reach the callable default export by hand.
 const cytoscape: typeof cytoscapeModule = (cytoscapeModule as any).default ?? cytoscapeModule;
@@ -80,5 +80,27 @@ describe('node-alias', () => {
 
   it('find no aliasable end on a link inside a reaction', () => {
     expect(hasAliasableEnd(cy.getElementById('1_input-->reaction_1'))).toBeFalse();
+  });
+});
+
+describe('getSelectionWithoutModifications', () => {
+  let cy: Core;
+
+  beforeEach(() => cy = cytoscape({
+    headless: true,
+    elements: [
+      { data: { id: '5205652', reactomeId: 5205652 }, classes: ['PhysicalEntity', 'Protein'] },
+      { data: { id: 'mod_5205652_9', reactomeId: 9, nodeReactomeId: 5205652, nodeId: '5205652' }, classes: ['Modification'] },
+      { data: { id: '68875', reactomeId: 68875 }, classes: ['Pathway', 'SUB'] },
+    ]
+  }));
+  afterEach(() => cy.destroy());
+
+  it('leaves out the modifications selected with their entity', () => {
+    cy.nodes().select();
+
+    expect(getSelectionWithoutModifications(cy).map((element: any) => element.id())).toEqual(['5205652', '68875']);
+    // They stay selected
+    expect(cy.getElementById('mod_5205652_9').selected()).toBeTrue();
   });
 });

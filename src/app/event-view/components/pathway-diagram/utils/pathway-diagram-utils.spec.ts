@@ -172,3 +172,61 @@ describe('PathwayDiagramUtilService.markLoadedFlowLines', () => {
     expect(cy.getElementById('flow').data('hyperEdgeId')).toBe('original');
   });
 });
+
+// Selecting an entity selects its PTMs (Modification nodes) too, see PathwayDiagramComponent.handleReactomeEvent().
+// Counting them hid "Add Flow Line" for every entity with PTMs.
+describe('PathwayDiagramUtilService flow lines from an entity with PTMs', () => {
+  let cy: Core;
+  let utils: { id2hyperEdge: Map<number | string, any> };
+
+  const diagramComp = () => ({ isEditing: true, diagram: { cy } } as any);
+  const isAddable = (element: any) =>
+    PathwayDiagramUtilService.prototype.isFlowLineAddable.call(utils, element, diagramComp());
+  const add = (elementUnderMouse: any) =>
+    PathwayDiagramUtilService.prototype.addFlowLine.call(utils, elementUnderMouse, diagramComp());
+
+  beforeEach(() => {
+    utils = { id2hyperEdge: new Map() };
+    cy = cytoscape({
+      headless: true,
+      elements: [
+        { data: { id: '1', reactomeId: 101 }, classes: ['PhysicalEntity', 'Protein'] },
+        // As ngx-reactome-diagram builds an entity's nodeAttachments
+        { data: { id: '1-901', reactomeId: 901, nodeId: '1', nodeReactomeId: 101 }, classes: 'Modification' },
+        { data: { id: '1-902', reactomeId: 902, nodeId: '1', nodeReactomeId: 101 }, classes: 'Modification' },
+        { data: { id: '2', reactomeId: 202 }, classes: ['Pathway', 'SUB'] }
+      ]
+    });
+    // The entity and its PTMs, as clicking the entity leaves them
+    cy.nodes('#1, #1-901, #1-902').select();
+  });
+
+  afterEach(() => cy.destroy());
+
+  it('offers a flow line from the selected entity to the pathway under the mouse', () => {
+    expect(isAddable(cy.getElementById('2'))).toBeTrue();
+  });
+
+  it('offers a flow line when the entity and the pathway are both selected', () => {
+    cy.getElementById('2').select();
+
+    expect(isAddable(cy.getElementById('2'))).toBeTrue();
+    expect(isAddable(cy.getElementById('1'))).toBeTrue();
+  });
+
+  it('adds the flow line between the entity and the pathway', () => {
+    cy.getElementById('2').select();
+
+    add(cy.getElementById('2'));
+
+    const flowLines = cy.edges().filter((edge: any) => edge.data('edgeType') === 'FlowLine');
+    expect(flowLines.length).toBe(1);
+    expect(flowLines[0].source().id()).toBe('1');
+    expect(flowLines[0].target().id()).toBe('2');
+    expect(utils.id2hyperEdge.has('101-202')).toBeTrue();
+  });
+
+  it('still offers nothing for the entity alone', () => {
+    expect(isAddable(cy.getElementById('1'))).toBeFalse();
+  });
+});

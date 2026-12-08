@@ -667,7 +667,7 @@ A persistent toolbar sits above the diagram canvas with icon buttons (hover for 
 *Conditionally:*
 - On a reaction edge: **Add Edge Point**, **Enable/Disable Edge Editing**
 - On a reaction node, while editing with edge editing enabled: **Remove Reaction**
-- **Add Flow Line** / (on a flow line) **Add Edge Point**, **Remove Flow Line**
+- **Add Flow Line** (select an entity and shift-select a pathway node, or the other way round, then right-click one of them; the modifications shown on an entity are selected with it but don't count) / (on a flow line) **Add Edge Point**, **Remove Flow Line**
 - **Unlock Diagram** (when you hold the lock)
 - **Resize** / **Disable Resizing** (nodes/compartments)
 - **Delete Compartment**, **Insert Compartment**

@@ -14,7 +14,7 @@ import { PathwayDiagramUtilService } from './utils/pathway-diagram-utils';
 import { ReactomeEvent } from 'ngx-reactome-cytoscape-style';
 import { Position } from 'ngx-reactome-diagram/lib/model/diagram.model';
 import { REACTION_TYPES } from 'src/app/core/models/reactome-schema.model';
-import { createAlias, getModificationNodes, hasAliasableEnd, isAliasable, moveLinkToAlias } from './utils/node-alias';
+import { createAlias, getModificationNodes, getSelectionWithoutModifications, hasAliasableEnd, isAliasable, moveLinkToAlias } from './utils/node-alias';
 import { EDGE_POINT_CLASS, LABEL_CLASS, Instance, DiagramLock } from 'src/app/core/models/reactome-instance.model';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
@@ -1632,7 +1632,9 @@ export class PathwayDiagramComponent implements AfterViewInit, OnInit, OnDestroy
 
   /** The single selected node, if it is one that a link could be moved to. */
   private getSelectedAlias(): any {
-    const selected = this.diagram.cy.$('node:selected');
+    // Not counting the PTMs selected with the alias, which made an alias with PTMs never count as
+    // the single selected node. See getSelectionWithoutModifications().
+    const selected = getSelectionWithoutModifications(this.diagram.cy).nodes();
     return selected.length === 1 && isAliasable(selected[0]) ? selected[0] : undefined;
   }
 

@@ -1,5 +1,6 @@
 ### Next build
 
+- Fixed: in diagram editing, **Add Flow Line** was not offered for an entity with modifications (PTMs) drawn on it. Selecting such an entity also selects its modifications, and these were counted as extra selected nodes. **Move Link to Selected Alias** failed in the same way when the selected copy had modifications. Both now count only the entity.
 - Changed: when you change an instance's schema class to **FailedReaction**, its `output` is now left empty instead of keeping the outputs of the old class, because a failed reaction has no outputs. Its other attributes, such as `input`, are kept as before.
 
 ### Build on December 1, 2026
