@@ -443,7 +443,7 @@ The title reads **"{SchemaClass}: {displayName} [{dbId}]"**. It turns **red** wh
 - `compare_arrows` — **compare two instances** (opens a *"Compare {name} to"* picker)
 - `merge_type` — **merge with another instance** (opens the [Merge Instances dialog](#98-supporting-dialogs))
 - `swap_horiz` — **change schema class** (opens the [Change Schema Class dialog](#98-supporting-dialogs))
-- `open_in_new` — **open in curator graph** (external; disabled for new instances)
+- `open_in_new` — **open at curator.reactome.org** (external; disabled for new instances)
 - `account_tree` — **open schema view** *(in Event View)* / `timeline` — **open event view** *(in Schema View)* — event classes only
 
 ### 9.3 Attribute Editing Quick Reference
@@ -530,7 +530,7 @@ Highlights are removed automatically when you click **OK** (keep changes) or **C
 - **Delete** — titled *Delete "{name} [{dbId}]"*, with an optional structural-change warning and a **Show Referrers / Hide Referrers** toggle; **Delete** / **Cancel**. A separate **Confirm Delete** step notes that database instances are only removed after you commit the deletion. You may also be offered to **create a "Deleted" instance** to record the deletion.
 - **Match Instances** — titled *Matched instances for {name}*; select an existing instance and click **OK** to navigate to it.
 - **Create a New Instance** — pick a schema class, then fill in attributes; **OK** / **Cancel**.
-- **Change Schema Class** — titled **"Change Schema Class"**. Shows the **Current class** and the instance as `{displayName} [{dbId}]`, then a **New schema class** dropdown listing the concrete classes (the current class excluded). On open it loads the class list and checks every referrer (**"Loading classes and checking referrers…"**). If the chosen class would break any reference, a block appears headed *"{NewClass} is not accepted by these referrers:"* listing each offending referrer as a clickable `{displayName} [{dbId}]` link (tooltip **"open in new tab"**, opens the referrer in a new tab) with the attribute and its allowed classes, plus the hint *"Resolve or remove these references before changing the class."* The **Change Class** button (`check`) stays disabled until a valid, conflict-free class is selected; **Cancel** (`close`) closes without changes. Applying keeps the same dbId, preserves shared attribute values, regenerates the display name, and reloads the instance (no separate confirmation step).
+- **Change Schema Class** — titled **"Change Schema Class"**. Shows the **Current class** and the instance as `{displayName} [{dbId}]`, then a **New schema class** dropdown listing the concrete classes (the current class excluded). On open it loads the class list and checks every referrer (**"Loading classes and checking referrers…"**). If the chosen class would break any reference, a block appears headed *"{NewClass} is not accepted by these referrers:"* listing each offending referrer as a clickable `{displayName} [{dbId}]` link (tooltip **"open in new tab"**, opens the referrer in a new tab) with the attribute and its allowed classes, plus the hint *"Resolve or remove these references before changing the class."* The **Change Class** button (`check`) stays disabled until a valid, conflict-free class is selected; **Cancel** (`close`) closes without changes. Applying keeps the same dbId, preserves shared attribute values (except `output`, which is left empty when the new class is **FailedReaction**), regenerates the display name, and reloads the instance (no separate confirmation step).
 - **Set Stoichiometry** — titled **"Set Stoichiometry"**. Shows the value's display name and a **Number of copies** numeric input (minimum 1; **Enter** confirms), with a hint **"Currently {n}."** **OK** (`check`) applies the new count; **Cancel** (`close`) leaves it unchanged.
 - **Merge Instances** — see [Merging two instances](#99-merging-two-instances).
 
@@ -814,7 +814,7 @@ Click a reaction to see its details on the right, from top to bottom:
 Issues are what Paper2Path found worth your attention: a reaction that may not be one, a catalyst no quote supports, an identifier that could not be found, a compartment the paper does not give, and so on. Each is listed where it belongs: a reaction's issues in its panel, an entity's in its panel (and under the entity in the panel of every reaction that uses it), and the rest under **General issues**.
 
 - Each issue has **Resolve** and **Dismiss**, and **Reopen** once settled. **Resolved or dismissed (N)** shows the settled ones again.
-- When Paper2Path suggests a fix for an issue, the fix is shown right under it (**Suggested fix**). Like a proposal in the chat, it shows why, what it changes and the quotes behind it. Nothing changes until you click **Accept**; **Reject** discards it. An accepted fix settles its issue.
+- When Paper2Path suggests a fix for an issue, the fix is shown right under it (**Suggested fix**). Like a proposal in the chat, it shows why, what it changes and the quotes behind it. Nothing changes until you click **Accept**; **Reject** discards it. An accepted fix settles its issue. Applying a fix takes a few seconds, since the whole annotation is checked again: the card says *Applying the fix and updating the annotation…*, a thin bar runs along the top of the window, and **Accept**, **Reject**, **Resolve**, **Dismiss**, **Keep** and **Remove** wait everywhere on the page until the update is shown. You can keep reading and scrolling meanwhile.
 - An issue of a reaction that may be removed (see **Keep this reaction?**) is greyed out, with *"matters only if you keep the reaction"*.
 - Notes are held back behind **Notes (N)** in an entity's list; a note that comes with a fix, such as a suggested compartment, is always shown.
 
@@ -1025,7 +1025,7 @@ A tour highlights UI elements step by step. The step card shows **"Step X / N"**
 2. Click **change schema class** (`swap_horiz`) to open the **Change Schema Class** dialog.
 3. Pick a **New schema class**. WebBench checks every referrer against the new class.
 4. If any referrer would no longer accept the instance, resolve or remove those references first (open each offending referrer in a new tab from the list), then reopen the dialog.
-5. When the class is conflict-free, click **Change Class**. The dbId is kept and shared attribute values are preserved; commit the resulting Updated Instance.
+5. When the class is conflict-free, click **Change Class**. The dbId is kept and shared attribute values are preserved (a **FailedReaction** gets no `output`); commit the resulting Updated Instance.
 
 ### H) Set stoichiometry on a multivalued value
 

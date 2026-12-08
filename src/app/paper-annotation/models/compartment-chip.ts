@@ -4,7 +4,7 @@ import { Participant } from './llm-api.models';
 export interface CompartmentChip {
   label: string;
   tip: string;
-  /** stated | shown | parts | curator | none: the chip's style. */
+  /** stated | shown | parts | curator | none: the chip's style (a set member's chip is styled as parts). */
   cls: string;
 }
 
@@ -14,7 +14,8 @@ export function compartmentChip(p: Participant): CompartmentChip {
   switch (name ? p.compartment_source : 'none') {
     case 'stated': return { label: name!, tip: `Stated in the paper${quote}`, cls: 'stated' };
     case 'shown': return { label: name!, tip: `Shown by the paper's experiment${quote}`, cls: 'shown' };
-    case 'parts': return { label: name!, tip: 'All its components are placed there by the paper', cls: 'parts' };
+    case 'parts': return { label: name!, tip: 'All its components (or members) are placed there by the paper', cls: 'parts' };
+    case 'set': return { label: name!, tip: `Where the set it belongs to is (a set's members share its compartment)${quote}`, cls: 'parts' };
     case 'curator': return { label: name!, tip: 'Set by a curator (not from the paper)', cls: 'curator' };
     case 'none': {
       const s = p.compartment_suggested?.display_name;

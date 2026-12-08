@@ -6,5 +6,6 @@
 .reason { margin: 6px 0; color: #333; }
 .diff { margin: 6px 0; padding-left: 18px; font-family: ui-monospace, Menlo, monospace; font-size: 12px; word-break: break-word; }
 .toggle { padding: 0; min-width: 0; font-size: 12px; }
-.actions { display: flex; gap: 8px; margin-top: 6px; }
+.actions { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.working { display: inline-flex; align-items: center; gap: 6px; color: #555; font-size: 13px; }
 .error { color: #7a1c14; font-size: 13px; margin-top: 4px; }

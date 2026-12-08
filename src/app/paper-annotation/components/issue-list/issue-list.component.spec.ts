@@ -1,3 +1,4 @@
+import { AnnotationActivityService } from '../../services/annotation-activity.service';
 import { of, throwError } from 'rxjs';
 import { Issue, Proposal } from '../../models/llm-api.models';
 import { LlmApiError } from '../../services/llm-api.service';
@@ -15,7 +16,7 @@ describe('IssueListComponent', () => {
 
   beforeEach(() => {
     api = jasmine.createSpyObj('LlmApiService', ['setIssueStatus']);
-    list = new IssueListComponent(api);
+    list = new IssueListComponent(api, new AnnotationActivityService());
     list.sessionId = 's1';
   });
 
@@ -57,14 +58,14 @@ describe('IssueListComponent', () => {
     expect(list.error).toContain('down');
   });
 
-  it('passes a decided fix on and asks for a re-read', () => {
+  it('passes a decided fix on, without also asking for a re-read (the page re-reads for the fix: once, not twice)', () => {
     const got: Proposal[] = [];
     let changes = 0;
     list.proposalDecided.subscribe(p => got.push(p));
     list.changed.subscribe(() => changes++);
     list.onDecided(fix('p1', 'accepted'));
     expect(got.map(p => p.id)).toEqual(['p1']);
-    expect(changes).toBe(1);
+    expect(changes).toBe(0);
   });
 
   it('lists only issues, or only notes, when asked', () => {

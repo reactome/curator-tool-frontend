@@ -18,6 +18,7 @@ export interface QAView {
   llmUsed: boolean;
 }
 import { LlmApiError, LlmApiService } from '../../services/llm-api.service';
+import { AnnotationActivityService } from '../../services/annotation-activity.service';
 
 @Component({
   selector: 'app-reaction-detail',
@@ -64,15 +65,15 @@ export class ReactionDetailComponent implements OnChanges, OnDestroy {
   /** Asking "remove this reaction?" before doing it. */
   confirmRemove = false;
   removing = false;
-  /** Keeping or removing it from the "keep this reaction?" question. */
-  deciding = false;
   /** "As Reactome instances": what loading creates, the panel's main output, so it starts open. */
   showInstances = true;
+  /** "Human reaction inferred from it" (a model organism's reaction): open, it is what the pathway gets. */
+  showInferred = true;
 
   /** The Cancel button of an open remove question: it takes the focus, so Enter or Escape keeps the reaction. */
   @ViewChild('cancelRemoveButton', { read: ElementRef }) cancelRemoveButton?: ElementRef<HTMLButtonElement>;
 
-  constructor(private api: LlmApiService) {}
+  constructor(private api: LlmApiService, public activity: AnnotationActivityService) {}
 
   askRemove(): void {
     this.confirmRemove = true;
@@ -218,15 +219,15 @@ export class ReactionDetailComponent implements OnChanges, OnDestroy {
 
   /** Keep it: dismiss the reasons to question it and reject the suggestion to remove it. */
   keep(): void {
+    if (this.activity.busy) return;
     const calls: Observable<unknown>[] = this.keepReasons.map(r => this.api.setIssueStatus(this.sessionId, r.id, 'dismissed'));
     const p = this.removalProposal;
     if (p) calls.push(this.api.reject(this.sessionId, p.id));
-    this.deciding = true;
     this.error = null;
     const call: Observable<unknown> = calls.length ? forkJoin(calls) : of(null);
-    call.subscribe({
-      next: () => { this.deciding = false; this.changed.emit(); },
-      error: (e: LlmApiError) => { this.deciding = false; this.error = e.message; }
+    this.activity.decide(call).subscribe({
+      next: () => this.changed.emit(),
+      error: (e: LlmApiError) => this.error = e.message
     });
   }
 
@@ -235,9 +236,9 @@ export class ReactionDetailComponent implements OnChanges, OnDestroy {
     this.remove();
   }
 
+  /** The page re-reads the session for a decided fix; `changed` is not also emitted (that re-read it twice). */
   onFixDecided(p: Proposal): void {
     this.proposalDecided.emit(p);
-    this.changed.emit();
   }
 
   /** "UB (S65 O-phospho-L-serine)". */
@@ -279,9 +280,10 @@ export class ReactionDetailComponent implements OnChanges, OnDestroy {
   /** Remove the reaction from the draft (after the curator confirmed). The page re-reads everything. */
   remove(): void {
     const key = this.reactionKey;
+    if (this.activity.busy) return;
     this.removing = true;
     this.error = null;
-    this.api.removeReaction(this.sessionId, key).subscribe({
+    this.activity.decide(this.api.removeReaction(this.sessionId, key)).subscribe({
       next: () => { this.removing = false; this.confirmRemove = false; this.removed.emit(key); },
       error: (e: LlmApiError) => { this.removing = false; this.error = e.message; }
     });
