@@ -1,3 +1,6 @@
+### Build on December 5, 2026
+
+- Bug fix: in **Ask the Graph**, clicking a dbId or a name in the instance list of a result opened the instance in the same tab, and the conversation was lost: going **Back** showed an empty page. These links now open the instance in a new tab, as **launch instance** already did, so the conversation stays where it is.
 ### Next build
 
 - Changed: when you change an instance's schema class to **FailedReaction**, its `output` is now left empty instead of keeping the outputs of the old class, because a failed reaction has no outputs. Its other attributes, such as `input`, are kept as before.

@@ -22,7 +22,7 @@
             &nbsp;
           </ng-template>
           <ng-container *ngIf="!blockRoute; else staticDbId">
-            <a [routerLink]=routerNavigationUrl (mouseenter)="setNavigationUrl(element)">{{element.dbId}}</a>
+            <a [routerLink]=routerNavigationUrl [target]="linkTarget" (mouseenter)="setNavigationUrl(element)">{{element.dbId}}</a>
           </ng-container>
           <ng-template #staticDbId>
             <a (click)="onInstanceLinkClicked(element)" class="ng-star-inserted" style="text-decoration: underline;">
@@ -53,7 +53,7 @@
           </ng-container>
           <ng-container *ngIf="!isSelection">
             <ng-container *ngIf="!blockRoute; else staticDbId">
-              <a [routerLink]=routerNavigationUrl (mouseenter)="setNavigationUrl(element)">{{element.displayName}}</a>
+              <a [routerLink]=routerNavigationUrl [target]="linkTarget" (mouseenter)="setNavigationUrl(element)">{{element.displayName}}</a>
             </ng-container>
             <ng-template #staticDbId>
               <a (click)="onInstanceLinkClicked(element)" class="ng-star-inserted" style="text-decoration: underline;">

@@ -270,5 +270,18 @@ describe('InstanceListTableComponent', () => {
 
       expect(component.routerNavigationUrl).toEqual('/schema_view/instance/100');
     });
+
+    it('opens links in the same tab by default', () => {
+      build();
+
+      expect(component.linkTarget).toBeUndefined();
+    });
+
+    it('opens links in a new tab when asked, so the host page is kept (Ask the Graph)', () => {
+      build([], '/graph_query');
+      component.openInNewTab = true;
+
+      expect(component.linkTarget).toEqual('_blank');
+    });
   });
 });
