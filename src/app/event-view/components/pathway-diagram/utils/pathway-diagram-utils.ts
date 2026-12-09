@@ -14,6 +14,7 @@ import { PathwayDiagramValidator } from "./pathway-diagram-validator";
 import { InstanceUtilities } from "src/app/core/services/instance.service";
 import { SelectInstanceDialogService } from "src/app/schema-view/list-instances/components/select-instance-dialog/select-instance-dialog.service";
 import { assignCompartmentZOrder, COMPARTMENT_LABEL_Z_INDEX } from "./compartment-z-order";
+import { assignEntityZOrder } from "./entity-z-order";
 
 @Injectable()
 export class PathwayDiagramUtilService {
@@ -41,6 +42,15 @@ export class PathwayDiagramUtilService {
      */
     updateCompartmentZOrder(cy: Core) {
         assignCompartmentZOrder(cy);
+    }
+
+    /**
+     * Stack the entities in cy by how they are laid out: an entity inside the bounds of another
+     * one (e.g. a subunit drawn inside its complex) is put above it (see entity-z-order.ts).
+     * @param cy
+     */
+    updateEntityZOrder(cy: Core) {
+        assignEntityZOrder(cy);
     }
 
     private assignLabelToCompartment(node: any, cy: Core) {
@@ -898,7 +908,9 @@ export class PathwayDiagramUtilService {
                 // Borrow nodeAttachment (modification) for the timebeing
                 classes: ['Modification', 'resizing']
             };
-            diagram.cy.add(node);
+            // Above every entity, which is stacked by nesting (see entity-z-order.ts): otherwise
+            // the widgets of a subunit drawn inside a complex would be partly under that subunit.
+            diagram.cy.add(node).style('z-index', COMPARTMENT_LABEL_Z_INDEX);
         }
     }
 

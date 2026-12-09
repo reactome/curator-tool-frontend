@@ -839,6 +839,9 @@ export class PathwayDiagramComponent implements AfterViewInit, OnInit, OnDestroy
     // left behind for disableEditing() to miss.
     this.diagramUtils.removeEditingArtifacts(this.diagram);
     this.diagramUtils.updateCompartmentZOrder(this.diagram.cy);
+    // Subunits drawn inside a complex are not its children, so without this a complex listed
+    // after its subunits in the diagram JSON covers them (see entity-z-order.ts).
+    this.diagramUtils.updateEntityZOrder(this.diagram.cy);
     // Must run before enableEditing() below, which groups edges into HyperEdges by hyperEdgeId.
     this.diagramUtils.markLoadedFlowLines(this.diagram.cy);
     // Any resizing widgets are transient UI state and must never survive a (re)load - otherwise
@@ -886,11 +889,14 @@ export class PathwayDiagramComponent implements AfterViewInit, OnInit, OnDestroy
       if (this.isEditing)
         this.pushUndoSnapshot();
     });
-    // Compartments are stacked by which one lies inside which, so restack once one has been moved or resized.
+    // Compartments and entities are each stacked by which one lies inside which, so restack once
+    // one has been moved or resized (a resize widget's 'resizing' node is dragged, not the node itself).
     this.diagram.cy.on('dragfree', 'node', (e: any) => {
       const node = e.target;
       if ((node.hasClass('Compartment') && !node.hasClass(LABEL_CLASS)) || node.hasClass('resizing'))
         this.diagramUtils.updateCompartmentZOrder(this.diagram.cy);
+      if ((node.hasClass('PhysicalEntity') && !node.hasClass('Modification')) || node.hasClass('resizing'))
+        this.diagramUtils.updateEntityZOrder(this.diagram.cy);
     });
     // Keep the toolbar's "Align Centers" buttons in sync with the current selection.
     this.diagram.cy.on('select unselect', 'node', () => {

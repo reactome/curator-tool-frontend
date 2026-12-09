@@ -4,6 +4,7 @@
 - Bug fix: in **Ask the Graph**, clicking a dbId or a name in the instance list of a result opened the instance in the same tab, and the conversation was lost: going **Back** showed an empty page. These links now open the instance in a new tab, as **launch instance** already did, so the conversation stays where it is.
 ### Next build
 
+- Fixed: in diagram editing, a complex could show up as an empty box although its subunits are drawn inside it. The box was drawn over them whenever the complex came after its subunits in the diagram, which happens, for example, after the complex has been redrawn. CKM in *Assembly of mediator complex* (rice) was affected this way. An entity drawn inside another one is now always shown on top of it, whatever the order, also after you move or resize either of them.
 - Fixed: in diagram editing, **Add Flow Line** was not offered for an entity with modifications (PTMs) drawn on it. Selecting such an entity also selects its modifications, and these were counted as extra selected nodes. **Move Link to Selected Alias** failed in the same way when the selected copy had modifications. Both now count only the entity.
 - Changed: when you change an instance's schema class to **FailedReaction**, its `output` is now left empty instead of keeping the outputs of the old class, because a failed reaction has no outputs. Its other attributes, such as `input`, are kept as before.
 
