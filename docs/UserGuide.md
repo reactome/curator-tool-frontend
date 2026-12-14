@@ -445,6 +445,10 @@ The title reads **"{SchemaClass}: {displayName} [{dbId}]"**. It turns **red** wh
 - `swap_horiz` — **change schema class** (opens the [Change Schema Class dialog](#98-supporting-dialogs))
 - `open_in_new` — **open at curator.reactome.org** (external; disabled for new instances)
 - `account_tree` — **open schema view** *(in Event View)* / `timeline` — **open event view** *(in Schema View)* — event classes only
+- `library_add` — **clone with subunits** *(Complex)* / **clone with contained events** *(Pathway)* — see [Deep cloning and disease variants](#910-deep-cloning-and-disease-variants)
+- `dynamic_feed` — **deep clone set** *(DefinedSet)* — see [9.10](#910-deep-cloning-and-disease-variants)
+- `biotech` — **create variant EWAS** *(EntityWithAccessionedSequence)* — see [9.10](#910-deep-cloning-and-disease-variants)
+- `call_split` — **clone the complexes and sets holding this EWAS for a variant** *(EntityWithAccessionedSequence without a disease)* — see [9.10](#910-deep-cloning-and-disease-variants)
 
 ### 9.3 Attribute Editing Quick Reference
 
@@ -558,6 +562,43 @@ Clicking **Merge** creates the instance, generates its display name, stages it a
 - The source is then **marked for deletion**.
 
 Nothing reaches the database until you commit the staged changes; until then the merge can be undone by resetting the staged instances.
+
+### 9.10 Deep cloning and disease variants
+
+These tools, ported from the desktop Curator Tool, help you annotate disease variants without building every mutant instance by hand. They are behind the **more_horiz** button of the instance editor. Everything they create is a staged new instance: it shows under **New Instances**, and nothing reaches the database until you commit it the usual way.
+
+The cloning tools below copy every attribute except the ones a clone never inherits (`stableIdentifier`, `created`, `modified`, `authored`, `edited`, `reviewed`, `revised`, `_doRelease`, `releaseStatus`, `releaseDate`, `doi`, the review status, and the attributes that can't be edited by hand). Unlike the plain clone (`content_copy`), they regenerate the display name of each clone instead of calling it *"Clone of …"*. Attributes that point to other instances keep pointing to the same instances, unless the tool says otherwise.
+
+**Clone with subunits** (`library_add`, on a Complex) clones the complex and, all the way down, every instance in its `hasComponent`. On a Pathway, **Clone with contained events** does the same along `hasEvent`. The dialog first lists every instance that will be cloned and how many there are. A subunit that occurs more than once, to give its stoichiometry or because two parts of the complex share it, is cloned once, and every occurrence points to that clone. Click **Clone** to create them; the new top-level complex or pathway opens.
+
+**Deep clone set** (`dynamic_feed`, on a DefinedSet) clones the set and every member. It works only when every member is an EntityWithAccessionedSequence; otherwise the dialog says which members are not. The new set lists the cloned members. Each of these options is off until you tick it:
+
+- **Rename the cloned members** — either **find/replace and prefix**, applied to each member's first name (the find text is matched as plain text), or **a name per member**, typed in the member table. The new name goes first in the clone's `name`.
+- **Add a modified residue to each cloned member** — choose the class (default **ModifiedResidue**) and its `psiMod` (or `modification`, for classes that have one). Each member gets its own new residue, with `referenceSequence` set to that member's `referenceEntity`. Tick **Set the coordinate per member** to type a coordinate for each one. Other attributes of the residues can be edited afterwards.
+- **Replace the compartment** of the cloned members and the new set.
+- **Create a Reaction** with the original set as input and the new set as output, named *(auto-generated) {set name} Modification*.
+
+**Create variant EWAS** (`biotech`, on an EWAS) builds a mutant EWAS and its modified residue from a short name. Opened from a wild-type EWAS, it starts with that EWAS's first name, species, compartment and coordinates. Choose the **Variant type**; the name must follow its pattern:
+
+| Variant type | Name | EWAS coordinates | Modified residue |
+|---|---|---|---|
+| Missense (ReplacedResidue) | `KRAS G12D` | the start and end you enter | ReplacedResidue at 12, `psiMod` *glycine removal* and *L-aspartic acid residue* |
+| Nonsense (NonsenseMutation) | `TP53 R213*` | 1 to 212 | NonsenseMutation at 213, `psiMod` *L-arginine removal* |
+| Frameshift (FragmentReplacedModification) | `APC E1309Dfs*4` plus the altered fragment | 1 to 1311 (position + N − 2) | FragmentReplacedModification of 1309 to 1311 with the altered fragment |
+| Fusion (FragmentInsertionModification) | `BCR(1-902)-ABL1(27-1130) fusion`, optional altered fragment | 1 to 902 of the first gene | FragmentInsertionModification at 903 of ABL1 residues 27 to 1130; with a fragment, also a FragmentReplacedModification at 902 |
+
+The EWAS's `referenceEntity` (and the residue's `referenceSequence`) is the ReferenceGeneProduct with that gene name in the chosen species. The defaults are **Homo sapiens**, the disease **cancer** and the reference database **COSMIC**. Type the identifiers (e.g. COSMIC ids) and PMIDs separated by `|`; each identifier becomes a new DatabaseIdentifier in `crossReference`, and a PMID not in the database gets a new LiteratureReference filled from PubMed. Click **Preview** to see every instance that will be created, or a message saying what is wrong (a name that doesn't fit the pattern, a gene with no ReferenceGeneProduct in the species, a PsiMod that can't be found). Any change to the form clears the preview. **Create** then makes the instances. From there, **Open the new EWAS**, or, when you started from a wild-type EWAS, **Clone containers with this variant…** (below).
+
+The **Batch file** tab takes the tab-separated file of the desktop tool's variant import, one variant per row, with the columns `name`, `hasModifiedResidue` (the variant type), `compartment.DB_ID`, `FragmentReplacedModification.alteredAminoAcidFragment`, `DatabaseIdentifer.referenceDatabase.DB_ID`, `DatabaseIdentifier.identifier`, `disease.DB_ID`, `pmid` (optional) and `species.DB_ID`. Missense rows also need `startCoordinate` and `endCoordinate` columns. Each row reports whether it was created or what went wrong, and a row that fails doesn't stop the others. Click a created row to open its EWAS.
+
+**Clone the complexes and sets holding this EWAS for a variant** (`call_split`, on an EWAS with no disease) makes disease versions of the complexes and sets that contain the wild type, with the variant in place of the wild type. Choose the variant EWAS (it is already chosen when you come from **Create variant EWAS**). The dialog finds every Complex and EntitySet that holds the wild type, directly or through each other, and shows them as a tree under the wild type. Complexes and sets that already have a disease are left out and listed below the tree.
+
+- Tick the containers you want disease versions of. Ticking one also ticks every container between it and the wild type, since those must be cloned for the variant to reach it. You can't untick a container while a ticked container holds it.
+- The table lists the containers that will be cloned, the deepest first, with the proposed name of each disease version. The wild type's name is replaced by the variant's wherever it appears in the container's first name; otherwise the variant's name is put in front. Edit any name before cloning.
+- For each container, the table also lists the reactions that use it, as an input, through a catalyst activity or as a regulator, for your information. Reactions are not cloned.
+- A set with other members besides the wild type keeps them in its disease version; only the wild type is swapped. Tick **drop the other members** to keep only the swapped-in ones in that set.
+
+**Clone** creates the disease versions. In each one, the wild type, and every container that was cloned, is replaced by its new version, in the same order and as many times as before, so stoichiometry is kept. Parts that don't lead to the wild type are shared with the original, not cloned. Each clone gets the variant's `disease`. The dialog lists what it created; click **Open** to go to the top-level clone.
 
 ---
 

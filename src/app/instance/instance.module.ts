@@ -45,6 +45,10 @@ import { AngularEditorModule } from "@kolkov/angular-editor";
 import { DeletionCommitModule } from "./deletion-commit/deletion-commit.module";
 import { MatchInstancesDialogComponent } from './components/match-instances-dialog/match-instances-dialog.component';
 import { ClassNameIconComponent } from '../event-view/components/event-tree/class-name-icon/class-name-icon.component';
+import { RecursiveCloneDialogComponent } from './components/variant-curation/recursive-clone-dialog/recursive-clone-dialog.component';
+import { EntitySetDeepCloneDialogComponent } from './components/variant-curation/entity-set-deep-clone-dialog/entity-set-deep-clone-dialog.component';
+import { VariantEwasDialogComponent } from './components/variant-curation/variant-ewas-dialog/variant-ewas-dialog.component';
+import { VariantContainerDialogComponent } from './components/variant-curation/variant-container-dialog/variant-container-dialog.component';
 
 @NgModule({
     declarations: [
@@ -67,6 +71,10 @@ import { ClassNameIconComponent } from '../event-view/components/event-tree/clas
         StoichiometryDialogComponent,
         ChangeClassDialogComponent,
         MatchInstancesDialogComponent,
+        RecursiveCloneDialogComponent,
+        EntitySetDeepCloneDialogComponent,
+        VariantEwasDialogComponent,
+        VariantContainerDialogComponent,
     ],
   imports: [
     CommonModule,

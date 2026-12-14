@@ -82,6 +82,25 @@
             (click)="createEwasFromReferenceGeneProduct()" matTooltip="create EWAS from ReferenceGeneProduct">
             <mat-icon>science</mat-icon>
           </button>
+          <button *ngIf="instance.schemaClassName === 'Complex' || instance.schemaClassName === 'Pathway'" mat-icon-button
+            color="primary" class="v-center" (click)="cloneRecursively()"
+            [matTooltip]="instance.schemaClassName === 'Complex' ? actionButtons.CLONE_WITH_SUBUNITS.tooltip : actionButtons.CLONE_WITH_EVENTS.tooltip">
+            <mat-icon>{{ actionButtons.CLONE_WITH_SUBUNITS.name }}</mat-icon>
+          </button>
+          <button *ngIf="instance.schemaClassName === 'DefinedSet'" mat-icon-button color="primary" class="v-center"
+            (click)="deepCloneSet()" [matTooltip]="actionButtons.DEEP_CLONE_SET.tooltip">
+            <mat-icon>{{ actionButtons.DEEP_CLONE_SET.name }}</mat-icon>
+          </button>
+          <ng-container *ngIf="instance.schemaClassName === 'EntityWithAccessionedSequence'">
+            <button mat-icon-button color="primary" class="v-center" (click)="createVariantEwas()"
+              [matTooltip]="actionButtons.CREATE_VARIANT_EWAS.tooltip">
+              <mat-icon>{{ actionButtons.CREATE_VARIANT_EWAS.name }}</mat-icon>
+            </button>
+            <button *ngIf="isWildTypeEwas()" mat-icon-button color="primary" class="v-center"
+              (click)="cloneContainersForVariant()" [matTooltip]="actionButtons.CLONE_VARIANT_CONTAINERS.tooltip">
+              <mat-icon>{{ actionButtons.CLONE_VARIANT_CONTAINERS.name }}</mat-icon>
+            </button>
+          </ng-container>
           <button mat-icon-button color="primary" class="v-center" (click)="changeSchemaClass()"
             matTooltip="change schema class">
             <mat-icon>swap_horiz</mat-icon>

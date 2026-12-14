@@ -3,7 +3,8 @@ import { ActivatedRoute, Router } from "@angular/router";
 import { PageTitleService } from 'src/app/core/services/page-title.service';
 import { Store } from '@ngrx/store';
 import { Instance } from 'src/app/core/models/reactome-instance.model';
-import { SchemaClass } from 'src/app/core/models/reactome-schema.model';
+import { ACTION_BUTTONS, SchemaClass } from 'src/app/core/models/reactome-schema.model';
+import { VariantCurationDialogService } from '../variant-curation/variant-curation-dialog.service';
 import { DataService } from 'src/app/core/services/data.service';
 import { BookmarkActions } from 'src/app/schema-view/instance-bookmark/state/bookmark.actions';
 import { NewInstanceActions } from '../../state/instance.actions';
@@ -100,6 +101,8 @@ export class InstanceViewComponent implements OnInit, OnDestroy {
   readonly dialog = inject(MatDialog);
   private readonly diagramSyncDialogService = inject(DiagramSyncDialogService);
   private readonly syncService = inject(DatabaseSyncService);
+  private readonly variantCurationDialogs = inject(VariantCurationDialogService);
+  readonly actionButtons = ACTION_BUTTONS;
   // dbId of the displayed Pathway once it is known to have a PathwayDiagram. Kept as a dbId rather
   // than a flag so an answer that arrives after the curator has moved on can't switch the button
   // on for the next instance.
@@ -1086,6 +1089,68 @@ export class InstanceViewComponent implements OnInit, OnDestroy {
     // Make sure the edited object is the one cached, then stage it as an update.
     this.dataService.registerInstance(instance.source ?? instance);
     this.instUtils.registerUpdatedInstance('schemaClass', instance);
+  }
+
+  /**
+   * "Clone with subunits" for a Complex (along hasComponent) and "Clone with contained events" for a
+   * Pathway (along hasEvent): previews, then clones the whole hierarchy and opens the new root.
+   */
+  cloneRecursively() {
+    if (!this.instance)
+      return;
+    const attributeName = this.instance.schemaClassName === 'Pathway' ? 'hasEvent' : 'hasComponent';
+    this.variantCurationDialogs.openRecursiveClone(this.instance, attributeName)
+      .subscribe(clone => this.openStagedInstance(clone));
+  }
+
+  /** Deep clone of a DefinedSet of EWASes (the desktop EntitySetDeepCloneDialog). */
+  deepCloneSet() {
+    if (!this.instance)
+      return;
+    this.variantCurationDialogs.openEntitySetDeepClone(this.instance)
+      .subscribe(newSet => this.openStagedInstance(newSet));
+  }
+
+  /** A wild-type EWAS: no disease. Only these have containers worth cloning for a variant. */
+  isWildTypeEwas(): boolean {
+    const disease = this.instance?.attributes?.get('disease');
+    return this.instance?.schemaClassName === 'EntityWithAccessionedSequence'
+      && !(Array.isArray(disease) ? disease.length > 0 : !!disease);
+  }
+
+  /**
+   * Create a variant EWAS, prefilled from the displayed EWAS. From the result the curator can go on
+   * to clone this EWAS's containers with the new variant swapped in.
+   */
+  createVariantEwas() {
+    if (!this.instance)
+      return;
+    const wildType = this.instance;
+    this.variantCurationDialogs.openVariantEwas(wildType).subscribe(result => {
+      if (!result)
+        return;
+      if (result.cloneContainers && this.isWildTypeEwas()) {
+        this.variantCurationDialogs.openVariantContainers(wildType, result.ewas)
+          .subscribe(top => this.openStagedInstance(top ?? result.ewas));
+        return;
+      }
+      this.openStagedInstance(result.ewas);
+    });
+  }
+
+  /** Clone the complexes and sets holding the displayed wild-type EWAS, with a variant picked by the curator. */
+  cloneContainersForVariant() {
+    if (!this.instance)
+      return;
+    this.variantCurationDialogs.openVariantContainers(this.instance)
+      .subscribe(top => this.openStagedInstance(top));
+  }
+
+  /** Open a just-created (staged) instance, as cloneInstance does. */
+  private openStagedInstance(instance: Instance | undefined) {
+    if (!instance)
+      return;
+    this.router.navigate(["/schema_view/instance/" + instance.dbId.toString()]);
   }
 
   isReferenceGeneProductInstance(): boolean {

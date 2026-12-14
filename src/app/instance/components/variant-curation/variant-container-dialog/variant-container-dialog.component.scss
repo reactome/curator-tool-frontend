@@ -1,0 +1,24 @@
+.tree {
+  max-height: 35vh;
+  overflow: auto;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 4px;
+  padding: 4px 8px;
+}
+
+.tree-row {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+}
+
+.tree-icon {
+  margin-right: 6px;
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.reaction {
+  font-size: 13px;
+}

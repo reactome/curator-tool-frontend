@@ -102,6 +102,11 @@ export const ACTION_BUTTONS = {
   CHECK_BOX_OUTLINE: { name: 'check_box_outline_blank', tooltip: 'select' },
   TIMELINE: { name: 'timeline', tooltip: 'open event view' },
   CREATE_EWAS: { name: 'science', tooltip: 'create EWAS from ReferenceGeneProduct' },
+  CLONE_WITH_SUBUNITS: { name: 'library_add', tooltip: 'clone with subunits' },
+  CLONE_WITH_EVENTS: { name: 'library_add', tooltip: 'clone with contained events' },
+  DEEP_CLONE_SET: { name: 'dynamic_feed', tooltip: 'deep clone set (members, modifications, compartments)' },
+  CREATE_VARIANT_EWAS: { name: 'biotech', tooltip: 'create variant EWAS' },
+  CLONE_VARIANT_CONTAINERS: { name: 'call_split', tooltip: 'clone the complexes and sets holding this EWAS for a variant' },
 }
 
 export const CLASSES_AFFECTING_STRUCTURE = [

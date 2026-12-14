@@ -1,0 +1,114 @@
+<h2 class="dialog_title" mat-dialog-title>Clone containers for a variant</h2>
+<mat-dialog-content>
+  <div class="chips">
+    <span class="label">Wild type</span>
+    <span class="chip">{{ data.wildType.displayName }} [{{ data.wildType.dbId }}]</span>
+  </div>
+  <div class="chips">
+    <span class="label">Variant</span>
+    <span *ngIf="variant" class="chip">{{ variant.displayName }} [{{ variant.dbId }}]</span>
+    <button *ngIf="!result" mat-stroked-button (click)="chooseVariant()">{{ variant ? 'Change' : 'Choose' }}&hellip;</button>
+  </div>
+  <p *ngIf="variantWarning" class="warning">{{ variantWarning }}</p>
+
+  <div *ngIf="loading" class="loading">
+    <mat-spinner diameter="24"></mat-spinner>
+    <span>Looking for the complexes and sets holding the wild type&hellip;</span>
+  </div>
+
+  <ng-container *ngIf="!loading && graph && !result">
+    <p *ngIf="graph.containers.size === 0">No wild-type complex or set holds this EWAS.</p>
+    <ng-container *ngIf="graph.containers.size > 0">
+      <p>
+        Tick the containers to make disease versions of. Ticking one also ticks the containers between it and the
+        wild type, since they have to be cloned for the variant to reach it. Containers that are not ticked, and the
+        other parts of the cloned ones, are shared with the wild type, not cloned.
+      </p>
+      <div class="tree">
+        <div *ngFor="let row of rows" class="tree-row" [style.padding-left.px]="row.depth * 22">
+          <ng-container *ngIf="row.depth === 0; else containerTpl">
+            <mat-icon class="tree-icon">science</mat-icon>
+            <strong>{{ row.instance.displayName }}</strong>
+          </ng-container>
+          <ng-template #containerTpl>
+            <mat-checkbox [checked]="isTicked(row.instance.dbId)" [disabled]="isLocked(row.instance.dbId) || !!row.cyclic"
+              (change)="toggle(row.instance.dbId, $event.checked)"
+              [matTooltip]="isLocked(row.instance.dbId) ? 'A ticked container holds this one' : ''">
+              {{ row.instance.displayName }}
+              <span class="muted">{{ row.instance.schemaClassName }} [{{ row.instance.dbId }}]</span>
+              <span *ngIf="row.cyclic" class="warning"> (cycle)</span>
+            </mat-checkbox>
+          </ng-template>
+        </div>
+      </div>
+      <p *ngIf="graph.diseaseContainers.length" class="muted">
+        Left out because they already have a disease:
+        <span *ngFor="let d of graph.diseaseContainers; let last = last">{{ d.displayName }} [{{ d.dbId }}]{{ last ? '' : ', ' }}</span>
+      </p>
+    </ng-container>
+
+    <ng-container *ngIf="preview.length > 0">
+      <h3>{{ preview.length }} new instance{{ preview.length === 1 ? '' : 's' }}, created deepest first</h3>
+      <p *ngIf="preview.length > maxStaged" class="warning">
+        This is more than the {{ maxStaged }} staged instances you can save at once.
+      </p>
+      <table class="simple">
+        <thead>
+          <tr>
+            <th>Wild-type container</th>
+            <th>Name of the disease version</th>
+            <th>Reactions using it (not cloned)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of preview">
+            <td>
+              {{ p.container.displayName }} <span class="muted">{{ p.container.schemaClassName }} [{{ p.container.dbId }}]</span>
+              <div *ngIf="p.hasOtherMembers">
+                <mat-checkbox [checked]="dropOtherMembers.has(p.container.dbId)"
+                  (change)="toggleDrop(p.container.dbId, $event.checked)"
+                  matTooltip="By default the disease set keeps its other members and only the wild type is swapped">
+                  drop the other members
+                </mat-checkbox>
+              </div>
+            </td>
+            <td><input type="text" [(ngModel)]="p.name" [placeholder]="variant ? '' : 'choose a variant first'"></td>
+            <td>
+              <span *ngIf="reactionsStatus(p.container.dbId) as status" class="muted">{{ status }}</span>
+              <ng-container *ngIf="reactionsOf(p.container.dbId) as list">
+                <span *ngIf="list.length === 0" class="muted">none</span>
+                <div *ngFor="let r of list" class="reaction">{{ r.displayName }} <span class="muted">[{{ r.dbId }}]</span></div>
+              </ng-container>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="muted">Each clone gets the variant's disease. Nothing is committed.</p>
+    </ng-container>
+  </ng-container>
+
+  <div *ngIf="result" class="section">
+    <p><strong>Created {{ result.created.length }} new instances</strong> (not committed):</p>
+    <ul class="instance-list">
+      <li *ngFor="let inst of result.created">
+        {{ inst.displayName }} <span class="muted">{{ inst.schemaClassName }} [{{ inst.dbId }}]</span>
+      </li>
+    </ul>
+  </div>
+
+  <div *ngIf="working" class="loading">
+    <mat-spinner diameter="24"></mat-spinner><span>Cloning&hellip;</span>
+  </div>
+  <p *ngIf="error" class="error">{{ error }}</p>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="close()" [disabled]="working">{{ result ? 'Close' : 'Cancel' }}</button>
+  <button *ngIf="!result" mat-raised-button color="primary" (click)="apply()" [disabled]="!canApply">
+    Clone {{ preview.length }}
+  </button>
+  <ng-container *ngIf="result">
+    <button *ngFor="let top of result.topLevel" mat-raised-button color="primary" (click)="open(top)">
+      Open {{ top.displayName }}
+    </button>
+  </ng-container>
+</mat-dialog-actions>

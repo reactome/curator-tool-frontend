@@ -1,0 +1,127 @@
+<h2 class="dialog_title" mat-dialog-title>Deep clone set</h2>
+<mat-dialog-content>
+  <p class="subject">{{ data.instance.displayName }} [{{ data.instance.dbId }}]</p>
+
+  <div *ngIf="loading" class="loading">
+    <mat-spinner diameter="24"></mat-spinner>
+    <span>Loading the set and its members&hellip;</span>
+  </div>
+
+  <p *ngIf="reason" class="error">{{ reason }}</p>
+
+  <ng-container *ngIf="!loading && !reason && members.length > 0">
+    <p>
+      Clones every member and the set. The new set lists the cloned members. Nothing is committed.
+    </p>
+
+    <!-- Names -->
+    <div class="section">
+      <mat-checkbox [(ngModel)]="useNames">Rename the cloned members</mat-checkbox>
+      <ng-container *ngIf="useNames">
+        <mat-radio-group [(ngModel)]="nameMode" class="row">
+          <mat-radio-button value="findReplace">Find/replace and prefix on every first name</mat-radio-button>
+          <mat-radio-button value="individual">A name per member</mat-radio-button>
+        </mat-radio-group>
+        <div *ngIf="nameMode === 'findReplace'" class="row">
+          <mat-form-field appearance="outline">
+            <mat-label>Find (text)</mat-label>
+            <input matInput [(ngModel)]="find">
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Replace with</mat-label>
+            <input matInput [(ngModel)]="replace">
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Prefix</mat-label>
+            <input matInput [(ngModel)]="prefix">
+          </mat-form-field>
+        </div>
+      </ng-container>
+    </div>
+
+    <!-- Modification -->
+    <div class="section">
+      <mat-checkbox [(ngModel)]="useModification">Add a modified residue to each cloned member</mat-checkbox>
+      <ng-container *ngIf="useModification">
+        <div class="row">
+          <mat-form-field appearance="outline">
+            <mat-label>Class</mat-label>
+            <mat-select [(ngModel)]="modificationClass" (selectionChange)="onModificationClassChange()">
+              <mat-option *ngFor="let cls of modificationClasses" [value]="cls">{{ cls }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+          <ng-container *ngIf="modificationClassAttributes.has('psiMod')">
+            <span>psiMod:</span>
+            <span *ngIf="psiMod" class="chip">{{ psiMod.displayName }}
+              <button mat-icon-button (click)="psiMod = undefined" matTooltip="remove"><mat-icon>close</mat-icon></button>
+            </span>
+            <button mat-stroked-button (click)="pickPsiMod()">Choose&hellip;</button>
+          </ng-container>
+          <ng-container *ngIf="modificationClassAttributes.has('modification')">
+            <span>modification:</span>
+            <span *ngIf="modificationValue" class="chip">{{ modificationValue.displayName }}
+              <button mat-icon-button (click)="modificationValue = undefined" matTooltip="remove"><mat-icon>close</mat-icon></button>
+            </span>
+            <button mat-stroked-button (click)="pickModificationValue()">Choose&hellip;</button>
+          </ng-container>
+        </div>
+        <p class="muted">
+          Each member gets its own copy, with referenceSequence set to the member's referenceEntity. Other
+          attributes of the modifications can be edited afterwards in the instance editor.
+        </p>
+        <mat-checkbox *ngIf="modificationClassAttributes.has('coordinate')" [(ngModel)]="useCoordinates">
+          Set the coordinate per member
+        </mat-checkbox>
+      </ng-container>
+    </div>
+
+    <!-- Compartments -->
+    <div class="section">
+      <mat-checkbox [(ngModel)]="useCompartments">Replace the compartment of the cloned members and the new set</mat-checkbox>
+      <div *ngIf="useCompartments" class="chips">
+        <span *ngFor="let c of compartments" class="chip">{{ c.displayName }}
+          <button mat-icon-button (click)="removeCompartment(c)" matTooltip="remove"><mat-icon>close</mat-icon></button>
+        </span>
+        <button mat-stroked-button (click)="pickCompartments()">Choose compartments&hellip;</button>
+      </div>
+    </div>
+
+    <!-- Reaction -->
+    <div class="section">
+      <mat-checkbox [(ngModel)]="createReaction">
+        Create a Reaction with this set as input and the new set as output
+      </mat-checkbox>
+    </div>
+
+    <!-- Members -->
+    <table class="simple">
+      <thead>
+        <tr>
+          <th>Member</th>
+          <th *ngIf="useNames">{{ nameMode === 'individual' ? 'Name of the clone' : 'New first name' }}</th>
+          <th *ngIf="useModification && useCoordinates">Coordinate</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let m of members">
+          <td>{{ m.displayName }} <span class="muted">[{{ m.dbId }}]</span></td>
+          <td *ngIf="useNames">
+            <input *ngIf="nameMode === 'individual'; else previewTpl" type="text"
+              [ngModel]="memberNames.get(m.dbId)" (ngModelChange)="setMemberName(m, $event)">
+            <ng-template #previewTpl>{{ previewName(m) }}</ng-template>
+          </td>
+          <td *ngIf="useModification && useCoordinates">
+            <input type="number" min="1" [ngModel]="coordinates.get(m.dbId)" (ngModelChange)="setCoordinate(m, $event)">
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="muted">{{ newInstanceCount }} new instances will be created.</p>
+  </ng-container>
+
+  <p *ngIf="error" class="error">{{ error }}</p>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()" [disabled]="working">{{ reason ? 'Close' : 'Cancel' }}</button>
+  <button *ngIf="!reason" mat-raised-button color="primary" (click)="apply()" [disabled]="!canApply">Deep clone</button>
+</mat-dialog-actions>

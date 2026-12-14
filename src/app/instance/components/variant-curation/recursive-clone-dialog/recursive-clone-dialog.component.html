@@ -1,0 +1,33 @@
+<h2 class="dialog_title" mat-dialog-title>{{ title }}</h2>
+<mat-dialog-content>
+  <p class="subject">{{ data.instance.displayName }} [{{ data.instance.dbId }}]</p>
+
+  <div *ngIf="loading" class="loading">
+    <mat-spinner diameter="24"></mat-spinner>
+    <span>Loading the {{ data.attributeName }} hierarchy&hellip;</span>
+  </div>
+
+  <ng-container *ngIf="!loading && !error">
+    <p>
+      <strong>{{ toClone.length }}</strong> new instance{{ toClone.length === 1 ? '' : 's' }} will be created,
+      one for each instance below. A {{ data.attributeName === 'hasEvent' ? 'event' : 'subunit' }} that occurs more
+      than once is cloned once, and every occurrence points to that clone. Nothing is committed.
+    </p>
+    <p *ngIf="toClone.length > maxStaged" class="warning">
+      This is more than the {{ maxStaged }} staged instances you can save at once.
+    </p>
+    <ul class="instance-list">
+      <li *ngFor="let inst of toClone">
+        {{ inst.displayName }} <span class="muted">{{ inst.schemaClassName }} [{{ inst.dbId }}]</span>
+      </li>
+    </ul>
+  </ng-container>
+
+  <p *ngIf="error" class="error">{{ error }}</p>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()" [disabled]="working">Cancel</button>
+  <button mat-raised-button color="primary" (click)="apply()" [disabled]="loading || working || !!error || toClone.length === 0">
+    Clone {{ toClone.length }}
+  </button>
+</mat-dialog-actions>
