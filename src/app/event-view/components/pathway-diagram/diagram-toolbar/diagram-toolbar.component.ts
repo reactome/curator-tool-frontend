@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatTooltipModule } from '@angular/material/tooltip';
 
@@ -15,7 +16,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 @Component({
   selector: 'app-diagram-toolbar',
   standalone: true,
-  imports: [CommonModule, MatButtonModule, MatIconModule, MatToolbarModule, MatTooltipModule],
+  imports: [CommonModule, MatButtonModule, MatIconModule, MatMenuModule, MatToolbarModule, MatTooltipModule],
   templateUrl: './diagram-toolbar.component.html',
   styleUrl: './diagram-toolbar.component.scss'
 })
@@ -37,6 +38,8 @@ export class DiagramToolbarComponent {
   @Input() canRedo: boolean = false;
   // Whether at least two alignable nodes are currently selected.
   @Input() canAlign: boolean = false;
+  // Whether anything is selected, for "Auto Layout Selection".
+  @Input() hasSelection: boolean = false;
   // Whether any compartment currently has resize widgets showing.
   @Input() hasActiveResizing: boolean = false;
   // Whether compartments are fixed in place (not movable, resizable, or deletable).

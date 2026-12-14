@@ -9,6 +9,15 @@ import { EntityInfo,
   UsageReport
 } from '../models/llm-api.models';
 import { parseSse } from './sse-parser';
+import { LayoutAgentRequest } from 'src/app/event-view/components/pathway-diagram/utils/diagram-auto-layout';
+
+/** An event from the diagram layout assistant (curator-tool-llm, POST /diagram/layout). */
+export type LayoutAgentEvent =
+  | { event: 'status', data: { text: string } }
+  | { event: 'tool', data: { name: string, detail: string } }
+  | { event: 'result', data: { moves: { id: string, x: number, y: number }[], summary: string, check?: unknown, usage?: unknown } }
+  | { event: 'error', data: { message: string } }
+  | { event: 'done', data: Record<string, never> };
 
 /** A failed call to the annotation service, with a message that is safe to show to the curator. */
 export class LlmApiError extends Error {
@@ -249,13 +258,28 @@ export class LlmApiService {
    * fails; problems inside the turn arrive as an 'error' event followed by 'done'.
    */
   streamChat(id: string, message: string, selectedDbIds: number[] = []): Observable<ChatEvent> {
-    return new Observable<ChatEvent>(subscriber => {
+    return this.streamEvents<ChatEvent>(`/sessions/${id}/chat`, { message, selectedDbIds });
+  }
+
+  // ── diagram layout ─────────────────────────────────────────────────────
+  /**
+   * Asks the layout assistant to fine-tune (part of) a pathway diagram. Streams status and tool events
+   * while it works, then 'result' with the moves, then 'done'. It changes nothing itself: the diagram
+   * editor applies the moves. Unsubscribing aborts the request.
+   */
+  streamDiagramLayout(request: LayoutAgentRequest): Observable<LayoutAgentEvent> {
+    return this.streamEvents<LayoutAgentEvent>('/diagram/layout', request);
+  }
+
+  /** POSTs body and emits the server-sent events of the reply, with one token refresh on a 401. */
+  private streamEvents<E>(path: string, body: unknown): Observable<E> {
+    return new Observable<E>(subscriber => {
       const controller = new AbortController();
-      const post = () => fetch(this.url(`/sessions/${id}/chat`), {
+      const post = () => fetch(this.url(path), {
         method: 'POST',
         signal: controller.signal,
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${localStorage.getItem('token') ?? ''}` },
-        body: JSON.stringify({ message, selectedDbIds })
+        body: JSON.stringify(body)
       });
       (async () => {
         try {
@@ -277,10 +301,10 @@ export class LlmApiService {
             buffer += decoder.decode(value, { stream: true });
             const parsed = parseSse(buffer);
             buffer = parsed.rest;
-            parsed.events.forEach(e => subscriber.next(e));
+            parsed.events.forEach(e => subscriber.next(e as E));
           }
           buffer += decoder.decode();
-          if (buffer.trim()) parseSse(buffer + '\n\n').events.forEach(e => subscriber.next(e));
+          if (buffer.trim()) parseSse(buffer + '\n\n').events.forEach(e => subscriber.next(e as E));
           subscriber.complete();
         } catch (e) {
           if ((e as { name?: string })?.name === 'AbortError') return;

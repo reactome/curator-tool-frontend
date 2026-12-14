@@ -58,6 +58,14 @@
       matTooltip="Align Centers Horizontally">
       <mat-icon>align_vertical_center</mat-icon>
     </button>
+    <button mat-icon-button [matMenuTriggerFor]="autoLayoutMenu" matTooltip="Auto Layout">
+      <mat-icon>auto_fix_high</mat-icon>
+    </button>
+    <mat-menu #autoLayoutMenu="matMenu">
+      <button mat-menu-item [disabled]="!hasSelection" (click)="onClick('autoLayoutSelection')">Auto Layout Selection</button>
+      <button mat-menu-item (click)="onClick('autoLayoutDiagram')">Auto Layout Whole Diagram</button>
+      <button mat-menu-item (click)="onClick('aiLayout')">AI Layout…</button>
+    </mat-menu>
     <button mat-icon-button *ngIf="hasActiveResizing" (click)="onClick('disableAllResizing')"
       matTooltip="Disable All Resizing">
       <mat-icon>block</mat-icon>

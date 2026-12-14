@@ -29,6 +29,9 @@ import { QAReportDialogService } from 'src/app/instance/components/qa-report-dia
 import { defaultPerson, deleteInstances, newInstances, updatedInstances } from 'src/app/instance/state/instance.selectors';
 import { NewInstanceActions } from 'src/app/instance/state/instance.actions';
 import { UnsavedUploadDialogComponent } from 'src/app/shared/components/unsaved-upload-dialog/unsaved-upload-dialog.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { applyAgentMoves, autoLayoutDiagram, AutoLayoutScope, describeForLayoutAgent } from './utils/diagram-auto-layout';
+import { AiLayoutDialogComponent, AiLayoutDialogData, AiLayoutDialogResult } from './ai-layout-dialog/ai-layout-dialog.component';
 
 @Component({
   selector: 'app-pathway-diagram',
@@ -138,6 +141,10 @@ export class PathwayDiagramComponent implements AfterViewInit, OnInit, OnDestroy
   private readonly maxUndoStackSize = 25;
   // Number of currently selected nodes that are eligible for the "Align Centers" actions.
   private alignableSelectionCount: number = 0;
+  // Number of currently selected elements, modifications left out (they are selected with their entity),
+  // for enabling "Auto Layout Selection".
+  private selectionCount: number = 0;
+  private readonly snackBar = inject(MatSnackBar);
 
   constructor(private route: ActivatedRoute,
     private router: Router,
@@ -898,8 +905,9 @@ export class PathwayDiagramComponent implements AfterViewInit, OnInit, OnDestroy
       if ((node.hasClass('PhysicalEntity') && !node.hasClass('Modification')) || node.hasClass('resizing'))
         this.diagramUtils.updateEntityZOrder(this.diagram.cy);
     });
-    // Keep the toolbar's "Align Centers" buttons in sync with the current selection.
-    this.diagram.cy.on('select unselect', 'node', () => {
+    // Keep the toolbar's "Align Centers" and "Auto Layout Selection" buttons in sync with the current
+    // selection. Edges count too: selecting a reaction line lays out its reaction.
+    this.diagram.cy.on('select unselect', () => {
       this.updateAlignableSelectionCount();
     });
     // Resize the compartment for resizing nodes
@@ -1264,6 +1272,28 @@ export class PathwayDiagramComponent implements AfterViewInit, OnInit, OnDestroy
         });
         break;
 
+      case 'autoLayoutSelection':
+        this.autoLayout('selection');
+        break;
+
+      case 'autoLayoutDiagram':
+        this.autoLayout('diagram');
+        break;
+
+      case 'aiLayout':
+        this.aiLayout();
+        break;
+
+      // From the right-click menu of a reaction or a compartment: lay out what was clicked, whatever
+      // else happened to be selected.
+      case 'autoLayoutElement':
+        if (!this.elementUnderMouse || !this.diagram?.cy)
+          break;
+        this.diagram.cy.elements().unselect();
+        this.elementUnderMouse.select();
+        this.autoLayout('selection');
+        break;
+
       case 'alignCentersVertically':
         this.pushUndoSnapshot();
         this.alignNodesVertically();
@@ -1494,6 +1524,10 @@ export class PathwayDiagramComponent implements AfterViewInit, OnInit, OnDestroy
     return this.alignableSelectionCount > 1;
   }
 
+  get hasSelection(): boolean {
+    return this.selectionCount > 0;
+  }
+
   // Computed straight from the live graph (rather than the resizingNodes bookkeeping array) so
   // this stays accurate even if that array ever drifts out of sync with the actual widget nodes.
   get hasActiveResizing(): boolean {
@@ -1713,6 +1747,88 @@ export class PathwayDiagramComponent implements AfterViewInit, OnInit, OnDestroy
     this.markDiagramEdited();
   }
 
+  /**
+   * "Auto Layout": rearrange the selected reactions (or the whole diagram) so they read left to
+   * right with no overlaps and straight lines. See diagram-auto-layout.ts for what is kept in place.
+   * A single undo step; the message offers Undo as well, since a whole-diagram layout is a big change
+   * to take back by finding the toolbar button.
+   */
+  private autoLayout(scope: AutoLayoutScope) {
+    if (!this.isEditing || !this.diagram?.cy)
+      return;
+    // Resize widgets are separate nodes placed around the node being resized and would be left
+    // behind where it was.
+    this.diagramUtils.disableAllResizing(this.diagram);
+    this.resizingNodes.length = 0;
+    const redoBackup = [...this.redoStack];
+    this.pushUndoSnapshot();
+    const report = autoLayoutDiagram(this.diagram.cy, scope, this.diagramUtils);
+    if (report.moved === 0) {
+      // Nothing changed: drop the snapshot just taken rather than leave an undo step that does nothing.
+      this.undoStack.pop();
+      this.redoStack.push(...redoBackup);
+      this.snackBar.open(scope === 'selection' ?
+        'Nothing to lay out. Select reactions, entities or a compartment first.' :
+        'The diagram is already laid out.', 'OK', { duration: 5000 });
+      return;
+    }
+    this.diagramUtils.updateEntityZOrder(this.diagram.cy);
+    this.markDiagramEdited();
+    let message = `Auto Layout moved ${report.moved} node${report.moved === 1 ? '' : 's'}.`;
+    if (report.crowdedCompartments.length > 0)
+      message += ` Some nodes still overlap in ${report.crowdedCompartments.join(', ')}: the compartment may be too small for them.`;
+    // Undo from the message only while the layout is still the last edit: after a drag, say, it would
+    // take back the drag instead.
+    const editVersion = this.localEditVersion;
+    this.snackBar.open(message, 'Undo', { duration: 10000 })
+      .onAction().subscribe(() => {
+        if (this.localEditVersion === editVersion)
+          this.undo();
+      });
+  }
+
+  /**
+   * "AI Layout": the layout assistant in curator-tool-llm fine-tunes the selection or the whole diagram
+   * (see AiLayoutDialogComponent). The dialog stays open, and the diagram can't be edited, while the
+   * assistant works; its moves are then applied like Auto Layout's, as one undo step, after
+   * applyAgentMoves() has checked each one against the node's compartment again.
+   */
+  private aiLayout() {
+    if (!this.isEditing || !this.diagram?.cy)
+      return;
+    const data: AiLayoutDialogData = {
+      hasSelection: this.hasSelection,
+      buildRequest: scope => describeForLayoutAgent(this.diagram.cy, scope, this.diagramUtils),
+    };
+    this.dialog.open<AiLayoutDialogComponent, AiLayoutDialogData, AiLayoutDialogResult>(AiLayoutDialogComponent, { data, width: '600px' })
+      .afterClosed().subscribe(result => {
+        if (!result || !this.isEditing || !this.diagram?.cy)
+          return;
+        this.diagramUtils.disableAllResizing(this.diagram);
+        this.resizingNodes.length = 0;
+        const redoBackup = [...this.redoStack];
+        this.pushUndoSnapshot();
+        const report = applyAgentMoves(this.diagram.cy, result.moves, this.diagramUtils);
+        if (report.moved === 0) {
+          this.undoStack.pop();
+          this.redoStack.push(...redoBackup);
+          this.snackBar.open(result.summary || 'The assistant found nothing to change.', 'OK', { duration: 8000 });
+          return;
+        }
+        this.diagramUtils.updateEntityZOrder(this.diagram.cy);
+        this.markDiagramEdited();
+        let message = result.summary || `AI Layout moved ${report.moved} node${report.moved === 1 ? '' : 's'}.`;
+        if (report.crowdedCompartments.length > 0)
+          message += ` Some nodes still overlap in ${report.crowdedCompartments.join(', ')}.`;
+        const editVersion = this.localEditVersion;
+        this.snackBar.open(message, 'Undo', { duration: 15000 })
+          .onAction().subscribe(() => {
+            if (this.localEditVersion === editVersion)
+              this.undo();
+          });
+      });
+  }
+
   private alignNodesVertically() {
     if (!this.diagram?.cy) return;
 
@@ -1795,8 +1911,10 @@ export class PathwayDiagramComponent implements AfterViewInit, OnInit, OnDestroy
   private updateAlignableSelectionCount(): void {
     if (!this.diagram?.cy) {
       this.alignableSelectionCount = 0;
+      this.selectionCount = 0;
       return;
     }
+    this.selectionCount = getSelectionWithoutModifications(this.diagram.cy).length;
     this.alignableSelectionCount = this.diagram.cy.$(':selected').nodes().filter((node: any) => {
       return this.isNodeForAlignment(node);
     }).length;

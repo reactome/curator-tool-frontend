@@ -1,0 +1,41 @@
+<h2 mat-dialog-title>AI Layout</h2>
+
+<mat-dialog-content>
+  <ng-container *ngIf="phase === 'ask'">
+    <p class="intro">
+      The layout assistant looks at the diagram and fine-tunes it: it aligns nodes, evens out spacing, puts inputs,
+      outputs and catalysts on the right side of their reaction, and untangles crossing lines. Nodes stay in their
+      compartments. You can undo the result.
+    </p>
+    <mat-radio-group [(ngModel)]="scope" class="scope">
+      <mat-radio-button value="selection" [disabled]="!data.hasSelection">
+        The selection{{ data.hasSelection ? '' : ' (nothing is selected)' }}
+      </mat-radio-button>
+      <mat-radio-button value="diagram">The whole diagram</mat-radio-button>
+    </mat-radio-group>
+    <mat-form-field appearance="outline" class="instruction">
+      <mat-label>What should it improve? (optional)</mat-label>
+      <textarea matInput rows="3" [(ngModel)]="instruction" maxlength="1000"
+        placeholder="e.g. line up the reactions in the cytosol, or move the catalysts above their reactions"></textarea>
+    </mat-form-field>
+  </ng-container>
+
+  <div *ngIf="phase === 'running'" class="running">
+    <mat-spinner diameter="28"></mat-spinner>
+    <span>The assistant is working on the layout. This usually takes a minute or two.</span>
+  </div>
+
+  <ul *ngIf="phase !== 'ask' && progress.length" class="progress">
+    <li *ngFor="let line of progress">{{ line }}</li>
+  </ul>
+
+  <p *ngIf="phase === 'failed'" class="error">
+    <mat-icon>error_outline</mat-icon>
+    <span>{{ error }}</span>
+  </p>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()">{{ phase === 'failed' ? 'Close' : 'Cancel' }}</button>
+  <button mat-flat-button color="primary" *ngIf="phase === 'ask'" (click)="start()">Start</button>
+</mat-dialog-actions>

@@ -70,7 +70,14 @@
     <ng-container *ngIf="elmType === elmTypes.MULTIPLE_NODES">
       <button (click)="onClick('alignCentersVertically')">Align Centers Vertically</button>
       <button (click)="onClick('alignCentersHorizontally')">Align Centers Horizontally</button>
+      <button (click)="onClick('autoLayoutSelection')">Auto Layout Selection</button>
     </ng-container>
+
+    <!-- Auto Layout what was clicked: a reaction with its participants, or everything in a compartment -->
+    <button (click)="onClick('autoLayoutElement')" *ngIf="elmType === elmTypes.REACTION_NODE">Auto Layout Reaction</button>
+    <button (click)="onClick('autoLayoutElement')" *ngIf="elmType === elmTypes.COMPARTMENT">Auto Layout Compartment</button>
+    <button (click)="onClick('autoLayoutDiagram')" *ngIf="elmType === elmTypes.CYTOSCAPE">Auto Layout Whole Diagram</button>
+    <button (click)="onClick('aiLayout')" *ngIf="elmType === elmTypes.CYTOSCAPE || elmType === elmTypes.MULTIPLE_NODES">AI Layout…</button>
   </ng-container>
 
   <button (click)="onClick('removePoint')" *ngIf="elmType === elmTypes.EDGE_POINT">Remove Edge Point</button>

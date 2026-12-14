@@ -644,6 +644,7 @@ A persistent toolbar sits above the diagram canvas with icon buttons (hover for 
 | `add_box` | **Insert Compartment** | While editing |
 | `align_horizontal_center` | **Align Centers Vertically** | While editing, with 2+ alignable nodes selected |
 | `align_vertical_center` | **Align Centers Horizontally** | While editing, with 2+ alignable nodes selected |
+| `auto_fix_high` | **Auto Layout** menu: **Auto Layout Selection** (enabled when something is selected), **Auto Layout Whole Diagram**, **AI Layout…** | While editing |
 | `block` | **Disable All Resizing** | While editing, only appears if any compartment currently has resize widgets showing |
 | `fact_check` | **Validate Diagram Against Database** | While editing |
 | `brightness_4` | **Toggle Color Theme** | Always |
@@ -673,7 +674,8 @@ A persistent toolbar sits above the diagram canvas with icon buttons (hover for 
 - **Delete Compartment**, **Insert Compartment**
 - **Remove Edge Point**
 - On a pathway node (both process nodes and encapsulated/nested-diagram nodes): **Delete Pathway** (while editing, when deletable), **Go to Pathway** (always, navigation only)
-- With multiple nodes selected: **Align Centers Vertically**, **Align Centers Horizontally**
+- With multiple nodes selected: **Align Centers Vertically**, **Align Centers Horizontally**, **Auto Layout Selection**
+- While editing: **Auto Layout Reaction** (on a reaction node), **Auto Layout Compartment** (on a compartment), **Auto Layout Whole Diagram** (on the background), **AI Layout…** (on the background, or with several nodes selected)
 - **Upload Diagram** (when there are unsaved edits)
 
 **Before you can edit** a diagram, you must commit any staged Event / PhysicalEntity / Regulation / CatalystActivity / PathwayDiagram instances (you'll get an info dialog otherwise), and a PathwayDiagram instance must exist. Editing acquires a **lock**; if someone else holds it, you'll see a "locked" dialog.
@@ -682,9 +684,43 @@ A persistent toolbar sits above the diagram canvas with icon buttons (hover for 
 
 **Uploading diagram changes:** **Upload Diagram** shows a spinner while uploading and reports success/failure via an info dialog (and requires a default person). Actions that would discard unsaved edits (reload, unlock, go-to-pathway, disable editing) first prompt with an **"Unsaved Changes"** dialog offering **Cancel / No (discard) / Yes (upload)**. The diagram also auto-backs-up periodically and on navigation.
 
+#### Auto Layout
+
+While editing, **Auto Layout** rearranges reactions so they read left to right: the inputs in one column, the reaction in the next, then its outputs, with each catalyst or regulator next to its reaction, above or below it. A reaction whose output feeds another reaction is followed by that reaction, so a chain of reactions lines up in a row. Lines are straightened: the edge points of every reaction that moved are removed, and the points where inputs or outputs join are put back between the reaction and its entities. Nodes are moved apart so they don't overlap.
+
+- **Auto Layout Selection** (toolbar menu, or right-click with several nodes selected) lays out what you selected. Selecting a reaction (its node, one of its lines, or an edge point) brings all of its inputs, outputs, catalysts and regulators with it. Selecting a compartment lays out everything drawn in it. Everything else stays where it is, and the laid-out nodes are moved clear of it where there is room nearby.
+- **Auto Layout Reaction** / **Auto Layout Compartment** (right-click a reaction node or a compartment) does the same for what you clicked.
+- **Auto Layout Whole Diagram** (toolbar menu, or right-click the background) lays out every compartment.
+
+What Auto Layout keeps:
+
+- **Compartments** are never moved or resized, and an entity is never moved out of the compartment it is drawn in. Each compartment is laid out inside its own box and around the compartments drawn inside it.
+- **Entities drawn across a compartment's border** (receptors, channels) slide along that border but stay on it.
+- **Subunits drawn inside a complex**, and **modifications** drawn on an entity, move with it.
+- Where it has a choice, the order you drew things in: an entity drawn above another one in the same column stays above it.
+- Nodes not linked to anything in the laid-out part stay where they are (they are only nudged if something lands on them).
+
+When it is done, a message says how many nodes moved, with an **Undo** button. If a compartment is too small for what is in it, the message names it; some nodes there may still overlap, so enlarge the compartment and run Auto Layout again. The whole layout is a single undo step, so **Undo** (toolbar, right-click, or Ctrl+Z) also takes it back. Nothing is saved until you choose **Upload Diagram**.
+
+Auto Layout follows fixed rules (it does not use AI; see **AI Layout** below for that) and gives the same result every time for the same diagram. It does not know which reactions belong together in the story of the pathway, so on a large diagram it is a starting point: lay out the whole diagram, then move groups of reactions where you want them, or lay out a few reactions at a time with **Auto Layout Selection**.
+
+#### AI Layout
+
+**AI Layout…** (in the toolbar's **Auto Layout** menu, or right-click the background or a multiple selection, while editing) asks an AI assistant to fine-tune the layout. It is meant for touching up a diagram, not redrawing it: it aligns nodes that should line up, evens out spacing, moves an input, output, catalyst or regulator to the right side of its reaction, untangles crossing lines and separates overlapping nodes, and otherwise keeps your arrangement.
+
+1. Choose what it works on: **The selection** (selected reactions bring their inputs, outputs, catalysts and regulators; a selected compartment brings everything drawn in it) or **The whole diagram**. With a selection, the nodes around it are shown to the assistant too, but they stay where they are.
+2. Optionally, say what to improve, for example *line up the reactions in the cytosol* or *move the catalysts above their reactions*.
+3. Click **Start**. The dialog shows what the assistant is doing; it usually takes a minute or two. **Cancel** stops it and changes nothing.
+
+When it is done, its moves are applied as one step and a message says what it changed, with an **Undo** button (**Undo** in the toolbar and Ctrl+Z work too). Nothing is saved until you choose **Upload Diagram**.
+
+The same rules as Auto Layout apply, and are checked again in the editor whatever the assistant answers: compartments don't move, entities stay in their compartment, entities on a compartment's border stay on it, subunits and modifications move with their entity, and nodes it leaves overlapping are pushed apart. Edge points on the reactions that moved are removed.
+
+AI Layout needs the annotation service (curator-tool-llm, the same one Paper2Path uses) and takes up to 600 nodes at a time: for a larger diagram, select a part, such as a compartment. The assistant uses a language model, so the result can differ from one run to the next, and it is a suggestion to review: use **Undo** if you don't like it.
+
 #### Undo / Redo
 
-While editing, most edits push an undo step: adding/removing an edge point, deleting a reaction or flow line, adding a flow line or event, deleting/inserting a compartment, deleting a pathway node, aligning centers, and moving or resizing a node/compartment (one step per drag gesture, not per pixel moved). Use the toolbar's **Undo**/**Redo** buttons, the right-click menu, or the keyboard shortcuts below. The history is per editing session — it resets whenever the diagram is (re)loaded (opening editing, reloading, or a cross-tab sync from another window).
+While editing, most edits push an undo step: adding/removing an edge point, deleting a reaction or flow line, adding a flow line or event, deleting/inserting a compartment, deleting a pathway node, aligning centers, Auto Layout, AI Layout, and moving or resizing a node/compartment (one step per drag gesture, not per pixel moved). Use the toolbar's **Undo**/**Redo** buttons, the right-click menu, or the keyboard shortcuts below. The history is per editing session — it resets whenever the diagram is (re)loaded (opening editing, reloading, or a cross-tab sync from another window).
 
 #### Compartment resizing
 
