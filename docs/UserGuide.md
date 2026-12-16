@@ -682,6 +682,30 @@ A persistent toolbar sits above the diagram canvas with icon buttons (hover for 
 
 **Uploading diagram changes:** **Upload Diagram** shows a spinner while uploading and reports success/failure via an info dialog (and requires a default person). Actions that would discard unsaved edits (reload, unlock, go-to-pathway, disable editing) first prompt with an **"Unsaved Changes"** dialog offering **Cancel / No (discard) / Yes (upload)**. The diagram also auto-backs-up periodically and on navigation.
 
+#### Disease diagrams (shared with a normal pathway)
+
+A disease pathway usually shares one PathwayDiagram with its normal pathway: the PathwayDiagram lists both under `representedPathway`. There is a single drawing, so you **enable editing from the normal pathway** and draw the disease reactions there as well.
+
+**Disease reactions are not shown in red while you edit.** The editor shows the shared drawing, where everything looks normal. The red rendering is produced on the server when you **Upload Diagram**. The upload writes one diagram per represented pathway:
+
+- **Normal pathway:** only the reactions under the normal pathway's `hasEvent` (and their nodes). Disease reactions are dropped.
+- **Disease pathway:** the reactions under the disease pathway's `hasEvent` are drawn in red, together with those of their entities that have a `disease` value (mutant or disease forms). Normal participants of a disease reaction, such as a wild-type partner or ATP, keep their normal colors but are not faded. Everything that belongs only to the normal pathway is faded.
+
+To see the result, select the **disease pathway** in the event tree and open its diagram after uploading.
+
+Disease reactions get onto the disease diagram in one of two ways:
+
+- **Drawn by hand.** Any disease reaction you draw on the shared diagram is used as drawn, and it is colored red on upload. Gain-of-function reactions, which have no normal counterpart, must be added this way.
+- **Overlaid automatically.** A disease reaction that is *not* drawn is overlaid on its `normalReaction` during upload, with the normal entities replaced by the disease ones. This works only if the `normalReaction` is drawn on the diagram. It suits loss-of-function and FailedReaction events. For a FailedReaction, normal entities that the failed reaction leaves out are crossed out.
+
+For this to work:
+
+- Exactly one represented pathway must have **no** `disease` value (that one is treated as the normal pathway), and the disease pathway **must** have `disease` filled in.
+- Each disease reaction must be under the disease pathway's `hasEvent` (directly or through sub-pathways), not under the normal pathway's.
+- These relationships are read from the database, so **commit them before uploading**. Staged, uncommitted changes are not seen.
+
+See [workflow I](#i-add-a-disease-gain-of-function-reaction-to-a-shared-diagram) for the steps.
+
 #### Undo / Redo
 
 While editing, most edits push an undo step: adding/removing an edge point, deleting a reaction or flow line, adding a flow line or event, deleting/inserting a compartment, deleting a pathway node, aligning centers, and moving or resizing a node/compartment (one step per drag gesture, not per pixel moved). Use the toolbar's **Undo**/**Redo** buttons, the right-click menu, or the keyboard shortcuts below. The history is per editing session — it resets whenever the diagram is (re)loaded (opening editing, reloading, or a cross-tab sync from another window).
@@ -1035,6 +1059,26 @@ A tour highlights UI elements step by step. The step card shows **"Step X / N"**
 2. Click the **`{n} ×`** chip on the value (or choose **Stoichiometry** from its action menu).
 3. Enter the **Number of copies** and click **OK**; commit the resulting change.
 
+### I) Add a disease gain-of-function reaction to a shared diagram
+
+1. Check the data model:
+   - The PathwayDiagram's `representedPathway` lists both the normal and the disease pathway.
+   - The disease pathway has `disease` filled in, and the normal pathway does not.
+   - The new reaction is in the **disease** pathway's `hasEvent`, not the normal pathway's.
+2. **Commit** the reaction, its entities, and the pathway changes.
+3. Open the **normal** pathway in Event View and click **Enable Editing**.
+4. Add the reaction and its disease entities to the diagram. While you edit, they look like normal objects.
+5. Click **Upload Diagram**.
+6. Select the **disease** pathway in the event tree and open its diagram. The reaction and its disease entities are now shown in red. Normal participants keep their normal colors.
+
+Troubleshooting:
+
+- **The reaction is faded.** It is not under the disease pathway's `hasEvent`, or the disease pathway is not a `representedPathway` of the diagram.
+- **The reaction is not faded but is not red.** The diagram was last uploaded before this was fixed (2026-12-15). Upload it again.
+- **An entity that should be red is not.** Its `disease` attribute is empty. Fill it in, commit, and upload the diagram again.
+
+See [Disease diagrams](#disease-diagrams-shared-with-a-normal-pathway).
+
 ---
 
 ## 17) Tips and troubleshooting
@@ -1043,6 +1087,7 @@ A tour highlights UI elements step by step. The step card shows **"Step X / N"**
 - Use **advanced search** for attribute-level filtering; use simple search for quick name/dbId lookups.
 - Diagram editing requires committing staged Event/PhysicalEntity/Regulation/CatalystActivity/PathwayDiagram instances first, and a default person must be set to upload.
 - If a diagram is locked by someone else, you cannot edit it until the lock is released.
+- Disease reactions on a diagram shared with a normal pathway are drawn in red only after **Upload Diagram**, and only on the disease pathway's diagram. While you edit, they look normal. See [Disease diagrams](#disease-diagrams-shared-with-a-normal-pathway).
 - Gene2Path, Paper2Path and Ask the Graph output is **curation assistance** — always review before committing.
 - If list actions feel out of sync after major changes, re-open the class list.
 - Use the **Report bug** (`bug_report`) button in the status toolbar to file issues.
