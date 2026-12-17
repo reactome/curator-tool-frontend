@@ -20,6 +20,30 @@ export function isUnsharedEntity(pe: Instance): boolean {
     return name !== undefined && UNSHARED_ENTITY_NAMES.has(name);
 }
 
+// The cytoscape class the ngx-reactome-cytoscape-style stylesheet paints red (node.PhysicalEntity.disease,
+// node.Pathway.disease, edge.disease).
+export const DISEASE_CLASS = 'disease';
+
+/**
+ * True if the instance has its 'disease' attribute set. Elements drawn for such an instance (an entity's node,
+ * or every segment of a reaction) get DISEASE_CLASS so they are red as soon as they are drawn.
+ *
+ * Bug history: elements drawn in the editor were never given this class. When a diagram is loaded, the
+ * ngx-reactome-diagram library adds it from the JSON's isDisease flag, but the backend sets that flag only from
+ * a red lineColor in the uploaded XML. So a disease reaction drawn here stayed black until the diagram was
+ * uploaded and reloaded, and curators could not tell that they had drawn a disease reaction.
+ *
+ * Note that a participant taken from a reaction's attribute is only a reference with no attributes. Its
+ * 'disease' value must be copied over from the fully loaded instance first, as
+ * InstanceUtilities.fillRenderInfoForReactionParticipants() does, or this returns false.
+ */
+export function isDiseaseInstance(inst: Instance | undefined): boolean {
+    const disease = inst?.attributes?.get('disease');
+    if (Array.isArray(disease))
+        return disease.length > 0;
+    return !!disease;
+}
+
 @Injectable()
 export class InstanceConverter {
     
@@ -201,6 +225,8 @@ export class InstanceConverter {
             // HyperEdge.createRoundSegmentEdgeForPath()), permanently hiding the stoichiometry
             // label for every input on this reaction.
             edge.classes(['reaction', 'input', 'incoming']);
+            if (isDiseaseInstance(instance))
+                edge.addClass(DISEASE_CLASS);
         }
         // Create edges
         inputStoichiometry.forEach((stoichiometry, inputNode) => {
@@ -219,6 +245,8 @@ export class InstanceConverter {
             const edge = this.createEdge(reactionNode, outputHubNode, instance, 'OUTPUT', utils.diagramService!, cy);
             // See the matching input-hub comment above: keep 'outgoing' for the same reason.
             edge.classes(['reaction', 'output', 'outgoing']);
+            if (isDiseaseInstance(instance))
+                edge.addClass(DISEASE_CLASS);
             hyperEdge.registerObject(outputHubNode);
             hyperEdge.registerObject(edge);
         }
@@ -283,6 +311,8 @@ export class InstanceConverter {
                 instance.schemaClassName === 'BlackBoxEvent' ? 'uncertain' : 'transition'),
         };
         const reactionNode = cy.add(reactionNodes)[0];
+        if (isDiseaseInstance(instance))
+            reactionNode.addClass(DISEASE_CLASS);
         return reactionNode;
     }
 
@@ -302,7 +332,10 @@ export class InstanceConverter {
             // Flag this as an edge point node
             classes: ['reaction', type === 'input' ? INPUT_HUB_CLASS : OUTPUT_HUB_CLASS, EDGE_POINT_CLASS]
         };
-        return cy.add(node)[0];
+        const hubNode = cy.add(node)[0];
+        if (isDiseaseInstance(instance))
+            hubNode.addClass(DISEASE_CLASS);
+        return hubNode;
     }
 
     // TODO: How to calculate the size of the node to wrap all text?
@@ -322,6 +355,9 @@ export class InstanceConverter {
             // To make it backward compatible, we do the search like this
             let exitedNode = cy.nodes().filter(node => node.data('reactomeId') === pe.dbId);
             if (exitedNode.length > 0) { // Always returns something
+                // The node may have been drawn before the entity's disease attribute was set
+                if (isDiseaseInstance(pe))
+                    exitedNode.addClass(DISEASE_CLASS);
                 // Just register it regardless it has been registered before.
                 // Let hyperedge handle duplication
                 if (hyperedge) // During editing
@@ -383,6 +419,8 @@ export class InstanceConverter {
         }
         if (inst.schemaClassName === "RNADrug")
             newNode.addClass("drug");
+        if (inst.schemaClassName !== 'Compartment' && isDiseaseInstance(inst))
+            newNode.addClass(DISEASE_CLASS);
         
         // Create modification nodes for TranslationalModification
         this.createModificationNodes(inst, newNode, cy);
@@ -551,7 +589,11 @@ export class InstanceConverter {
             },
             classes: digramService.edgeTypeMap.get(type)
         };
-        return cy.add(edge)[0];
+        const newEdge = cy.add(edge)[0];
+        // Every segment of a disease reaction is red, as in the diagrams the library renders
+        if (isDiseaseInstance(instance))
+            newEdge.addClass(DISEASE_CLASS);
+        return newEdge;
     }
 
     measureTextWidth(text: string, font: string): number {

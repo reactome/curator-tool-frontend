@@ -3,7 +3,7 @@ import { EDGE_POINT_CLASS, INPUT_HUB_CLASS, Instance, OUTPUT_HUB_CLASS, RENDERIN
 import { REACTION_DIAGRAM_ATTRIBUTES, REACTION_TYPES } from "src/app/core/models/reactome-schema.model";
 import {Core} from 'cytoscape';
 import { DataService } from "src/app/core/services/data.service";
-import { InstanceConverter } from "./instance-converter";
+import { DISEASE_CLASS, InstanceConverter, isDiseaseInstance } from "./instance-converter";
 import { DiagramService } from "ngx-reactome-diagram";
 import { Position } from "ngx-reactome-diagram/lib/model/diagram.model";
 import { InstanceUtilities } from "src/app/core/services/instance.service";
@@ -44,6 +44,16 @@ export class PathwayDiagramValidator{
         const found = cy.elements(`[reactomeId = ${instance.dbId}]`);
         if (!found || found.length === 0)
             return; // The edited instance is not here
+        if (attribute === 'disease') {
+            // Recolor right away: a reaction's node, hub nodes and edges all carry its reactomeId, and so does an
+            // entity's node (or each of its nodes). Compartments are never disease objects.
+            const elms = found.filter(elm => !elm.hasClass('Compartment'));
+            if (isDiseaseInstance(instance))
+                elms.addClass(DISEASE_CLASS);
+            else
+                elms.removeClass(DISEASE_CLASS);
+            return;
+        }
         // Make sure the changes we can handle
         // For Reaction, we should make sure input, output, catalyst and regulators are correct
         if (REACTION_TYPES.includes(instance.schemaClassName) && REACTION_DIAGRAM_ATTRIBUTES.includes(attribute)) {
@@ -351,7 +361,9 @@ export class PathwayDiagramValidator{
             }
         }
         // createPENode() registers the node with the hyperEdge, and needs it to find a small molecule's node in this reaction
-        const peElm = this.converter.createPENode(this.getPEFromInstance(attValue, attribute), cy, this.hyperEdge, this.diagramService);
+        const pe = this.getPEFromInstance(attValue, attribute);
+        const peElm = this.converter.createPENode(pe, cy, this.hyperEdge, this.diagramService);
+        this.markDiseaseEntity(peElm, pe);
         if (peElm.position().x === RENDERING_CONSTS.INIT_POSITION.x && peElm.position().y === RENDERING_CONSTS.INIT_POSITION.y) {
             const newPos = this.getPositionForNewNode(peElm, reactionNode, elms, attribute);
             peElm.position(newPos);
@@ -370,6 +382,33 @@ export class PathwayDiagramValidator{
         if (this.hyperEdge) 
             this.hyperEdge.registerObject(newEdge);
         return newEdge;
+    }
+
+    /**
+     * Color the node of a participant just added to a drawn reaction red if the entity is a disease entity. The
+     * participant usually comes straight from the reaction's attribute, so it is a reference without
+     * attributes. In that case, look up the 'disease' value on the fully loaded instance.
+     * (InstanceConverter.createPENode() checks only the passed instance.)
+     */
+    private markDiseaseEntity(peElm: any, pe: Instance | undefined) {
+        if (!pe || !peElm)
+            return;
+        if (pe.attributes?.has('disease')) {
+            if (isDiseaseInstance(pe))
+                peElm.addClass(DISEASE_CLASS);
+            return;
+        }
+        const cached = this.dataService.getCachedInstance(pe.dbId);
+        if (cached) {
+            if (isDiseaseInstance(cached))
+                peElm.addClass(DISEASE_CLASS);
+            return;
+        }
+        this.dataService.fetchInstance(pe.dbId).subscribe((loaded: Instance) => {
+            // The node may have been removed while the instance was loading
+            if (isDiseaseInstance(loaded) && !peElm.removed())
+                peElm.addClass(DISEASE_CLASS);
+        });
     }
 
     /**

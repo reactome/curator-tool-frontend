@@ -4,7 +4,7 @@ import { DiagramService } from 'ngx-reactome-diagram';
 
 import { Instance } from 'src/app/core/models/reactome-instance.model';
 import { HyperEdge } from './hyperedge';
-import { InstanceConverter, isUnsharedEntity } from './instance-converter';
+import { DISEASE_CLASS, InstanceConverter, isDiseaseInstance, isUnsharedEntity } from './instance-converter';
 
 // allowSyntheticDefaultImports is off (see tsconfig.json), so reach the callable default export by hand.
 const cytoscape: typeof cytoscapeModule = (cytoscapeModule as any).default ?? cytoscapeModule;
@@ -86,5 +86,55 @@ describe('isUnsharedEntity', () => {
     expect(isUnsharedEntity(pe('NAD+ [cytosol]'))).toBeFalse();
     expect(isUnsharedEntity(pe('dATP [nucleoplasm]'))).toBeFalse();
     expect(isUnsharedEntity(pe('D-glucose [cytosol]'))).toBeFalse();
+  });
+});
+
+describe('disease coloring', () => {
+  const DISEASE = [{ dbId: 162, schemaClassName: 'Disease', displayName: 'cancer' }];
+  const withAtts = (inst: Instance, atts: [string, any][]): Instance => ({ ...inst, attributes: new Map(atts) });
+  const service = {
+    nodeTypeMap: new Map([['Entity', ['PhysicalEntity', 'Entity']]]),
+    edgeTypeMap: new Map([['INPUT', ['consumption', 'incoming']], ['OUTPUT', ['production', 'outgoing']]]),
+    edgeTypeToStr: new Map([['INPUT', '-->'], ['OUTPUT', '->']]),
+    reactionTypeMap: new Map([['transition', ['reaction', 'transition']]]),
+  } as unknown as DiagramService;
+  const converter = new InstanceConverter();
+  let cy: Core;
+
+  beforeEach(() => cy = cytoscape({ headless: true, styleEnabled: true }));
+  afterEach(() => cy.destroy());
+
+  it('treat only a non-empty disease attribute as disease', () => {
+    expect(isDiseaseInstance(withAtts(PINK1, [['disease', DISEASE]]))).toBeTrue();
+    expect(isDiseaseInstance(withAtts(PINK1, [['disease', []]]))).toBeFalse();
+    expect(isDiseaseInstance(PINK1)).toBeFalse();
+  });
+
+  it('mark a disease entity\'s new node, but not a normal entity\'s', () => {
+    const mutant = { dbId: 9001, schemaClassName: 'OtherEntity', displayName: 'mutant [cytosol]' };
+    expect(converter.createPENode(withAtts(mutant, [['disease', DISEASE]]), cy, undefined, service).hasClass(DISEASE_CLASS)).toBeTrue();
+    expect(converter.createPENode({ ...mutant, dbId: 9002 }, cy, undefined, service).hasClass(DISEASE_CLASS)).toBeFalse();
+  });
+
+  it('mark an existing node that is reused for a disease entity', () => {
+    const node = converter.createPENode(PINK1, cy, undefined, service);
+    converter.createPENode(withAtts(PINK1, [['disease', DISEASE]]), cy, undefined, service);
+    expect(node.hasClass(DISEASE_CLASS)).toBeTrue();
+  });
+
+  it('mark every node and edge of a disease reaction', () => {
+    const a = { dbId: 11, schemaClassName: 'OtherEntity', displayName: 'A [cytosol]' };
+    const b = { dbId: 12, schemaClassName: 'OtherEntity', displayName: 'B [cytosol]' };
+    const c = { dbId: 13, schemaClassName: 'OtherEntity', displayName: 'C [cytosol]' };
+    const rxn = withAtts({ dbId: 100, schemaClassName: 'Reaction', displayName: 'A + B => C' },
+      [['input', [a, b]], ['output', [c]], ['disease', DISEASE]]);
+    converter.convertReactionToHyperEdge(new HyperEdge({} as any, cy, 100), rxn, { diagramService: service } as any, cy);
+    const reactionElms = cy.elements().filter(e => e.data('reactomeId') === 100);
+    // reaction node, input hub, hub->reaction edge, 2 input edges, 1 output edge
+    expect(reactionElms.length).toBe(6);
+    reactionElms.forEach(e => expect(e.hasClass(DISEASE_CLASS)).withContext(e.id()).toBeTrue());
+    // The participants themselves have no disease attribute
+    cy.nodes().filter(n => [11, 12, 13].includes(n.data('reactomeId')))
+      .forEach(n => expect(n.hasClass(DISEASE_CLASS)).toBeFalse());
   });
 });

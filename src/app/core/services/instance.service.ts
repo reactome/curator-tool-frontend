@@ -267,6 +267,9 @@ export class InstanceUtilities {
                 const refClsName = loadedInst.attributes?.get('referenceEntity')?.schemaClassName ?? 'ReferenceEntity';
                 participant.attributes.set('refSchemaClass', refClsName);
                 participant.attributes.set('hasModifiedResidue', loadedInst.attributes?.get('hasModifiedResidue'));
+                // InstanceConverter colors a disease entity's node red (isDiseaseInstance()). The participant
+                // here is only a reference, so without this its disease attribute is never visible.
+                participant.attributes.set('disease', loadedInst.attributes?.get('disease'));
             }
         });
 
