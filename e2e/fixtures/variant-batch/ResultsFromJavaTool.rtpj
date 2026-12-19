@@ -1,0 +1,866 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rtpj>
+  <reactome>
+    <EntityWithAccessionedSequence>
+      <instance DB_ID="-1" displayName="TP53 L14Sfs*15 [nucleoplasm]" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="crossReference" class="DatabaseIdentifier" referTo="-2" />
+        <attribute name="compartment" class="Compartment" referTo="7660" />
+        <attribute name="DB_ID" value="-1" />
+        <attribute name="disease" class="Disease" referTo="1500689" />
+        <attribute name="startCoordinate" value="1" />
+        <attribute name="hasModifiedResidue" class="FragmentReplacedModification" referTo="-3" />
+        <attribute name="referenceEntity" class="ReferenceGeneProduct" referTo="69487" />
+        <attribute name="species" class="Species" referTo="48887" />
+        <attribute name="_displayName" value="TP53 L14Sfs*15 [nucleoplasm]" />
+        <attribute name="name" value="TP53 L14Sfs*15" />
+        <attribute name="endCoordinate" value="27" />
+      </instance>
+      <instance DB_ID="-4" displayName="TP53 F19Ifs*10 [nucleoplasm]" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="crossReference" class="DatabaseIdentifier" referTo="-5" />
+        <attribute name="compartment" class="Compartment" referTo="7660" />
+        <attribute name="DB_ID" value="-4" />
+        <attribute name="disease" class="Disease" referTo="1500689" />
+        <attribute name="startCoordinate" value="1" />
+        <attribute name="hasModifiedResidue" class="FragmentReplacedModification" referTo="-6" />
+        <attribute name="referenceEntity" class="ReferenceGeneProduct" referTo="69487" />
+        <attribute name="species" class="Species" referTo="48887" />
+        <attribute name="_displayName" value="TP53 F19Ifs*10 [nucleoplasm]" />
+        <attribute name="name" value="TP53 F19Ifs*10" />
+        <attribute name="endCoordinate" value="27" />
+      </instance>
+      <instance DB_ID="-7" displayName="TP53 N29Kfs*14 [nucleoplasm]" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="crossReference" class="DatabaseIdentifier" referTo="-8" />
+        <attribute name="compartment" class="Compartment" referTo="7660" />
+        <attribute name="DB_ID" value="-7" />
+        <attribute name="disease" class="Disease" referTo="1500689" />
+        <attribute name="startCoordinate" value="1" />
+        <attribute name="hasModifiedResidue" class="FragmentReplacedModification" referTo="-9" />
+        <attribute name="referenceEntity" class="ReferenceGeneProduct" referTo="69487" />
+        <attribute name="species" class="Species" referTo="48887" />
+        <attribute name="_displayName" value="TP53 N29Kfs*14 [nucleoplasm]" />
+        <attribute name="name" value="TP53 N29Kfs*14" />
+        <attribute name="endCoordinate" value="41" />
+      </instance>
+      <instance DB_ID="-10" displayName="TP53 N30Kfs*13 [nucleoplasm]" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="crossReference" class="DatabaseIdentifier" referTo="-11" />
+        <attribute name="compartment" class="Compartment" referTo="7660" />
+        <attribute name="DB_ID" value="-10" />
+        <attribute name="disease" class="Disease" referTo="1500689" />
+        <attribute name="startCoordinate" value="1" />
+        <attribute name="hasModifiedResidue" class="FragmentReplacedModification" referTo="-12" />
+        <attribute name="referenceEntity" class="ReferenceGeneProduct" referTo="69487" />
+        <attribute name="species" class="Species" referTo="48887" />
+        <attribute name="_displayName" value="TP53 N30Kfs*13 [nucleoplasm]" />
+        <attribute name="name" value="TP53 N30Kfs*13" />
+        <attribute name="endCoordinate" value="41" />
+      </instance>
+      <instance DB_ID="-13" displayName="TP53 S33Ffs*10 [nucleoplasm]" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="crossReference" class="DatabaseIdentifier" referTo="-14" />
+        <attribute name="compartment" class="Compartment" referTo="7660" />
+        <attribute name="DB_ID" value="-13" />
+        <attribute name="disease" class="Disease" referTo="1500689" />
+        <attribute name="startCoordinate" value="1" />
+        <attribute name="hasModifiedResidue" class="FragmentReplacedModification" referTo="-15" />
+        <attribute name="referenceEntity" class="ReferenceGeneProduct" referTo="69487" />
+        <attribute name="species" class="Species" referTo="48887" />
+        <attribute name="_displayName" value="TP53 S33Ffs*10 [nucleoplasm]" />
+        <attribute name="name" value="TP53 S33Ffs*10" />
+        <attribute name="endCoordinate" value="41" />
+      </instance>
+      <instance DB_ID="-16" displayName="KMT2D A28Cfs*3 [nucleoplasm]" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="crossReference" class="DatabaseIdentifier" referTo="-17" />
+        <attribute name="compartment" class="Compartment" referTo="7660" />
+        <attribute name="DB_ID" value="-16" />
+        <attribute name="disease" class="Disease" referTo="9944973" />
+        <attribute name="startCoordinate" value="1" />
+        <attribute name="hasModifiedResidue" class="FragmentReplacedModification" referTo="-18" />
+        <attribute name="referenceEntity" class="ReferenceGeneProduct" referTo="95334" />
+        <attribute name="species" class="Species" referTo="48887" />
+        <attribute name="_displayName" value="KMT2D A28Cfs*3 [nucleoplasm]" />
+        <attribute name="name" value="KMT2D A28Cfs*3" />
+        <attribute name="endCoordinate" value="29" />
+      </instance>
+      <instance DB_ID="-19" displayName="KMT2D D57Tfs*73 [nucleoplasm]" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="crossReference" class="DatabaseIdentifier" referTo="-20" />
+        <attribute name="compartment" class="Compartment" referTo="7660" />
+        <attribute name="DB_ID" value="-19" />
+        <attribute name="disease" class="Disease" referTo="9944973" />
+        <attribute name="startCoordinate" value="1" />
+        <attribute name="hasModifiedResidue" class="FragmentReplacedModification" referTo="-21" />
+        <attribute name="referenceEntity" class="ReferenceGeneProduct" referTo="95334" />
+        <attribute name="species" class="Species" referTo="48887" />
+        <attribute name="_displayName" value="KMT2D D57Tfs*73 [nucleoplasm]" />
+        <attribute name="name" value="KMT2D D57Tfs*73" />
+        <attribute name="endCoordinate" value="128" />
+      </instance>
+      <instance DB_ID="-22" displayName="KMT2D C69Lfs*61 [nucleoplasm]" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="crossReference" class="DatabaseIdentifier" referTo="-23" />
+        <attribute name="compartment" class="Compartment" referTo="7660" />
+        <attribute name="DB_ID" value="-22" />
+        <attribute name="disease" class="Disease" referTo="9944973" />
+        <attribute name="startCoordinate" value="1" />
+        <attribute name="hasModifiedResidue" class="FragmentReplacedModification" referTo="-24" />
+        <attribute name="referenceEntity" class="ReferenceGeneProduct" referTo="95334" />
+        <attribute name="species" class="Species" referTo="48887" />
+        <attribute name="_displayName" value="KMT2D C69Lfs*61 [nucleoplasm]" />
+        <attribute name="name" value="KMT2D C69Lfs*61" />
+        <attribute name="endCoordinate" value="128" />
+      </instance>
+      <instance DB_ID="-25" displayName="KMT2D P99Lfs*31 [nucleoplasm]" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="crossReference" class="DatabaseIdentifier" referTo="-26" />
+        <attribute name="compartment" class="Compartment" referTo="7660" />
+        <attribute name="DB_ID" value="-25" />
+        <attribute name="disease" class="Disease" referTo="9944973" />
+        <attribute name="startCoordinate" value="1" />
+        <attribute name="hasModifiedResidue" class="FragmentReplacedModification" referTo="-27" />
+        <attribute name="referenceEntity" class="ReferenceGeneProduct" referTo="95334" />
+        <attribute name="species" class="Species" referTo="48887" />
+        <attribute name="_displayName" value="KMT2D P99Lfs*31 [nucleoplasm]" />
+        <attribute name="name" value="KMT2D P99Lfs*31" />
+        <attribute name="endCoordinate" value="128" />
+      </instance>
+      <instance DB_ID="-28" displayName="KMT2D S102Afs*28 [nucleoplasm]" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="crossReference" class="DatabaseIdentifier" referTo="-29" />
+        <attribute name="compartment" class="Compartment" referTo="7660" />
+        <attribute name="DB_ID" value="-28" />
+        <attribute name="disease" class="Disease" referTo="9944973" />
+        <attribute name="startCoordinate" value="1" />
+        <attribute name="hasModifiedResidue" class="FragmentReplacedModification" referTo="-30" />
+        <attribute name="referenceEntity" class="ReferenceGeneProduct" referTo="95334" />
+        <attribute name="species" class="Species" referTo="48887" />
+        <attribute name="_displayName" value="KMT2D S102Afs*28 [nucleoplasm]" />
+        <attribute name="name" value="KMT2D S102Afs*28" />
+        <attribute name="endCoordinate" value="128" />
+      </instance>
+      <instance DB_ID="-31" displayName="KMT2D Q56* [nucleoplasm]" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="crossReference" class="DatabaseIdentifier" referTo="-32" />
+        <attribute name="compartment" class="Compartment" referTo="7660" />
+        <attribute name="DB_ID" value="-31" />
+        <attribute name="disease" class="Disease" referTo="9944973" />
+        <attribute name="startCoordinate" value="1" />
+        <attribute name="hasModifiedResidue" class="NonsenseMutation" referTo="-33" />
+        <attribute name="referenceEntity" class="ReferenceGeneProduct" referTo="95334" />
+        <attribute name="species" class="Species" referTo="48887" />
+        <attribute name="_displayName" value="KMT2D Q56* [nucleoplasm]" />
+        <attribute name="name" value="KMT2D Q56*" />
+        <attribute name="endCoordinate" value="55" />
+      </instance>
+      <instance DB_ID="-34" displayName="KMT2D C69* [nucleoplasm]" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="crossReference" class="DatabaseIdentifier" referTo="-35" />
+        <attribute name="compartment" class="Compartment" referTo="7660" />
+        <attribute name="DB_ID" value="-34" />
+        <attribute name="disease" class="Disease" referTo="9944973" />
+        <attribute name="startCoordinate" value="1" />
+        <attribute name="hasModifiedResidue" class="NonsenseMutation" referTo="-36" />
+        <attribute name="referenceEntity" class="ReferenceGeneProduct" referTo="95334" />
+        <attribute name="species" class="Species" referTo="48887" />
+        <attribute name="_displayName" value="KMT2D C69* [nucleoplasm]" />
+        <attribute name="name" value="KMT2D C69*" />
+        <attribute name="endCoordinate" value="68" />
+      </instance>
+      <instance DB_ID="-37" displayName="KMT2D E86* [nucleoplasm]" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="crossReference" class="DatabaseIdentifier" referTo="-38" />
+        <attribute name="compartment" class="Compartment" referTo="7660" />
+        <attribute name="DB_ID" value="-37" />
+        <attribute name="disease" class="Disease" referTo="9944973" />
+        <attribute name="startCoordinate" value="1" />
+        <attribute name="hasModifiedResidue" class="NonsenseMutation" referTo="-39" />
+        <attribute name="referenceEntity" class="ReferenceGeneProduct" referTo="95334" />
+        <attribute name="species" class="Species" referTo="48887" />
+        <attribute name="_displayName" value="KMT2D E86* [nucleoplasm]" />
+        <attribute name="name" value="KMT2D E86*" />
+        <attribute name="endCoordinate" value="85" />
+      </instance>
+      <instance DB_ID="-40" displayName="KMT2D W91* [nucleoplasm]" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="crossReference" class="DatabaseIdentifier" referTo="-41" />
+        <attribute name="compartment" class="Compartment" referTo="7660" />
+        <attribute name="DB_ID" value="-40" />
+        <attribute name="disease" class="Disease" referTo="9944973" />
+        <attribute name="startCoordinate" value="1" />
+        <attribute name="hasModifiedResidue" class="NonsenseMutation" referTo="-42" />
+        <attribute name="referenceEntity" class="ReferenceGeneProduct" referTo="95334" />
+        <attribute name="species" class="Species" referTo="48887" />
+        <attribute name="_displayName" value="KMT2D W91* [nucleoplasm]" />
+        <attribute name="name" value="KMT2D W91*" />
+        <attribute name="endCoordinate" value="90" />
+      </instance>
+      <instance DB_ID="-43" displayName="KMT2D Q117* [nucleoplasm]" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="crossReference" class="DatabaseIdentifier" referTo="-44" />
+        <attribute name="compartment" class="Compartment" referTo="7660" />
+        <attribute name="DB_ID" value="-43" />
+        <attribute name="disease" class="Disease" referTo="9944973" />
+        <attribute name="startCoordinate" value="1" />
+        <attribute name="hasModifiedResidue" class="NonsenseMutation" referTo="-45" />
+        <attribute name="referenceEntity" class="ReferenceGeneProduct" referTo="95334" />
+        <attribute name="species" class="Species" referTo="48887" />
+        <attribute name="_displayName" value="KMT2D Q117* [nucleoplasm]" />
+        <attribute name="name" value="KMT2D Q117*" />
+        <attribute name="endCoordinate" value="116" />
+      </instance>
+    </EntityWithAccessionedSequence>
+    <FragmentReplacedModification>
+      <instance DB_ID="-3" displayName="Replacement of residues 14 to 27 by SESGNIFRPMETTS" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="alteredAminoAcidFragment" value="SESGNIFRPMETTS" />
+        <attribute name="DB_ID" value="-3" />
+        <attribute name="_displayName" value="Replacement of residues 14 to 27 by SESGNIFRPMETTS" />
+        <attribute name="startPositionInReferenceSequence" value="14" />
+        <attribute name="endPositionInReferenceSequence" value="27" />
+        <attribute name="referenceSequence" class="ReferenceGeneProduct" referTo="69487" />
+      </instance>
+      <instance DB_ID="-6" displayName="Replacement of residues 19 to 27 by IFRPMETTS" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="alteredAminoAcidFragment" value="IFRPMETTS" />
+        <attribute name="DB_ID" value="-6" />
+        <attribute name="_displayName" value="Replacement of residues 19 to 27 by IFRPMETTS" />
+        <attribute name="startPositionInReferenceSequence" value="19" />
+        <attribute name="endPositionInReferenceSequence" value="27" />
+        <attribute name="referenceSequence" class="ReferenceGeneProduct" referTo="69487" />
+      </instance>
+      <instance DB_ID="-9" displayName="Replacement of residues 29 to 41 by KQRSVPLAVPSNG" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="alteredAminoAcidFragment" value="KQRSVPLAVPSNG" />
+        <attribute name="DB_ID" value="-9" />
+        <attribute name="_displayName" value="Replacement of residues 29 to 41 by KQRSVPLAVPSNG" />
+        <attribute name="startPositionInReferenceSequence" value="29" />
+        <attribute name="endPositionInReferenceSequence" value="41" />
+        <attribute name="referenceSequence" class="ReferenceGeneProduct" referTo="69487" />
+      </instance>
+      <instance DB_ID="-12" displayName="Replacement of residues 30 to 41 by KRSVPLAVPSNG" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="alteredAminoAcidFragment" value="KRSVPLAVPSNG" />
+        <attribute name="DB_ID" value="-12" />
+        <attribute name="_displayName" value="Replacement of residues 30 to 41 by KRSVPLAVPSNG" />
+        <attribute name="startPositionInReferenceSequence" value="30" />
+        <attribute name="endPositionInReferenceSequence" value="41" />
+        <attribute name="referenceSequence" class="ReferenceGeneProduct" referTo="69487" />
+      </instance>
+      <instance DB_ID="-15" displayName="Replacement of residues 33 to 41 by FPLAVPSNG" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="alteredAminoAcidFragment" value="FPLAVPSNG" />
+        <attribute name="DB_ID" value="-15" />
+        <attribute name="_displayName" value="Replacement of residues 33 to 41 by FPLAVPSNG" />
+        <attribute name="startPositionInReferenceSequence" value="33" />
+        <attribute name="endPositionInReferenceSequence" value="41" />
+        <attribute name="referenceSequence" class="ReferenceGeneProduct" referTo="69487" />
+      </instance>
+      <instance DB_ID="-18" displayName="Replacement of residues 28 to 29 by CH" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="alteredAminoAcidFragment" value="CH" />
+        <attribute name="DB_ID" value="-18" />
+        <attribute name="_displayName" value="Replacement of residues 28 to 29 by CH" />
+        <attribute name="startPositionInReferenceSequence" value="28" />
+        <attribute name="endPositionInReferenceSequence" value="29" />
+        <attribute name="referenceSequence" class="ReferenceGeneProduct" referTo="95334" />
+      </instance>
+      <instance DB_ID="-21" displayName="Replacement of residues 57 to 128 by TAVGVRCGVVLSVTAGSPVYTGSGSYGALSCHLIGPGVQWCPLGGAQGPMRQCCPVRTYHRLVSLRALHLPT" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="alteredAminoAcidFragment" value="TAVGVRCGVVLSVTAGSPVYTGSGSYGALSCHLIGPGVQWCPLGGAQGPMRQCCPVRTYHRLVSLRALHLPT" />
+        <attribute name="DB_ID" value="-21" />
+        <attribute name="_displayName" value="Replacement of residues 57 to 128 by TAVGVRCGVVLSVTAGSPVYTGSGSYGALSCHLIGPGVQWCPLGGAQGPMRQCCPVRTYHRLVSLRALHLPT" />
+        <attribute name="startPositionInReferenceSequence" value="57" />
+        <attribute name="endPositionInReferenceSequence" value="128" />
+        <attribute name="referenceSequence" class="ReferenceGeneProduct" referTo="95334" />
+      </instance>
+      <instance DB_ID="-24" displayName="Replacement of residues 69 to 128 by LTAGSPVYTGSGSYGALSCHLIGPGVQWCPLGGAQGPMRQCCPVRTYHRLVSLRALHLPT" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="alteredAminoAcidFragment" value="LTAGSPVYTGSGSYGALSCHLIGPGVQWCPLGGAQGPMRQCCPVRTYHRLVSLRALHLPT" />
+        <attribute name="DB_ID" value="-24" />
+        <attribute name="_displayName" value="Replacement of residues 69 to 128 by LTAGSPVYTGSGSYGALSCHLIGPGVQWCPLGGAQGPMRQCCPVRTYHRLVSLRALHLPT" />
+        <attribute name="startPositionInReferenceSequence" value="69" />
+        <attribute name="endPositionInReferenceSequence" value="128" />
+        <attribute name="referenceSequence" class="ReferenceGeneProduct" referTo="95334" />
+      </instance>
+      <instance DB_ID="-27" displayName="Replacement of residues 99 to 128 by LGGAQGPMRQCCPVRTYHRLVSLRALHLPT" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="alteredAminoAcidFragment" value="LGGAQGPMRQCCPVRTYHRLVSLRALHLPT" />
+        <attribute name="DB_ID" value="-27" />
+        <attribute name="_displayName" value="Replacement of residues 99 to 128 by LGGAQGPMRQCCPVRTYHRLVSLRALHLPT" />
+        <attribute name="startPositionInReferenceSequence" value="99" />
+        <attribute name="endPositionInReferenceSequence" value="128" />
+        <attribute name="referenceSequence" class="ReferenceGeneProduct" referTo="95334" />
+      </instance>
+      <instance DB_ID="-30" displayName="Replacement of residues 102 to 128 by AQGPMRQCCPVRTYHRLVSLRALHLPT" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="alteredAminoAcidFragment" value="AQGPMRQCCPVRTYHRLVSLRALHLPT" />
+        <attribute name="DB_ID" value="-30" />
+        <attribute name="_displayName" value="Replacement of residues 102 to 128 by AQGPMRQCCPVRTYHRLVSLRALHLPT" />
+        <attribute name="startPositionInReferenceSequence" value="102" />
+        <attribute name="endPositionInReferenceSequence" value="128" />
+        <attribute name="referenceSequence" class="ReferenceGeneProduct" referTo="95334" />
+      </instance>
+    </FragmentReplacedModification>
+    <NonsenseMutation>
+      <instance DB_ID="-33" displayName="Nonsense mutation at L-glutamine 56" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="DB_ID" value="-33" />
+        <attribute name="coordinate" value="56" />
+        <attribute name="_displayName" value="Nonsense mutation at L-glutamine 56" />
+        <attribute name="psiMod" class="PsiMod" referTo="611061" />
+        <attribute name="referenceSequence" class="ReferenceGeneProduct" referTo="95334" />
+      </instance>
+      <instance DB_ID="-36" displayName="Nonsense mutation at L-cysteine 69" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="DB_ID" value="-36" />
+        <attribute name="coordinate" value="69" />
+        <attribute name="_displayName" value="Nonsense mutation at L-cysteine 69" />
+        <attribute name="psiMod" class="PsiMod" referTo="611077" />
+        <attribute name="referenceSequence" class="ReferenceGeneProduct" referTo="95334" />
+      </instance>
+      <instance DB_ID="-39" displayName="Nonsense mutation at L-glutamic acid 86" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="DB_ID" value="-39" />
+        <attribute name="coordinate" value="86" />
+        <attribute name="_displayName" value="Nonsense mutation at L-glutamic acid 86" />
+        <attribute name="psiMod" class="PsiMod" referTo="611100" />
+        <attribute name="referenceSequence" class="ReferenceGeneProduct" referTo="95334" />
+      </instance>
+      <instance DB_ID="-42" displayName="Nonsense mutation at L-tryptophan 91" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="DB_ID" value="-42" />
+        <attribute name="coordinate" value="91" />
+        <attribute name="_displayName" value="Nonsense mutation at L-tryptophan 91" />
+        <attribute name="psiMod" class="PsiMod" referTo="611097" />
+        <attribute name="referenceSequence" class="ReferenceGeneProduct" referTo="95334" />
+      </instance>
+      <instance DB_ID="-45" displayName="Nonsense mutation at L-glutamine 117" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="DB_ID" value="-45" />
+        <attribute name="coordinate" value="117" />
+        <attribute name="_displayName" value="Nonsense mutation at L-glutamine 117" />
+        <attribute name="psiMod" class="PsiMod" referTo="611061" />
+        <attribute name="referenceSequence" class="ReferenceGeneProduct" referTo="95334" />
+      </instance>
+    </NonsenseMutation>
+    <ReferenceDNASequence>
+      <instance DB_ID="6797250" displayName="ENSEMBL:ENSG00000141510 TP53" isShell="true" />
+      <instance DB_ID="9003608" displayName="ENSEMBL:ENSG00000167548 KMT2D" isShell="true" />
+    </ReferenceDNASequence>
+    <ReferenceDatabase>
+      <instance DB_ID="2" displayName="UniProt" isShell="true" />
+      <instance DB_ID="1" displayName="GO" isShell="true" />
+      <instance DB_ID="1655447" displayName="COSMIC" isShell="false" isDirty="false" isStructureUpdated="false">
+        <attribute name="DB_ID" value="1655447" />
+        <attribute name="resourceIdentifier" value="MIR:00100802" />
+        <attribute name="accessUrl" value="http://cancer.sanger.ac.uk/cosmic/gene/overview?ln=###ID###" />
+        <attribute name="created" class="InstanceEdit" referTo="1655446" />
+        <attribute name="_displayName" value="COSMIC" />
+        <attribute name="name" value="COSMIC" />
+        <attribute name="modified" class="InstanceEdit" referTo="1679142" />
+        <attribute name="modified" class="InstanceEdit" referTo="9729591" />
+        <attribute name="modified" class="InstanceEdit" referTo="9731170" />
+        <attribute name="modified" class="InstanceEdit" referTo="9827599" />
+        <attribute name="modified" class="InstanceEdit" referTo="9919278" />
+        <attribute name="modified" class="InstanceEdit" referTo="9919312" />
+        <attribute name="modified" class="InstanceEdit" referTo="9982918" />
+        <attribute name="modified" class="InstanceEdit" referTo="9984513" />
+        <attribute name="url" value="http://www.sanger.ac.uk/genetics/CGP/cosmic/" />
+      </instance>
+      <instance DB_ID="1247631" displayName="DOID" isShell="true" />
+      <instance DB_ID="9651084" displayName="ClinVar" isShell="false" isDirty="false" isStructureUpdated="false">
+        <attribute name="DB_ID" value="9651084" />
+        <attribute name="resourceIdentifier" value="MIR:00100796" />
+        <attribute name="accessUrl" value="https://www.ncbi.nlm.nih.gov/clinvar/variation/###ID###" />
+        <attribute name="created" class="InstanceEdit" referTo="9651083" />
+        <attribute name="_displayName" value="ClinVar" />
+        <attribute name="name" value="ClinVar" />
+        <attribute name="modified" class="InstanceEdit" referTo="9655959" />
+        <attribute name="modified" class="InstanceEdit" referTo="9686608" />
+        <attribute name="modified" class="InstanceEdit" referTo="9982918" />
+        <attribute name="url" value="https://www.ncbi.nlm.nih.gov/clinvar/" />
+      </instance>
+      <instance DB_ID="437354" displayName="MOD" isShell="true" />
+    </ReferenceDatabase>
+    <DatabaseIdentifier>
+      <instance DB_ID="-2" displayName="COSMIC:COSV53693186" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="identifier" value="COSV53693186" />
+        <attribute name="DB_ID" value="-2" />
+        <attribute name="_displayName" value="COSMIC:COSV53693186" />
+        <attribute name="referenceDatabase" class="ReferenceDatabase" referTo="1655447" />
+      </instance>
+      <instance DB_ID="72938" displayName="NCBI_taxonomy:9606" isShell="true" />
+      <instance DB_ID="-5" displayName="COSMIC:COSV104370812" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="identifier" value="COSV104370812" />
+        <attribute name="DB_ID" value="-5" />
+        <attribute name="_displayName" value="COSMIC:COSV104370812" />
+        <attribute name="referenceDatabase" class="ReferenceDatabase" referTo="1655447" />
+      </instance>
+      <instance DB_ID="-8" displayName="COSMIC:COSV52776955" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="identifier" value="COSV52776955" />
+        <attribute name="DB_ID" value="-8" />
+        <attribute name="_displayName" value="COSMIC:COSV52776955" />
+        <attribute name="referenceDatabase" class="ReferenceDatabase" referTo="1655447" />
+      </instance>
+      <instance DB_ID="-11" displayName="COSMIC:COSV52977354" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="identifier" value="COSV52977354" />
+        <attribute name="DB_ID" value="-11" />
+        <attribute name="_displayName" value="COSMIC:COSV52977354" />
+        <attribute name="referenceDatabase" class="ReferenceDatabase" referTo="1655447" />
+      </instance>
+      <instance DB_ID="-14" displayName="COSMIC:COSV99475020" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="identifier" value="COSV99475020" />
+        <attribute name="DB_ID" value="-14" />
+        <attribute name="_displayName" value="COSMIC:COSV99475020" />
+        <attribute name="referenceDatabase" class="ReferenceDatabase" referTo="1655447" />
+      </instance>
+      <instance DB_ID="-17" displayName="ClinVar:VCV002022594" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="identifier" value="VCV002022594" />
+        <attribute name="DB_ID" value="-17" />
+        <attribute name="_displayName" value="ClinVar:VCV002022594" />
+        <attribute name="referenceDatabase" class="ReferenceDatabase" referTo="9651084" />
+      </instance>
+      <instance DB_ID="-20" displayName="ClinVar:VCV000981768" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="identifier" value="VCV000981768" />
+        <attribute name="DB_ID" value="-20" />
+        <attribute name="_displayName" value="ClinVar:VCV000981768" />
+        <attribute name="referenceDatabase" class="ReferenceDatabase" referTo="9651084" />
+      </instance>
+      <instance DB_ID="-23" displayName="ClinVar:VCV001074736" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="identifier" value="VCV001074736" />
+        <attribute name="DB_ID" value="-23" />
+        <attribute name="_displayName" value="ClinVar:VCV001074736" />
+        <attribute name="referenceDatabase" class="ReferenceDatabase" referTo="9651084" />
+      </instance>
+      <instance DB_ID="-26" displayName="ClinVar:VCV000981770" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="identifier" value="VCV000981770" />
+        <attribute name="DB_ID" value="-26" />
+        <attribute name="_displayName" value="ClinVar:VCV000981770" />
+        <attribute name="referenceDatabase" class="ReferenceDatabase" referTo="9651084" />
+      </instance>
+      <instance DB_ID="-29" displayName="ClinVar:VCV000976394" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="identifier" value="VCV000976394" />
+        <attribute name="DB_ID" value="-29" />
+        <attribute name="_displayName" value="ClinVar:VCV000976394" />
+        <attribute name="referenceDatabase" class="ReferenceDatabase" referTo="9651084" />
+      </instance>
+      <instance DB_ID="-32" displayName="ClinVar:VCV000829800" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="identifier" value="VCV000829800" />
+        <attribute name="DB_ID" value="-32" />
+        <attribute name="_displayName" value="ClinVar:VCV000829800" />
+        <attribute name="referenceDatabase" class="ReferenceDatabase" referTo="9651084" />
+      </instance>
+      <instance DB_ID="-35" displayName="ClinVar:VCV001033587" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="identifier" value="VCV001033587" />
+        <attribute name="DB_ID" value="-35" />
+        <attribute name="_displayName" value="ClinVar:VCV001033587" />
+        <attribute name="referenceDatabase" class="ReferenceDatabase" referTo="9651084" />
+      </instance>
+      <instance DB_ID="-38" displayName="ClinVar:VCV000158755" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="identifier" value="VCV000158755" />
+        <attribute name="DB_ID" value="-38" />
+        <attribute name="_displayName" value="ClinVar:VCV000158755" />
+        <attribute name="referenceDatabase" class="ReferenceDatabase" referTo="9651084" />
+      </instance>
+      <instance DB_ID="-41" displayName="ClinVar:VCV001453034" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="identifier" value="VCV001453034" />
+        <attribute name="DB_ID" value="-41" />
+        <attribute name="_displayName" value="ClinVar:VCV001453034" />
+        <attribute name="referenceDatabase" class="ReferenceDatabase" referTo="9651084" />
+      </instance>
+      <instance DB_ID="-44" displayName="ClinVar:VCV002442334" isShell="false" isDirty="true" isStructureUpdated="false">
+        <attribute name="identifier" value="VCV002442334" />
+        <attribute name="DB_ID" value="-44" />
+        <attribute name="_displayName" value="ClinVar:VCV002442334" />
+        <attribute name="referenceDatabase" class="ReferenceDatabase" referTo="9651084" />
+      </instance>
+    </DatabaseIdentifier>
+    <ReferenceGeneProduct>
+      <instance DB_ID="69487" displayName="UniProt:P04637 TP53" isShell="false" isDirty="false" isStructureUpdated="false">
+        <attribute name="identifier" value="P04637" />
+        <attribute name="DB_ID" value="69487" />
+        <attribute name="chain" value="chain:1-393" />
+        <attribute name="referenceGene" class="ReferenceDNASequence" referTo="6797250" />
+        <attribute name="sequenceLength" value="393" />
+        <attribute name="description" value="recommendedName: Cellular tumor antigen p53 alternativeName: Antigen NY-CO-13 alternativeName: Phosphoprotein p53 alternativeName: Tumor suppressor p53" />
+        <attribute name="_chainChangeLog" value="chain:1-393 added on Sat February 7 2015" />
+        <attribute name="species" class="Species" referTo="48887" />
+        <attribute name="_displayName" value="UniProt:P04637 TP53" />
+        <attribute name="geneName" value="TP53" />
+        <attribute name="geneName" value="P53" />
+        <attribute name="name" value="TP53" />
+        <attribute name="checksum" value="AD5C149FD8106131" />
+        <attribute name="modified" class="InstanceEdit" referTo="9836292" />
+        <attribute name="modified" class="InstanceEdit" referTo="9852000" />
+        <attribute name="modified" class="InstanceEdit" referTo="9862192" />
+        <attribute name="modified" class="InstanceEdit" referTo="9917590" />
+        <attribute name="modified" class="InstanceEdit" referTo="9926675" />
+        <attribute name="modified" class="InstanceEdit" referTo="9939033" />
+        <attribute name="referenceDatabase" class="ReferenceDatabase" referTo="2" />
+        <attribute name="comment" value="FUNCTION Multifunctional transcription factor that induces cell cycle arrest, DNA repair or apoptosis upon binding to its target DNA sequence (PubMed:11025664, PubMed:12524540, PubMed:12810724, PubMed:15186775, PubMed:15340061, PubMed:17317671, PubMed:17349958, PubMed:19556538, PubMed:20673990, PubMed:20959462, PubMed:22726440, PubMed:24051492, PubMed:24652652, PubMed:35618207, PubMed:36634798, PubMed:38653238, PubMed:9840937). Acts as a tumor suppressor in many tumor types; induces growth arrest or apoptosis depending on the physiological circumstances and cell type (PubMed:11025664, PubMed:12524540, PubMed:12810724, PubMed:15186775, PubMed:15340061, PubMed:17189187, PubMed:17317671, PubMed:17349958, PubMed:19556538, PubMed:20673990, PubMed:20959462, PubMed:22726440, PubMed:24051492, PubMed:24652652, PubMed:38653238, PubMed:9840937). Negatively regulates cell division by controlling expression of a set of genes required for this process (PubMed:11025664, PubMed:12524540, PubMed:12810724, PubMed:15186775, PubMed:15340061, PubMed:17317671, PubMed:17349958, PubMed:19556538, PubMed:20673990, PubMed:20959462, PubMed:22726440, PubMed:24051492, PubMed:24652652, PubMed:9840937). One of the activated genes is an inhibitor of cyclin-dependent kinases. Apoptosis induction seems to be mediated either by stimulation of BAX and FAS antigen expression, or by repression of Bcl-2 expression (PubMed:12524540, PubMed:17189187). Its pro-apoptotic activity is activated via its interaction with PPP1R13B/ASPP1 or TP53BP2/ASPP2 (PubMed:12524540). However, this activity is inhibited when the interaction with PPP1R13B/ASPP1 or TP53BP2/ASPP2 is displaced by PPP1R13L/iASPP (PubMed:12524540). In cooperation with mitochondrial PPIF is involved in activating oxidative stress-induced necrosis; the function is largely independent of transcription. Induces the transcription of long intergenic non-coding RNA p21 (lincRNA-p21) and lincRNA-Mkln1. LincRNA-p21 participates in TP53-dependent transcriptional repression leading to apoptosis and seems to have an effect on cell-cycle regulation. Implicated in Notch signaling cross-over. Prevents CDK7 kinase activity when associated to CAK complex in response to DNA damage, thus stopping cell cycle progression. Isoform 2 enhances the transactivation activity of isoform 1 from some but not all TP53-inducible promoters. Isoform 4 suppresses transactivation activity and impairs growth suppression mediated by isoform 1. Isoform 7 inhibits isoform 1-mediated apoptosis. Regulates the circadian clock by repressing CLOCK-BMAL1-mediated transcriptional activation of PER2 (PubMed:24051492).COFACTOR Binds 1 zinc ion per subunit.SUBUNIT Forms homodimers and homotetramers (PubMed:19011621). Binds DNA as a homotetramer (PubMed:36108750). Interacts with AXIN1. Probably part of a complex consisting of TP53, HIPK2 and AXIN1 (By similarity). Interacts with histone acetyltransferases EP300 and methyltransferases HRMT1L2 and CARM1, and recruits them to promoters. Interacts (via C-terminus) with TAF1; when TAF1 is part of the TFIID complex. Interacts with ING4; this interaction may be indirect. Found in a complex with CABLES1 and TP73. Interacts with HIPK1, HIPK2, and TP53INP1. Interacts with WWOX. May interact with HCV core protein. Interacts with USP7 and SYVN1. Interacts with HSP90AB1. Interacts with CHD8; leading to recruit histone H1 and prevent transactivation activity (By similarity). Interacts with ARMC10, CDKN2AIP, NUAK1, STK11/LKB1, UHRF2 and E4F1. Interacts with YWHAZ; the interaction enhances TP53 transcriptional activity. Phosphorylation of YWHAZ on 'Ser-58' inhibits this interaction. Interacts (via DNA-binding domain) with MAML1 (via N-terminus). Interacts with MKRN1. Interacts with PML (via C-terminus). Interacts with MDM2; leading to ubiquitination and proteasomal degradation of TP53. Directly interacts with FBXO42; leading to ubiquitination and degradation of TP53. Interacts (phosphorylated at Ser-15 by ATM) with the phosphatase PP2A-PPP2R5C holoenzyme; regulates stress-induced TP53-dependent inhibition of cell proliferation. Interacts with PPP2R2A. Interacts with AURKA, DAXX, BRD7 and TRIM24. Interacts (when monomethylated at Lys-382) with L3MBTL1. Isoform 1 interacts with isoform 2 and with isoform 4. Interacts with GRK5. Binds to the CAK complex (CDK7, cyclin H and MAT1) in response to DNA damage. Interacts with CDK5 in neurons. Interacts with AURKB, SETD2, UHRF2 and NOC2L. Interacts (via N-terminus) with PTK2/FAK1; this promotes ubiquitination by MDM2. Interacts with PTK2B/PYK2; this promotes ubiquitination by MDM2. Interacts with PRKCG. Interacts with PPIF; the association implicates preferentially tetrameric TP53, is induced by oxidative stress and is impaired by cyclosporin A (CsA). Interacts with SNAI1; the interaction induces SNAI1 degradation via MDM2-mediated ubiquitination and inhibits SNAI1-induced cell invasion. Interacts with UBC9. Interacts with ZNF385B; the interaction is direct. Interacts (via DNA-binding domain) with ZNF385A; the interaction is direct and enhances p53/TP53 transactivation functions on cell-cycle arrest target genes, resulting in growth arrest. Interacts with ANKRD2. Interacts with RFFL and RNF34; involved in p53/TP53 ubiquitination. Interacts with MTA1 and COP1. Interacts with CCAR2 (via N-terminus). Interacts with MORC3 (PubMed:17332504). Interacts (via C-terminus) with POU4F2 isoform 1 (via C-terminus) (PubMed:17145718). Interacts (via oligomerization region) with NOP53; the interaction is direct and may prevent the MDM2-mediated proteasomal degradation of TP53 (PubMed:22522597). Interacts with AFG1L; mediates mitochondrial translocation of TP53 (PubMed:27323408). Interacts with UBD (PubMed:25422469). Interacts with TAF6 isoform 1 and isoform 4 (PubMed:20096117). Interacts with C10orf90/FATS; the interaction inhibits binding of TP53 and MDM2 (By similarity). Interacts with NUPR1; interaction is stress-dependent (PubMed:18690848). Forms a complex with EP300 and NUPR1; this complex binds CDKN1A promoter leading to transcriptional induction of CDKN1A (PubMed:18690848). Interacts with PRMT5 in response to DNA damage; the interaction is TTC5/STRAP dependent (PubMed:19011621). Interacts with PPP1R13L (via SH3 domain and ANK repeats); the interaction inhibits pro-apoptotic activity of p53/TP53 (PubMed:12524540). Interacts with PPP1R13B/ASPP1 and TP53BP2/ASPP2; the interactions promotes pro-apoptotic activity (PubMed:12524540). When phosphorylated at Ser-15, interacts with DDX3X and gamma-tubulin (PubMed:28842590). Interacts with KAT7/HBO1; leading to inhibit histone acetyltransferase activity of KAT7/HBO1 (PubMed:17954561). Interacts (via N-terminus) with E3 ubiquitin-protein ligase MUL1; the interaction results in ubiquitination of cytoplasmic TP53 at Lys-24 and subsequent proteasomal degradation (PubMed:21597459). Interacts with S100A4; this interaction promotes TP53 degradation (PubMed:23752197, PubMed:32442400). Interacts with BANP (By similarity). Interacts with TTC5/STRAP; the interaction may result in increased mitochondrial-dependent apoptosis (PubMed:25168243). Interacts with NQO1; this interaction is NADH-dependent, stabilizes TP53 in response to oxidative stress and protects it from ubiquitin-independent degradation by the 20S proteasome (PubMed:15687255). Interacts with DAZAP2 at TP53 target gene promoters; the interaction is triggered by DNA damage and leads to modulation of the expression of a subset of TP53 target genes, reducing DNA damage-induced cell death by limiting the expression of cell death-mediating TP53 target genes (PubMed:33591310). Interacts (via N-terminus) with ZNF768 (via zinc-finger domains); interaction might be facilitated by TP53 oligomerization state (PubMed:34404770). Forms a ternary complex with ALDOB and G6PD; this interaction is direct. ALDOB stabilizes the complex inhibiting G6PD activity and keeping oxidative pentose phosphate metabolism in check. Interacts with MORN3; the interactions mediate post-transcriptional modifications of TP53 by MDM2 and SIRT1 (PubMed:29681526). Interacts with HSPA9/MOT-2; the interaction promotes the degradation of TP53 (PubMed:24625977). Interacts with FBXO22; this interaction promotes TP53 proteasomal degradation (PubMed:26868148).SUBUNIT (Microbial infection) Interacts with cancer-associated/HPV E6 viral proteins leading to ubiquitination and degradation of TP53 giving a possible model for cell growth regulation. This complex formation requires an additional factor, E6-AP, which stably associates with TP53 in the presence of E6.SUBUNIT (Microbial infection) Interacts with human cytomegalovirus/HHV-5 protein UL123.SUBUNIT (Microbial infection) Interacts (via N-terminus) with human adenovirus 5 E1B-55K protein; this interaction leads to the inhibition of TP53 function and/or its degradation.SUBUNIT (Microbial infection) Interacts with Kaposi's sarcoma-associated herpesvirus/HHV-8 protein ORF45; this interaction results in the cytoplasmic localization of TP53 thereby decreasing its transcriptional activity.INTERACTION Recruited into PML bodies together with CHEK2 (PubMed:12810724). Translocates to mitochondria upon oxidative stress (PubMed:22726440). Translocates to mitochondria in response to mitomycin C treatment (PubMed:27323408). Competitive inhibition of TP53 interaction with HSPA9/MOT-2 by UBXN2A results in increased protein abundance and subsequent translocation of TP53 to the nucleus (PubMed:24625977).SUBCELLULAR LOCATION Predominantly nuclear but localizes to the cytoplasm when expressed with isoform 4.SUBCELLULAR LOCATION Localized mainly in the nucleus with minor staining in the cytoplasm.SUBCELLULAR LOCATION Localized in the nucleus in most cells but found in the cytoplasm in some cells.SUBCELLULAR LOCATION Predominantly nuclear but translocates to the cytoplasm following cell stress.SUBCELLULAR LOCATION Localized mainly in the nucleus with minor staining in the cytoplasm.SUBCELLULAR LOCATION Localized in both nucleus and cytoplasm in most cells. In some cells, forms foci in the nucleus that are different from nucleoli.SUBCELLULAR LOCATION Ubiquitous. Isoforms are expressed in a wide range of normal tissues but in a tissue-dependent manner. Isoform 2 is expressed in most normal tissues but is not detected in brain, lung, prostate, muscle, fetal brain, spinal cord and fetal liver. Isoform 3 is expressed in most normal tissues but is not detected in lung, spleen, testis, fetal brain, spinal cord and fetal liver. Isoform 7 is expressed in most normal tissues but is not detected in prostate, uterus, skeletal muscle and breast. Isoform 8 is detected only in colon, bone marrow, testis, fetal brain and intestine. Isoform 9 is expressed in most normal tissues but is not detected in brain, heart, lung, fetal liver, salivary gland, breast or intestine.INDUCTION Up-regulated in response to DNA damage. Isoform 2 is not induced in tumor cells in response to stress.DOMAIN The N-terminal and C-terminal disordered regions undergo liquid-liquid phase separation (LLPS) following homotetramerization and activation (PubMed:31953488, PubMed:35618207, PubMed:36108750, PubMed:36634798, PubMed:38653238). Post-translational modifications, such as phosphorylation or lactylation affect the ability to undergo LLPS (PubMed:31953488, PubMed:35618207, PubMed:36634798, PubMed:38653238).DOMAIN The nuclear export signal acts as a transcriptional repression domain. The TADI and TADII motifs (residues 17 to 25 and 48 to 56) correspond both to 9aaTAD motifs which are transactivation domains present in a large number of yeast and animal transcription factors.PTM Acetylation of Lys-382 by CREBBP enhances transcriptional activity (PubMed:10656795, PubMed:15448695, PubMed:20228809, PubMed:23431171). Acetylation of Lys-382 by EP300 (PubMed:10656795, PubMed:15448695, PubMed:20228809, PubMed:23431171). Deacetylation of Lys-382 by SIRT1 impairs its ability to induce proapoptotic program and modulate cell senescence (PubMed:10656795, PubMed:15448695, PubMed:20228809, PubMed:23431171). Deacetylation by SIRT2 impairs its ability to induce transcription activation in a AKT-dependent manner (PubMed:10656795, PubMed:15448695, PubMed:20228809, PubMed:23431171, PubMed:29681526). Acetylation at Lys-381 increases stability (PubMed:29474172). Deacetylation at Lys-381 by SIRT6 decreases its stability, thereby regulating cell senescence (PubMed:29474172). Acetylated at Lys-120 by KAT5, KAT6A and KAT8; regulating its ability to induce proapoptotic program (PubMed:17189187, PubMed:19854137, PubMed:23431171).PTM Lactylation by AARS1 prevents ability to undergo liquid-liquid phase separation (LLPS), thereby inhibiting transcription factor activity.PTM Phosphorylation on Ser residues mediates transcriptional activation. Phosphorylated by HIPK1 (By similarity). Phosphorylation at Ser-9 by HIPK4 increases repression activity on BIRC5 promoter. Phosphorylated on Thr-18 by VRK1, which may prevent the interaction with MDM2 (PubMed:10951572, PubMed:31527692). Phosphorylated on Ser-20 by CHEK2 in response to DNA damage, which prevents ubiquitination by MDM2. Phosphorylated on Ser-20 by PLK3 in response to reactive oxygen species (ROS), promoting p53/TP53-mediated apoptosis. Phosphorylated on Thr-55 by TAF1, which promotes MDM2-mediated degradation. Phosphorylated on Ser-33 by CDK7 in a CAK complex in response to DNA damage. Phosphorylated on Ser-46 by HIPK2 upon UV irradiation. Phosphorylation on Ser-46 is required for acetylation by CREBBP. Phosphorylated on Ser-392 following UV but not gamma irradiation. Phosphorylated by NUAK1 at Ser-15 and Ser-392; was initially thought to be mediated by STK11/LKB1 but it was later shown that it is indirect and that STK11/LKB1-dependent phosphorylation is probably mediated by downstream NUAK1 (PubMed:21317932). It is unclear whether AMP directly mediates phosphorylation at Ser-15. Phosphorylated on Thr-18 by isoform 1 and isoform 2 of VRK2. Phosphorylation on Thr-18 by isoform 2 of VRK2 results in a reduction in ubiquitination by MDM2 and an increase in acetylation by EP300. Stabilized by CDK5-mediated phosphorylation in response to genotoxic and oxidative stresses at Ser-15, Ser-33 and Ser-46, leading to accumulation of p53/TP53, particularly in the nucleus, thus inducing the transactivation of p53/TP53 target genes. Phosphorylated by DYRK2 at Ser-46 in response to genotoxic stress. Phosphorylated at Ser-315 and Ser-392 by CDK2 in response to DNA-damage. Phosphorylation at Ser-15 is required for interaction with DDX3X and gamma-tubulin (PubMed:28842590). Phosphorylation at Ser-392 regulates its ability to undergo liquid-liquid phase separation by increasing fluidity of TP53/p53 condensates (PubMed:35618207).PTM Dephosphorylated by PP2A-PPP2R5C holoenzyme at Thr-55. SV40 small T antigen inhibits the dephosphorylation by the AC form of PP2A.PTM May be O-glycosylated in the C-terminal basic region. Studied in EB-1 cell line.PTM Ubiquitinated by MDM2 and SYVN1, which leads to proteasomal degradation (PubMed:10722742, PubMed:12810724, PubMed:15340061, PubMed:17170702, PubMed:19880522, PubMed:29681526). Ubiquitinated by RFWD3, which works in cooperation with MDM2 and may catalyze the formation of short polyubiquitin chains on p53/TP53 that are not targeted to the proteasome (PubMed:10722742, PubMed:12810724, PubMed:20173098). Ubiquitinated by MKRN1 at Lys-291 and Lys-292, which leads to proteasomal degradation (PubMed:19536131). Deubiquitinated by USP10, leading to its stabilization (PubMed:20096447). Ubiquitinated by TRIM24, RFFL, RNF34 and RNF125, which leads to proteasomal degradation (PubMed:19556538). Ubiquitination by TOPORS induces degradation (PubMed:19473992). Deubiquitination by USP7, leading to stabilization (PubMed:15053880). Isoform 4 is monoubiquitinated in an MDM2-independent manner (PubMed:15340061). Ubiquitinated by COP1, which leads to proteasomal degradation (PubMed:19837670). Ubiquitination and subsequent proteasomal degradation is negatively regulated by CCAR2 (PubMed:25732823). Polyubiquitinated by C10orf90/FATS, polyubiquitination is 'Lys-48'-linkage independent and non-proteolytic, leading to TP53 stabilization (By similarity). Polyubiquitinated by MUL1 at Lys-24 which leads to proteasomal degradation (PubMed:21597459). Deubiquitinated by USP3, leading to stabilization (PubMed:28807825). Ubiquitinated by MSL2, promoting its cytoplasmic localization (PubMed:19033443). Also ubiquitinated by the SCF(FBXO22)-KDMA4A complex; leading to proteasomal degradation (PubMed:26868148).PTM Monomethylated at Lys-372 by SETD7, leading to stabilization and increased transcriptional activation (PubMed:15525938, PubMed:16415881). Monomethylated at Lys-370 by SMYD2, leading to decreased DNA-binding activity and subsequent transcriptional regulation activity (PubMed:17108971). Lys-372 monomethylation prevents interaction with SMYD2 and subsequent monomethylation at Lys-370 (PubMed:17108971). Dimethylated at Lys-373 by EHMT1 and EHMT2 (PubMed:20118233). Monomethylated at Lys-382 by KMT5A, promoting interaction with L3MBTL1 and leading to repress transcriptional activity (PubMed:17707234). Dimethylation at Lys-370 and Lys-382 diminishes p53 ubiquitination, through stabilizing association with the methyl reader PHF20 (PubMed:22864287). Demethylation of dimethylated Lys-370 by KDM1A prevents interaction with TP53BP1 and represses TP53-mediated transcriptional activation (PubMed:17805299). Monomethylated at Arg-333 and dimethylated at Arg-335 and Arg-337 by PRMT5; methylation is increased after DNA damage and might possibly affect TP53 target gene specificity (PubMed:19011621).PTM Sumoylated with SUMO1. Sumoylated at Lys-386 by UBC9.DISEASE TP53 is found in increased amounts in a wide variety of transformed cells. TP53 is frequently mutated or inactivated in about 60% of cancers. TP53 defects are found in Barrett metaplasia a condition in which the normally stratified squamous epithelium of the lower esophagus is replaced by a metaplastic columnar epithelium. The condition develops as a complication in approximately 10% of patients with chronic gastroesophageal reflux disease and predisposes to the development of esophageal adenocarcinoma.DISEASE The disease is caused by variants affecting the gene represented in this entry.DISEASE The disease is caused by variants affecting the gene represented in this entry.DISEASE The gene represented in this entry is involved in disease pathogenesis.DISEASE The disease is caused by variants affecting the gene represented in this entry.DISEASE The disease is caused by variants affecting the gene represented in this entry.DISEASE The disease is caused by variants affecting the gene represented in this entry.DISEASE Disease susceptibility is associated with variants affecting the gene represented in this entry.DISEASE The disease is caused by variants affecting the gene represented in this entry.MISCELLANEOUS Expressed in quiescent lymphocytes. Seems to be non-functional. May be produced at very low levels due to a premature stop codon in the mRNA, leading to nonsense-mediated mRNA decay.MISCELLANEOUS Expressed in quiescent lymphocytes. Seems to be non-functional. May be produced at very low levels due to a premature stop codon in the mRNA, leading to nonsense-mediated mRNA decay.MISCELLANEOUS Produced by alternative promoter usage.MISCELLANEOUS Produced by alternative promoter usage and alternative splicing.MISCELLANEOUS Produced by alternative promoter usage and alternative splicing.SIMILARITY Belongs to the p53 family.CAUTION Interaction with BANP was reported to enhance phosphorylation on Ser-15 upon ultraviolet irradiation (PubMed:15701641). However, the publication has been retracted due to image duplication and manipulation. Interaction with BANP has been confirmed in mouse studies (By similarity). Phosphorylation at Ser-15 has been confirmed by other studies (PubMed:10570149, PubMed:11554766, PubMed:15866171, PubMed:16219768, PubMed:17317671, PubMed:17954561, PubMed:20959462, PubMed:25772236). Its nuclear and cytoplasmic localization has been confirmed by other studies (PubMed:15340061, PubMed:17170702, PubMed:17591690, PubMed:18206965, PubMed:19011621, PubMed:21597459, PubMed:22726440).ONLINE INFORMATION P53 entryONLINE INFORMATION On the right track - Issue 206 of August 2018" />
+        <attribute name="secondaryIdentifier" value="P53_HUMAN" />
+        <attribute name="secondaryIdentifier" value="Q15086" />
+        <attribute name="secondaryIdentifier" value="Q15087" />
+        <attribute name="secondaryIdentifier" value="Q15088" />
+        <attribute name="secondaryIdentifier" value="Q16535" />
+        <attribute name="secondaryIdentifier" value="Q16807" />
+        <attribute name="secondaryIdentifier" value="Q16808" />
+        <attribute name="secondaryIdentifier" value="Q16809" />
+        <attribute name="secondaryIdentifier" value="Q16810" />
+        <attribute name="secondaryIdentifier" value="Q16811" />
+        <attribute name="secondaryIdentifier" value="Q16848" />
+        <attribute name="secondaryIdentifier" value="Q2XN98" />
+        <attribute name="secondaryIdentifier" value="Q3LRW1" />
+        <attribute name="secondaryIdentifier" value="Q3LRW2" />
+        <attribute name="secondaryIdentifier" value="Q3LRW3" />
+        <attribute name="secondaryIdentifier" value="Q3LRW4" />
+        <attribute name="secondaryIdentifier" value="Q3LRW5" />
+        <attribute name="secondaryIdentifier" value="Q86UG1" />
+        <attribute name="secondaryIdentifier" value="Q8J016" />
+        <attribute name="secondaryIdentifier" value="Q99659" />
+        <attribute name="secondaryIdentifier" value="Q9BTM4" />
+        <attribute name="secondaryIdentifier" value="Q9HAQ8" />
+        <attribute name="secondaryIdentifier" value="Q9NP68" />
+        <attribute name="secondaryIdentifier" value="Q9NPJ2" />
+        <attribute name="secondaryIdentifier" value="Q9NZD0" />
+        <attribute name="secondaryIdentifier" value="Q9UBI2" />
+        <attribute name="secondaryIdentifier" value="Q9UQ61" />
+        <attribute name="keyword" value="3D-structure" />
+        <attribute name="keyword" value="Acetylation" />
+        <attribute name="keyword" value="Activator" />
+        <attribute name="keyword" value="Alternative promoter usage" />
+        <attribute name="keyword" value="Alternative splicing" />
+        <attribute name="keyword" value="Apoptosis" />
+        <attribute name="keyword" value="Biological rhythms" />
+        <attribute name="keyword" value="Cell cycle" />
+        <attribute name="keyword" value="Cytoplasm" />
+        <attribute name="keyword" value="Cytoskeleton" />
+        <attribute name="keyword" value="Direct protein sequencing" />
+        <attribute name="keyword" value="Disease variant" />
+        <attribute name="keyword" value="DNA-binding" />
+        <attribute name="keyword" value="Endoplasmic reticulum" />
+        <attribute name="keyword" value="Glycoprotein" />
+        <attribute name="keyword" value="Host-virus interaction" />
+        <attribute name="keyword" value="Isopeptide bond" />
+        <attribute name="keyword" value="Li-Fraumeni syndrome" />
+        <attribute name="keyword" value="Metal-binding" />
+        <attribute name="keyword" value="Methylation" />
+        <attribute name="keyword" value="Mitochondrion" />
+        <attribute name="keyword" value="Necrosis" />
+        <attribute name="keyword" value="Nucleus" />
+        <attribute name="keyword" value="Phosphoprotein" />
+        <attribute name="keyword" value="Proteomics identification" />
+        <attribute name="keyword" value="Reference proteome" />
+        <attribute name="keyword" value="Repressor" />
+        <attribute name="keyword" value="Transcription" />
+        <attribute name="keyword" value="Transcription regulation" />
+        <attribute name="keyword" value="Tumor suppressor" />
+        <attribute name="keyword" value="Ubl conjugation" />
+        <attribute name="keyword" value="Zinc" />
+        <attribute name="isSequenceChanged" value="false" />
+      </instance>
+      <instance DB_ID="95334" displayName="UniProt:O14686 KMT2D" isShell="false" isDirty="false" isStructureUpdated="false">
+        <attribute name="identifier" value="O14686" />
+        <attribute name="DB_ID" value="95334" />
+        <attribute name="chain" value="chain:1-5537" />
+        <attribute name="referenceGene" class="ReferenceDNASequence" referTo="9003608" />
+        <attribute name="sequenceLength" value="5537" />
+        <attribute name="description" value="recommendedName: Histone-lysine N-methyltransferase 2D shortName: Lysine N-methyltransferase 2D ecNumber evidence=&quot;30&quot;2.1.1.364 alternativeName: ALL1-related protein alternativeName: Myeloid/lymphoid or mixed-lineage leukemia protein 2" />
+        <attribute name="_chainChangeLog" value="chain:1-5537 added on Fri February 6 2015" />
+        <attribute name="species" class="Species" referTo="48887" />
+        <attribute name="_displayName" value="UniProt:O14686 KMT2D" />
+        <attribute name="geneName" value="KMT2D" />
+        <attribute name="geneName" value="ALR" />
+        <attribute name="geneName" value="MLL2" />
+        <attribute name="geneName" value="MLL4" />
+        <attribute name="name" value="KMT2D" />
+        <attribute name="checksum" value="31C6DAB0A754F72A" />
+        <attribute name="modified" class="InstanceEdit" referTo="9836292" />
+        <attribute name="modified" class="InstanceEdit" referTo="9841277" />
+        <attribute name="modified" class="InstanceEdit" referTo="9852000" />
+        <attribute name="modified" class="InstanceEdit" referTo="9917590" />
+        <attribute name="modified" class="InstanceEdit" referTo="9926675" />
+        <attribute name="modified" class="InstanceEdit" referTo="9939033" />
+        <attribute name="referenceDatabase" class="ReferenceDatabase" referTo="2" />
+        <attribute name="comment" value="FUNCTION Histone methyltransferase that catalyzes methyl group transfer from S-adenosyl-L-methionine to the epsilon-amino group of 'Lys-4' of histone H3 (H3K4) (PubMed:25561738). Part of chromatin remodeling machinery predominantly forms H3K4me1 methylation marks at active chromatin sites where transcription and DNA repair take place (PubMed:17500065, PubMed:25561738). Acts as a coactivator for estrogen receptor by being recruited by ESR1, thereby activating transcription (PubMed:16603732).CATALYTIC ACTIVITY L-lysyl(4)-[histone H3] + S-adenosyl-L-methionine = N(6)-methyl-L-lysyl(4)-[histone H3] + S-adenosyl-L-homocysteine + H(+)SUBUNIT Component of the MLL2 complex (also named ASCOM complex), at least composed of catalytic subunit KMT2D/MLL2, ASH2L, RBBP5, WDR5, NCOA6, DPY30, KDM6A, PAXIP1/PTIP, PAGR1 and alpha- and beta-tubulin (PubMed:12482968, PubMed:16603732, PubMed:17021013, PubMed:17500065, PubMed:17761849, PubMed:17851529, PubMed:23508102). Forms a core complex with the evolutionary conserved subcomplex WRAD composed of WDR5, RBBP5, ASH2L/ASH2 and DPY30 subunits; WRAD differentially stimulates the methyltransferase activity (PubMed:25561738). Interacts with ESR1; interaction is direct (PubMed:16603732). Interacts (via WIN motif) with WDR5 (PubMed:22266653, PubMed:22665483).INTERACTION Expressed in most adult tissues, including a variety of hematoipoietic cells, with the exception of the liver.DOMAIN LXXLL motifs 5 and 6 are essential for the association with ESR1 nuclear receptor.DISEASE The disease is caused by variants affecting the gene represented in this entry.DISEASE The disease is caused by variants affecting the gene represented in this entry.MISCELLANEOUS This gene mapped to a chromosomal region involved in duplications and translocations associated with cancer.SIMILARITY Belongs to the class V-like SAM-binding methyltransferase superfamily. Histone-lysine methyltransferase family. TRX/MLL subfamily.CAUTION Another protein KMT2B/MLL4, located on chromosome 19, was first named MLL2 (see AC Q9UMN6). Thus, KMT2B/MLL4 is often referred to as MLL2 and vice versa in the literature." />
+        <attribute name="secondaryIdentifier" value="KMT2D_HUMAN" />
+        <attribute name="secondaryIdentifier" value="O14687" />
+        <attribute name="keyword" value="3D-structure" />
+        <attribute name="keyword" value="Acetylation" />
+        <attribute name="keyword" value="Alternative splicing" />
+        <attribute name="keyword" value="Chromatin regulator" />
+        <attribute name="keyword" value="Coiled coil" />
+        <attribute name="keyword" value="Congenital hypothyroidism" />
+        <attribute name="keyword" value="Deafness" />
+        <attribute name="keyword" value="Disease variant" />
+        <attribute name="keyword" value="Intellectual disability" />
+        <attribute name="keyword" value="Isopeptide bond" />
+        <attribute name="keyword" value="Metal-binding" />
+        <attribute name="keyword" value="Methylation" />
+        <attribute name="keyword" value="Methyltransferase" />
+        <attribute name="keyword" value="Nucleus" />
+        <attribute name="keyword" value="Phosphoprotein" />
+        <attribute name="keyword" value="Proteomics identification" />
+        <attribute name="keyword" value="Reference proteome" />
+        <attribute name="keyword" value="Repeat" />
+        <attribute name="keyword" value="S-adenosyl-L-methionine" />
+        <attribute name="keyword" value="Transcription" />
+        <attribute name="keyword" value="Transcription regulation" />
+        <attribute name="keyword" value="Transferase" />
+        <attribute name="keyword" value="Ubl conjugation" />
+        <attribute name="keyword" value="Zinc" />
+        <attribute name="keyword" value="Zinc-finger" />
+        <attribute name="isSequenceChanged" value="false" />
+      </instance>
+    </ReferenceGeneProduct>
+    <DefinedSet>
+      <instance DB_ID="482627" displayName="(d)NDP [cytosol]" isShell="false" isDirty="false" isStructureUpdated="false">
+        <attribute name="compartment" class="Compartment" referTo="70101" />
+        <attribute name="DB_ID" value="482627" />
+        <attribute name="created" class="InstanceEdit" referTo="482616" />
+        <attribute name="hasMember" class="SimpleEntity" referTo="29420" />
+        <attribute name="hasMember" class="SimpleEntity" referTo="110094" />
+        <attribute name="hasMember" class="SimpleEntity" referTo="110096" />
+        <attribute name="hasMember" class="SimpleEntity" referTo="110090" />
+        <attribute name="hasMember" class="SimpleEntity" referTo="110092" />
+        <attribute name="hasMember" class="SimpleEntity" referTo="110091" />
+        <attribute name="hasMember" class="SimpleEntity" referTo="110095" />
+        <attribute name="hasMember" class="SimpleEntity" referTo="110093" />
+        <attribute name="stableIdentifier" class="StableIdentifier" referTo="1111180" />
+        <attribute name="_displayName" value="(d)NDP [cytosol]" />
+        <attribute name="name" value="(d)NDP" />
+        <attribute name="name" value="(deoxy)nucleotide diphosphates" />
+      </instance>
+    </DefinedSet>
+    <Disease>
+      <instance DB_ID="1500689" displayName="cancer" isShell="false" isDirty="false" isStructureUpdated="false">
+        <attribute name="identifier" value="162" />
+        <attribute name="DB_ID" value="1500689" />
+        <attribute name="synonym" value="malignant tumor" />
+        <attribute name="synonym" value="malignant neoplasm" />
+        <attribute name="synonym" value="primary cancer" />
+        <attribute name="_displayName" value="cancer" />
+        <attribute name="created" class="InstanceEdit" referTo="1500696" />
+        <attribute name="name" value="cancer" />
+        <attribute name="referenceDatabase" class="ReferenceDatabase" referTo="1247631" />
+        <attribute name="definition" value="A disease of cellular proliferation that is malignant and primary, characterized by uncontrolled cellular proliferation, local cell invasion and metastasis." />
+      </instance>
+      <instance DB_ID="9944973" displayName="Kabuki syndrome" isShell="false" isDirty="false" isStructureUpdated="false">
+        <attribute name="identifier" value="0060473" />
+        <attribute name="DB_ID" value="9944973" />
+        <attribute name="synonym" value="KMS" />
+        <attribute name="synonym" value="Niikawa-Kuroki syndrome" />
+        <attribute name="synonym" value="Kabuki make up syndrome" />
+        <attribute name="_displayName" value="Kabuki syndrome" />
+        <attribute name="created" class="InstanceEdit" referTo="9944952" />
+        <attribute name="name" value="Kabuki syndrome" />
+        <attribute name="referenceDatabase" class="ReferenceDatabase" referTo="1247631" />
+        <attribute name="definition" value="A syndrome characterized by multiple congenital anomalies and mental retardation. Other characteristics include a peculiar facial gestalt, short stature, skeletal and visceral abnormalities, cardiac anomalies, and immunological defects." />
+      </instance>
+    </Disease>
+    <GO_CellularComponent>
+      <instance DB_ID="171405" displayName="nuclear lumen" isShell="true" />
+      <instance DB_ID="9666329" displayName="cellular anatomical structure" isShell="true" />
+    </GO_CellularComponent>
+    <InstanceEdit>
+      <instance DB_ID="482616" displayName="D'Eustachio, P, 2010-01-28" isShell="true" />
+      <instance DB_ID="9836292" displayName="Weiser, Joel, 2023-05-25" isShell="true" />
+      <instance DB_ID="9852000" displayName="Weiser, Joel, 2023-11-03" isShell="true" />
+      <instance DB_ID="9862192" displayName="Weiser, Joel, 2024-02-26" isShell="true" />
+      <instance DB_ID="9917590" displayName="Weiser, Joel, 2024-08-09" isShell="true" />
+      <instance DB_ID="9926675" displayName="Weiser, Joel, 2024-11-03" isShell="true" />
+      <instance DB_ID="9939033" displayName="Weiser, Joel, 2025-02-21" isShell="true" />
+      <instance DB_ID="160533" displayName="Schmidt, EE, 2005-03-23 05:24:35" isShell="true" />
+      <instance DB_ID="162607" displayName="Schmidt, EE, 2005-04-01 11:06:09" isShell="true" />
+      <instance DB_ID="171322" displayName="Schmidt, EE, 2006-02-06 10:50:16" isShell="true" />
+      <instance DB_ID="258122" displayName="Kanapin, EE, 2008-03-27 12:15:20" isShell="true" />
+      <instance DB_ID="352581" displayName="Caudy, M, 2008-06-04 08:46:28" isShell="true" />
+      <instance DB_ID="357819" displayName="Kanapin, EE, 2008-06-18 10:45:39" isShell="true" />
+      <instance DB_ID="376438" displayName="Kanapin, EE, 2008-09-08 10:23:04" isShell="true" />
+      <instance DB_ID="383393" displayName="Kanapin, AA, 2008-11-26 13:49:44" isShell="true" />
+      <instance DB_ID="396309" displayName="Kanapin, EE, 2009-03-09 13:26:57" isShell="true" />
+      <instance DB_ID="422569" displayName="Kanapin, EE" isShell="true" />
+      <instance DB_ID="436347" displayName="Kanapin, EE" isShell="true" />
+      <instance DB_ID="447572" displayName="Kanapin, EE" isShell="true" />
+      <instance DB_ID="526073" displayName="Kanapin, AA" isShell="true" />
+      <instance DB_ID="528085" displayName="Kanapin, AA" isShell="true" />
+      <instance DB_ID="615500" displayName="Kanapin, AA" isShell="true" />
+      <instance DB_ID="797782" displayName="Kanapin, AA" isShell="true" />
+      <instance DB_ID="937668" displayName="Yung, CK" isShell="true" />
+      <instance DB_ID="1042299" displayName="Yung, CK" isShell="true" />
+      <instance DB_ID="1220942" displayName="Yung, CK" isShell="true" />
+      <instance DB_ID="1301009" displayName="Yung, CK" isShell="true" />
+      <instance DB_ID="1301023" displayName="Yung, CK" isShell="true" />
+      <instance DB_ID="1552540" displayName="Yung, CK" isShell="true" />
+      <instance DB_ID="1996004" displayName="Yung, CK" isShell="true" />
+      <instance DB_ID="2132408" displayName="Weiser, JD" isShell="true" />
+      <instance DB_ID="2133145" displayName="Weiser, JD" isShell="true" />
+      <instance DB_ID="2266118" displayName="Weiser, JD" isShell="true" />
+      <instance DB_ID="2266147" displayName="Weiser, JD" isShell="true" />
+      <instance DB_ID="2454362" displayName="Weiser, JD" isShell="true" />
+      <instance DB_ID="2455542" displayName="Weiser, JD" isShell="true" />
+      <instance DB_ID="2587907" displayName="Weiser, JD" isShell="true" />
+      <instance DB_ID="3132285" displayName="Weiser, JD" isShell="true" />
+      <instance DB_ID="3445953" displayName="Weiser, JD" isShell="true" />
+      <instance DB_ID="4341211" displayName="Weiser, JD" isShell="true" />
+      <instance DB_ID="5083267" displayName="Weiser, JD" isShell="true" />
+      <instance DB_ID="5263134" displayName="Weiser, JD" isShell="true" />
+      <instance DB_ID="9644776" displayName="Wu, G, 2019-04-20" isShell="true" />
+      <instance DB_ID="9658105" displayName="Weiser, JD, 2019-08-09" isShell="true" />
+      <instance DB_ID="9666277" displayName="Weiser, JD, 2019-11-04" isShell="true" />
+      <instance DB_ID="9676538" displayName="Cook, Justin, 2020-02-17" isShell="true" />
+      <instance DB_ID="9689214" displayName="Cook, Justin, 2020-05-15" isShell="true" />
+      <instance DB_ID="9715950" displayName="Shorser, Solomon, 2021-02-17" isShell="true" />
+      <instance DB_ID="9730069" displayName="Shorser, Solomon, 2021-05-05" isShell="true" />
+      <instance DB_ID="9750511" displayName="Weiser, JD, 2021-08-11" isShell="true" />
+      <instance DB_ID="9758049" displayName="Weiser, JD, 2021-11-08" isShell="true" />
+      <instance DB_ID="9767446" displayName="Wright, Adam, 2022-02-25" isShell="true" />
+      <instance DB_ID="9773560" displayName="Weiser, Joel, 2022-05-04" isShell="true" />
+      <instance DB_ID="9910546" displayName="Weiser, Joel, 2024-05-14" isShell="true" />
+      <instance DB_ID="9917761" displayName="Weiser, Joel, 2024-08-09" isShell="true" />
+      <instance DB_ID="9926777" displayName="Weiser, Joel, 2024-11-03" isShell="true" />
+      <instance DB_ID="9939260" displayName="Weiser, Joel, 2025-02-21" isShell="true" />
+      <instance DB_ID="9948590" displayName="Weiser, Joel, 2025-05-21" isShell="true" />
+      <instance DB_ID="9963890" displayName="Weiser, Joel, 2025-08-15" isShell="true" />
+      <instance DB_ID="9970828" displayName="Weiser, Joel, 2025-10-31" isShell="true" />
+      <instance DB_ID="9983368" displayName="Weiser, Joel, 2026-02-22" isShell="true" />
+      <instance DB_ID="9989188" displayName="Weiser, Joel, 2026-05-15" isShell="true" />
+      <instance DB_ID="1655446" displayName="Orlic-Milacic, Marija, 2011-10-12" isShell="true" />
+      <instance DB_ID="1679142" displayName="Wu, G, 2011-10-19" isShell="true" />
+      <instance DB_ID="9729591" displayName="Matthews, Lisa, 2021-04-30" isShell="true" />
+      <instance DB_ID="9731170" displayName="Matthews, Lisa, 2021-05-13" isShell="true" />
+      <instance DB_ID="9827599" displayName="Matthews, Lisa, 2023-01-31" isShell="true" />
+      <instance DB_ID="9919278" displayName="Matthews, Lisa, 2024-08-20" isShell="true" />
+      <instance DB_ID="9919312" displayName="Matthews, Lisa, 2024-08-21" isShell="true" />
+      <instance DB_ID="9982918" displayName="Weiser, Joel, 2026-02-20" isShell="true" />
+      <instance DB_ID="9984513" displayName="Matthews, Lisa, 2026-03-09" isShell="true" />
+      <instance DB_ID="1500696" displayName="Orlic-Milacic, Marija, 2011-08-19" isShell="true" />
+      <instance DB_ID="72811" displayName="D'Eustachio, P, 2003-06-12 00:00:00" isShell="true" />
+      <instance DB_ID="9014479" displayName="Weiser, JD" isShell="true" />
+      <instance DB_ID="9841277" displayName="Weiser, Joel" isShell="true" />
+      <instance DB_ID="9651083" displayName="Rothfels, Karen, 2019-06-25" isShell="true" />
+      <instance DB_ID="9655959" displayName="Rothfels, Karen, 2019-07-27" isShell="true" />
+      <instance DB_ID="9686608" displayName="Rothfels, Karen, 2020-05-04" isShell="true" />
+      <instance DB_ID="9944952" displayName="Orlic-Milacic, Marija, 2025-04-08" isShell="true" />
+      <instance DB_ID="611060" displayName="D'Eustachio, P, 2010-04-18" isShell="true" />
+      <instance DB_ID="611096" displayName="D'Eustachio, P, 2010-04-18" isShell="true" />
+    </InstanceEdit>
+    <Taxon>
+      <instance DB_ID="72939" displayName="Homo" isShell="true" />
+    </Taxon>
+    <Species>
+      <instance DB_ID="48887" displayName="Homo sapiens" isShell="false" isDirty="false" isStructureUpdated="false">
+        <attribute name="DB_ID" value="48887" />
+        <attribute name="_displayName" value="Homo sapiens" />
+        <attribute name="crossReference" class="DatabaseIdentifier" referTo="72938" />
+        <attribute name="name" value="Homo sapiens" />
+        <attribute name="name" value="H. sapiens" />
+        <attribute name="name" value="Hs" />
+        <attribute name="name" value="human" />
+        <attribute name="name" value="man" />
+        <attribute name="modified" class="InstanceEdit" referTo="72811" />
+        <attribute name="modified" class="InstanceEdit" referTo="9014479" />
+        <attribute name="superTaxon" class="Taxon" referTo="72939" />
+        <attribute name="abbreviation" value="HSA" />
+      </instance>
+    </Species>
+    <StableIdentifier>
+      <instance DB_ID="1111180" displayName="R-ALL-482627.1" isShell="true" />
+    </StableIdentifier>
+    <Compartment>
+      <instance DB_ID="70101" displayName="cytosol" isShell="true" />
+      <instance DB_ID="7660" displayName="nucleoplasm" isShell="false" isDirty="false" isStructureUpdated="false">
+        <attribute name="DB_ID" value="7660" />
+        <attribute name="accession" value="0005654" />
+        <attribute name="componentOf" class="GO_CellularComponent" referTo="171405" />
+        <attribute name="instanceOf" class="GO_CellularComponent" referTo="9666329" />
+        <attribute name="surroundedBy" class="Compartment" referTo="13231" />
+        <attribute name="_displayName" value="nucleoplasm" />
+        <attribute name="name" value="nucleoplasm" />
+        <attribute name="modified" class="InstanceEdit" referTo="160533" />
+        <attribute name="modified" class="InstanceEdit" referTo="162607" />
+        <attribute name="modified" class="InstanceEdit" referTo="171322" />
+        <attribute name="modified" class="InstanceEdit" referTo="258122" />
+        <attribute name="modified" class="InstanceEdit" referTo="352581" />
+        <attribute name="modified" class="InstanceEdit" referTo="357819" />
+        <attribute name="modified" class="InstanceEdit" referTo="376438" />
+        <attribute name="modified" class="InstanceEdit" referTo="383393" />
+        <attribute name="modified" class="InstanceEdit" referTo="396309" />
+        <attribute name="modified" class="InstanceEdit" referTo="422569" />
+        <attribute name="modified" class="InstanceEdit" referTo="436347" />
+        <attribute name="modified" class="InstanceEdit" referTo="447572" />
+        <attribute name="modified" class="InstanceEdit" referTo="526073" />
+        <attribute name="modified" class="InstanceEdit" referTo="528085" />
+        <attribute name="modified" class="InstanceEdit" referTo="615500" />
+        <attribute name="modified" class="InstanceEdit" referTo="797782" />
+        <attribute name="modified" class="InstanceEdit" referTo="937668" />
+        <attribute name="modified" class="InstanceEdit" referTo="1042299" />
+        <attribute name="modified" class="InstanceEdit" referTo="1220942" />
+        <attribute name="modified" class="InstanceEdit" referTo="1301009" />
+        <attribute name="modified" class="InstanceEdit" referTo="1301023" />
+        <attribute name="modified" class="InstanceEdit" referTo="1552540" />
+        <attribute name="modified" class="InstanceEdit" referTo="1996004" />
+        <attribute name="modified" class="InstanceEdit" referTo="2132408" />
+        <attribute name="modified" class="InstanceEdit" referTo="2133145" />
+        <attribute name="modified" class="InstanceEdit" referTo="2266118" />
+        <attribute name="modified" class="InstanceEdit" referTo="2266147" />
+        <attribute name="modified" class="InstanceEdit" referTo="2454362" />
+        <attribute name="modified" class="InstanceEdit" referTo="2455542" />
+        <attribute name="modified" class="InstanceEdit" referTo="2587907" />
+        <attribute name="modified" class="InstanceEdit" referTo="3132285" />
+        <attribute name="modified" class="InstanceEdit" referTo="3445953" />
+        <attribute name="modified" class="InstanceEdit" referTo="4341211" />
+        <attribute name="modified" class="InstanceEdit" referTo="5083267" />
+        <attribute name="modified" class="InstanceEdit" referTo="5263134" />
+        <attribute name="modified" class="InstanceEdit" referTo="9644776" />
+        <attribute name="modified" class="InstanceEdit" referTo="9658105" />
+        <attribute name="modified" class="InstanceEdit" referTo="9666277" />
+        <attribute name="modified" class="InstanceEdit" referTo="9666277" />
+        <attribute name="modified" class="InstanceEdit" referTo="9676538" />
+        <attribute name="modified" class="InstanceEdit" referTo="9689214" />
+        <attribute name="modified" class="InstanceEdit" referTo="9715950" />
+        <attribute name="modified" class="InstanceEdit" referTo="9730069" />
+        <attribute name="modified" class="InstanceEdit" referTo="9750511" />
+        <attribute name="modified" class="InstanceEdit" referTo="9758049" />
+        <attribute name="modified" class="InstanceEdit" referTo="9767446" />
+        <attribute name="modified" class="InstanceEdit" referTo="9773560" />
+        <attribute name="modified" class="InstanceEdit" referTo="9910546" />
+        <attribute name="modified" class="InstanceEdit" referTo="9917761" />
+        <attribute name="modified" class="InstanceEdit" referTo="9926777" />
+        <attribute name="modified" class="InstanceEdit" referTo="9939260" />
+        <attribute name="modified" class="InstanceEdit" referTo="9948590" />
+        <attribute name="modified" class="InstanceEdit" referTo="9963890" />
+        <attribute name="modified" class="InstanceEdit" referTo="9970828" />
+        <attribute name="modified" class="InstanceEdit" referTo="9983368" />
+        <attribute name="modified" class="InstanceEdit" referTo="9989188" />
+        <attribute name="definition" value="That part of the nuclear content other than the chromosomes or the nucleolus." />
+        <attribute name="referenceDatabase" class="ReferenceDatabase" referTo="1" />
+      </instance>
+      <instance DB_ID="13231" displayName="nuclear envelope" isShell="true" />
+    </Compartment>
+    <SimpleEntity>
+      <instance DB_ID="29420" displayName="GDP [cytosol]" isShell="true" />
+      <instance DB_ID="110094" displayName="CDP [cytosol]" isShell="true" />
+      <instance DB_ID="110096" displayName="UDP [cytosol]" isShell="true" />
+      <instance DB_ID="110090" displayName="dADP [cytosol]" isShell="true" />
+      <instance DB_ID="110092" displayName="dGDP [cytosol]" isShell="true" />
+      <instance DB_ID="110091" displayName="dCDP [cytosol]" isShell="true" />
+      <instance DB_ID="110095" displayName="TDP [cytosol]" isShell="true" />
+      <instance DB_ID="110093" displayName="dUDP [cytosol]" isShell="true" />
+    </SimpleEntity>
+    <PsiMod>
+      <instance DB_ID="611061" displayName="L-glutamine removal [MOD:01637]" isShell="false" isDirty="false" isStructureUpdated="false">
+        <attribute name="identifier" value="01637" />
+        <attribute name="DB_ID" value="611061" />
+        <attribute name="created" class="InstanceEdit" referTo="611060" />
+        <attribute name="_displayName" value="L-glutamine removal [MOD:01637]" />
+        <attribute name="name" value="L-glutamine removal" />
+        <attribute name="modified" class="InstanceEdit" referTo="611096" />
+        <attribute name="definition" value="A protein modification that effectively removes or replaces an L-glutamine." />
+        <attribute name="referenceDatabase" class="ReferenceDatabase" referTo="437354" />
+      </instance>
+      <instance DB_ID="611077" displayName="L-cysteine removal [MOD:01635]" isShell="false" isDirty="false" isStructureUpdated="false">
+        <attribute name="identifier" value="01635" />
+        <attribute name="DB_ID" value="611077" />
+        <attribute name="created" class="InstanceEdit" referTo="611096" />
+        <attribute name="_displayName" value="L-cysteine removal [MOD:01635]" />
+        <attribute name="name" value="L-cysteine removal" />
+        <attribute name="definition" value="A protein modification that effectively removes or replaces an L-cysteine." />
+        <attribute name="referenceDatabase" class="ReferenceDatabase" referTo="437354" />
+      </instance>
+      <instance DB_ID="611100" displayName="L-glutamic acid removal [MOD:01636]" isShell="false" isDirty="false" isStructureUpdated="false">
+        <attribute name="identifier" value="01636" />
+        <attribute name="DB_ID" value="611100" />
+        <attribute name="created" class="InstanceEdit" referTo="611096" />
+        <attribute name="_displayName" value="L-glutamic acid removal [MOD:01636]" />
+        <attribute name="name" value="L-glutamic acid removal" />
+        <attribute name="definition" value="A protein modification that effectively removes or replaces an L-glutamic acid." />
+        <attribute name="referenceDatabase" class="ReferenceDatabase" referTo="437354" />
+      </instance>
+      <instance DB_ID="611097" displayName="L-tryptophan removal [MOD:01648]" isShell="false" isDirty="false" isStructureUpdated="false">
+        <attribute name="identifier" value="01648" />
+        <attribute name="DB_ID" value="611097" />
+        <attribute name="created" class="InstanceEdit" referTo="611096" />
+        <attribute name="_displayName" value="L-tryptophan removal [MOD:01648]" />
+        <attribute name="name" value="L-tryptophan removal" />
+        <attribute name="definition" value="A protein modification that effectively removes or replaces an L-tryptophan." />
+        <attribute name="referenceDatabase" class="ReferenceDatabase" referTo="437354" />
+      </instance>
+    </PsiMod>
+  </reactome>
+</rtpj>
+

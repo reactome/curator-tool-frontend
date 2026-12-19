@@ -107,7 +107,12 @@
             "inlineStyleLanguage": "scss",
             "assets": [
               "src/favicon.ico",
-              "src/assets"
+              "src/assets",
+              {
+                "glob": "*.{tsv,txt,rtpj}",
+                "input": "e2e/fixtures/variant-batch",
+                "output": "test-fixtures/variant-batch"
+              }
             ],
             "styles": [
               "src/styles.scss"

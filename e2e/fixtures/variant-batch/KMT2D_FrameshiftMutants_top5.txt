@@ -1,0 +1,6 @@
+name			referenceEntity.DB_ID	startCoordinate	endCoordinate	compartment.DB_ID	hasModifiedResidue	FragmentReplacedModification.alteredAminoAcidFragment	FragmentReplacedModification.endPositionInReferenceSequence	FragmentReplacedModification.referenceSequence.DB_ID	FragmentReplacedModification.startPositionInReferenceSequence	crossReference	DatabaseIdentifer.referenceDatabase.DB_ID	DatabaseIdentifier.identifier	disease.DB_ID	species.DB_ID
+KMT2D A28Cfs*3	28	3	95334	1	29	7660	FragmentReplacedModification	CH	29	95334	28	DatabaseIdentifier	9651084	VCV002022594	9944973	48887
+KMT2D D57Tfs*73	57	73	95334	1	128	7660	FragmentReplacedModification	TAVGVRCGVVLSVTAGSPVYTGSGSYGALSCHLIGPGVQWCPLGGAQGPMRQCCPVRTYHRLVSLRALHLPT	128	95334	57	DatabaseIdentifier	9651084	VCV000981768	9944973	48887
+KMT2D C69Lfs*61	69	61	95334	1	128	7660	FragmentReplacedModification	LTAGSPVYTGSGSYGALSCHLIGPGVQWCPLGGAQGPMRQCCPVRTYHRLVSLRALHLPT	128	95334	69	DatabaseIdentifier	9651084	VCV001074736	9944973	48887
+KMT2D P99Lfs*31	99	31	95334	1	128	7660	FragmentReplacedModification	LGGAQGPMRQCCPVRTYHRLVSLRALHLPT	128	95334	99	DatabaseIdentifier	9651084	VCV000981770	9944973	48887
+KMT2D S102Afs*28	102	28	95334	1	128	7660	FragmentReplacedModification	AQGPMRQCCPVRTYHRLVSLRALHLPT	128	95334	102	DatabaseIdentifier	9651084	VCV000976394	9944973	48887

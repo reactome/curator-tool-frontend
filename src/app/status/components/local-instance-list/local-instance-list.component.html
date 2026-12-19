@@ -13,8 +13,13 @@
       <span>New Instances: {{newInstances.length}} ({{selectedNewInstances.length}})</span>
     </div>
     <div class="action-buttons-row">
-      <button class="mini-icon-btn" (click)="setSelectedInstances(SelectedInstancesList.newInstanceList, newInstances)"
-        color="primary" mat-icon-button matTooltip="select all">
+      <button *ngIf="newInstances.length > 0" class="mini-icon-btn" (click)="newSection.toggleFold()" color="primary"
+        mat-icon-button [attr.aria-pressed]="newSection.foldParts"
+        [matTooltip]="newSection.foldParts ? 'list modified residues and identifiers as rows of their own' : 'fold modified residues and identifiers under the instance that uses them'">
+        <mat-icon>{{newSection.foldParts ? 'unfold_more' : 'unfold_less'}}</mat-icon>
+      </button>
+      <button class="mini-icon-btn" (click)="setSelectedInstances(SelectedInstancesList.newInstanceList, newSection.selectable())"
+        color="primary" mat-icon-button matTooltip="select all (matching the filter, with their folded parts)">
         <mat-icon>select_all</mat-icon>
       </button>
       <button class="mini-icon-btn" (click)="clearSelectedInstances(SelectedInstancesList.newInstanceList)"
@@ -31,8 +36,10 @@
       </button>
     </div>
   </div>
+  <ng-container *ngTemplateOutlet="sectionControls; context: { $implicit: newSection }"></ng-container>
   <div class="scroll-list" [style.flex]="sectionFlexes[0]">
-    <app-instance-list-table [dataSource]="newInstances" [isSelection]="isSelection" [showHeader]="showHeader"
+    <app-instance-list-table [dataSource]="newSection.view.page" [rowNotes]="newSection.view.notes"
+      [isSelection]="isSelection" [showHeader]="showHeader"
       [actionButtons]="newInstanceActionButtons" [showEmptyMessage]="false"
       [selectedInstanceListName]="SelectedInstancesList.newInstanceList" [blockRoute]="blockRoute"
       (actionEvent)="handleAction($event)" (urlClickEvent)="navigateUrl($event)">
@@ -47,8 +54,8 @@
     </div>
     <div class="action-buttons-row">
       <button class="mini-icon-btn"
-        (click)="setSelectedInstances(SelectedInstancesList.updatedInstanceList, updatedInstances)" color="primary"
-        mat-icon-button matTooltip="select all">
+        (click)="setSelectedInstances(SelectedInstancesList.updatedInstanceList, updatedSection.selectable())" color="primary"
+        mat-icon-button matTooltip="select all (matching the filter)">
         <mat-icon>select_all</mat-icon>
       </button>
       <button class="mini-icon-btn" (click)="clearSelectedInstances(SelectedInstancesList.updatedInstanceList)"
@@ -66,8 +73,9 @@
       </button>
     </div>
   </div>
+  <ng-container *ngTemplateOutlet="sectionControls; context: { $implicit: updatedSection }"></ng-container>
   <div class="scroll-list" [style.flex]="sectionFlexes[1]">
-    <app-instance-list-table [dataSource]="updatedInstances" [isSelection]="isSelection" [showHeader]="showHeader"
+    <app-instance-list-table [dataSource]="updatedSection.view.page" [isSelection]="isSelection" [showHeader]="showHeader"
       [actionButtons]="updatedInstanceActions" [showEmptyMessage]="false" [blockRoute]="blockRoute"
       [selectAll]="showCheck == true" [selectedInstanceListName]="SelectedInstancesList.updatedInstanceList"
       (actionEvent)="handleAction($event)" (urlClickEvent)="navigateUrl($event)"
@@ -83,8 +91,8 @@
     </div>
     <div class="action-buttons-row">
       <button class="mini-icon-btn"
-        (click)="setSelectedInstances(SelectedInstancesList.deletedInstanceList, deletedInstances)" color="primary"
-        mat-icon-button matTooltip="select all">
+        (click)="setSelectedInstances(SelectedInstancesList.deletedInstanceList, deletedSection.selectable())" color="primary"
+        mat-icon-button matTooltip="select all (matching the filter)">
         <mat-icon>select_all</mat-icon>
       </button>
       <button class="mini-icon-btn" (click)="clearSelectedInstances(SelectedInstancesList.deletedInstanceList)"
@@ -101,8 +109,9 @@
       </button>
     </div>
   </div>
+  <ng-container *ngTemplateOutlet="sectionControls; context: { $implicit: deletedSection }"></ng-container>
   <div class="scroll-list" [style.flex]="sectionFlexes[2]">
-    <app-instance-list-table [dataSource]="deletedInstances" [isSelection]="isSelection" [showHeader]="showHeader"
+    <app-instance-list-table [dataSource]="deletedSection.view.page" [isSelection]="isSelection" [showHeader]="showHeader"
       [actionButtons]="deletedInstanceActions" [selectedInstanceListName]="SelectedInstancesList.deletedInstanceList"
       [showEmptyMessage]="false" [blockRoute]="blockRoute" (actionEvent)="handleAction($event)"
       (urlClickEvent)="navigateUrl($event)">
@@ -112,3 +121,24 @@
   <tr mat-header-row *matHeaderRowDef="['dbId','displayName','actionButtons']"></tr>
   <tr mat-row *matRowDef="let row; columns: ['dbId','displayName','actionButtons'];" class="rowBackground"></tr>
 </div>
+
+<!-- Filter, class filter and paging for one section (a StagedSection). Hidden while it is empty. -->
+<ng-template #sectionControls let-section>
+  <div class="staged-controls" *ngIf="section.view.classCounts.length > 0">
+    <input class="staged-filter" type="search" placeholder="Filter: name, dbId or class" aria-label="Filter"
+      [(ngModel)]="section.filter" (ngModelChange)="section.filterChanged()">
+    <select class="staged-class" aria-label="Class" [(ngModel)]="section.className" (ngModelChange)="section.filterChanged()">
+      <option value="">All classes</option>
+      <option *ngFor="let c of section.view.classCounts" [value]="c.name">{{c.name}} ({{c.count}})</option>
+    </select>
+    <span class="staged-summary">
+      <ng-container *ngIf="section.isFiltered">{{section.view.matching.length}} matching</ng-container>
+      <ng-container *ngIf="section.isFiltered && section.view.foldedCount > 0"> · </ng-container>
+      <ng-container *ngIf="section.view.foldedCount > 0">{{section.view.foldedCount}} folded</ng-container>
+    </span>
+    <mat-paginator *ngIf="section.view.matching.length > section.pageSize" class="staged-paginator"
+      [length]="section.view.matching.length" [pageSize]="section.pageSize" [pageIndex]="section.pageIndex"
+      [hidePageSize]="true" (page)="section.goToPage($event.pageIndex)" aria-label="Page">
+    </mat-paginator>
+  </div>
+</ng-template>

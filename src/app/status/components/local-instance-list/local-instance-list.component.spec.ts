@@ -126,6 +126,26 @@ describe('UpdatedInstanceListComponent', () => {
 
       expect(component.newInstances).toEqual([]);
     });
+
+    it('folds a new variant\'s residue and identifier under its EWAS, in the new section only', () => {
+      const residue = makeInstance({ dbId: -2, displayName: 'Nonsense mutation at L-glutamine 56', schemaClassName: 'NonsenseMutation' });
+      const xref = makeInstance({ dbId: -3, displayName: 'ClinVar:VCV000829800', schemaClassName: 'DatabaseIdentifier' });
+      const ewas = makeInstance({ dbId: -1, displayName: 'KMT2D Q56* [nucleoplasm]', schemaClassName: 'EntityWithAccessionedSequence' });
+      const fullEwas = makeInstance({
+        dbId: -1, schemaClassName: 'EntityWithAccessionedSequence',
+        attributes: new Map<string, any>([['hasModifiedResidue', [residue]], ['crossReference', [xref]]])
+      });
+      build([ewas, residue, xref]);
+      dataService.getCachedInstance.and.callFake((dbId: number) => dbId === -1 ? fullEwas : undefined);
+      utils.isSchemaClass.and.callFake((inst: Instance, cls: string) =>
+        cls === 'AbstractModifiedResidue' && inst.schemaClassName === 'NonsenseMutation');
+
+      component.ngOnInit();
+
+      expect(component.newSection.view.page.map(i => i.dbId)).toEqual([-1]);
+      expect(component.newSection.view.notes.get(-1)?.text).toBe('+2 parts');
+      expect(component.updatedSection.view.page.length).toBe(3);
+    });
   });
 
   describe('row actions', () => {

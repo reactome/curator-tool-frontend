@@ -16,6 +16,7 @@ import { UserInstanceBackupsDialogService } from './components/user-instance-bac
 import { UnsavedUploadDialogComponent } from "../shared/components/unsaved-upload-dialog/unsaved-upload-dialog.component";
 import { CommitWaitDialogComponent } from "../shared/components/commit-wait-dialog/commit-wait-dialog.component";
 import { InfoDialogComponent } from "../shared/components/info-dialog/info-dialog.component";
+import { VariantCurationDialogService } from "../instance/components/variant-curation/variant-curation-dialog.service";
 import { FileNamePromptDialogComponent } from "../shared/components/file-name-prompt-dialog/file-name-prompt-dialog.component";
 
 @Component({
@@ -54,6 +55,7 @@ export class StatusComponent implements OnInit, OnDestroy {
   private commitWaitDialogRef?: MatDialogRef<CommitWaitDialogComponent>;
 
   private _snackBar = inject(MatSnackBar);
+  private variantCurationDialogs = inject(VariantCurationDialogService);
 
   openSnackBar(message: string, action: string) {
     this._snackBar.open(message, action);
@@ -320,6 +322,17 @@ export class StatusComponent implements OnInit, OnDestroy {
           error: () => this.openSnackBar('Failed to load the selected file into the editing session.', 'Close')
         });
       });
+    });
+  }
+
+  /**
+   * Open the variant batch-file dialog. Until this button existed, variants could only be created
+   * from the toolbar of a displayed EWAS, but a batch file doesn't need one.
+   */
+  openVariantBatchImport(): void {
+    this.variantCurationDialogs.openVariantEwas().subscribe(result => {
+      if (result?.ewas)
+        this.router.navigate(["/schema_view/instance/" + result.ewas.dbId.toString()]);
     });
   }
 

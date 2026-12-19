@@ -118,3 +118,10 @@ th {
 .mini-btn:active {
   background-color: rgba(0, 0, 0, 0.14) !important;
 }
+// See rowNotes.
+.row-note {
+  font-size: smaller;
+  color: gray;
+  white-space: nowrap;
+  cursor: help;
+}

@@ -150,6 +150,7 @@ When your staged count exceeds **200**, the toolbar shows **"Too many staged ins
 | `restore` | **Restore staged-changes backup** | Opens the [Restore Staged-Changes Backup](#restore-staged-changes-backup) dialog |
 | `file_download` | **Export staged instances to a local file** | Opens the [Export staged instances to a local file](#export-staged-instances-to-a-local-file) flow |
 | `file_upload` | **Load staged instances from a local file** | Opens the [Load staged instances from a local file](#load-staged-instances-from-a-local-file) flow |
+| `upload_file` | **Create variant EWASs from a batch file** | Opens the variant batch-file dialog; see [Deep cloning and disease variants](#910-deep-cloning-and-disease-variants) |
 | `menu_book` | **User guide** | Opens this guide on GitHub in a new tab |
 | `bug_report` | **Report bug** | Opens the bug-report Google Doc in a new tab |
 | `logout` | **Log out** | Persists staged state, then returns to `/login` |
@@ -187,8 +188,20 @@ Open it by clicking any of the New/Updated/Deleted counts. It replaces the left 
 
 Each section header reads **"<Section> Instances: {total} ({selected})"** and has an action row. Clicking a staged row typically opens it in **comparison view** so you can see your changes against the database copy.
 
+### Finding instances in a long list
+
+Under each section header that has instances there is a row of controls, so that a list of hundreds (a variant batch import, for example) stays usable:
+
+- **Filter box** (*"Filter: name, dbId or class"*): shows only the rows whose display name, dbId or class contains the text, ignoring case. In **New Instances**, a row also matches when one of its folded parts does, so typing a COSMIC or ClinVar identifier finds the variant EWAS it belongs to.
+- **Class menu**: *All classes*, or one class with its count, e.g. *NonsenseMutation (412)*. Choosing a class lists its instances one per row, with nothing folded.
+- A gray summary: *{n} matching* while a filter is set, and *{n} folded* when parts are folded away.
+- **Paging**: a section shows 100 rows at a time. When more match, `<` / `>` buttons and *"1 – 100 of 600"* appear.
+
+**select all** selects every row that matches the filter, on every page, not just the page shown. In New Instances it also selects the parts folded under those rows, so deleting or committing a selection covers whole variants. With no filter it selects the whole list, as before.
+
 ### New Instances
 
+- `unfold_more` / `unfold_less` — **fold parts** (on by default). Modified residues (NonsenseMutation, ReplacedResidue, FragmentReplacedModification, …) and DatabaseIdentifiers that another new instance refers to are listed under that instance instead of on rows of their own. The row shows a gray note such as *"+2 parts"*; point at it to see their names. A part whose referrer is not among the new instances (for example after its EWAS was discarded) keeps its own row. Click the button again to list every instance on its own row.
 - `select_all` — **select all**
 - `deselect_all` — **deselect all**
 - `delete` — **delete all selected new instances** (opens a confirm dialog)
@@ -447,7 +460,7 @@ The title reads **"{SchemaClass}: {displayName} [{dbId}]"**. It turns **red** wh
 - `account_tree` — **open schema view** *(in Event View)* / `timeline` — **open event view** *(in Schema View)* — event classes only
 - `library_add` — **clone with subunits** *(Complex)* / **clone with contained events** *(Pathway)* — see [Deep cloning and disease variants](#910-deep-cloning-and-disease-variants)
 - `dynamic_feed` — **deep clone set** *(DefinedSet)* — see [9.10](#910-deep-cloning-and-disease-variants)
-- `biotech` — **create variant EWAS** *(EntityWithAccessionedSequence)* — see [9.10](#910-deep-cloning-and-disease-variants)
+- `biotech` — **create variant EWASs from a batch file** *(EntityWithAccessionedSequence)* — see [9.10](#910-deep-cloning-and-disease-variants)
 - `call_split` — **clone the complexes and sets holding this EWAS for a variant** *(EntityWithAccessionedSequence without a disease)* — see [9.10](#910-deep-cloning-and-disease-variants)
 
 ### 9.3 Attribute Editing Quick Reference
@@ -565,7 +578,7 @@ Nothing reaches the database until you commit the staged changes; until then the
 
 ### 9.10 Deep cloning and disease variants
 
-These tools, ported from the desktop Curator Tool, help you annotate disease variants without building every mutant instance by hand. They are behind the **more_horiz** button of the instance editor. Everything they create is a staged new instance: it shows under **New Instances**, and nothing reaches the database until you commit it the usual way.
+These tools, ported from the desktop Curator Tool, help you annotate disease variants without building every mutant instance by hand. They are behind the **more_horiz** button of the instance editor. **Create variant EWASs from a batch file** can also be opened from the `upload_file` button of the bottom status bar, next to **Load staged instances from a local file**, without opening an EWAS first. Everything they create is a staged new instance: it shows under **New Instances**, and nothing reaches the database until you commit it the usual way.
 
 The cloning tools below copy every attribute except the ones a clone never inherits (`stableIdentifier`, `created`, `modified`, `authored`, `edited`, `reviewed`, `revised`, `_doRelease`, `releaseStatus`, `releaseDate`, `doi`, the review status, and the attributes that can't be edited by hand). Unlike the plain clone (`content_copy`), they regenerate the display name of each clone instead of calling it *"Clone of …"*. Attributes that point to other instances keep pointing to the same instances, unless the tool says otherwise.
 
@@ -578,20 +591,18 @@ The cloning tools below copy every attribute except the ones a clone never inher
 - **Replace the compartment** of the cloned members and the new set.
 - **Create a Reaction** with the original set as input and the new set as output, named *(auto-generated) {set name} Modification*.
 
-**Create variant EWAS** (`biotech`, on an EWAS) builds a mutant EWAS and its modified residue from a short name. Opened from a wild-type EWAS, it starts with that EWAS's first name, species, compartment and coordinates. Choose the **Variant type**; the name must follow its pattern:
+**Create variant EWASs from a batch file** (`biotech`, on an EWAS, or `upload_file` in the bottom status bar) takes the tab-separated file of the desktop tool's variant import, one variant per row, with the columns `name`, `hasModifiedResidue` (the variant type), `compartment.DB_ID`, `FragmentReplacedModification.alteredAminoAcidFragment`, `DatabaseIdentifer.referenceDatabase.DB_ID`, `DatabaseIdentifier.identifier`, `disease.DB_ID`, `pmid` (optional) and `species.DB_ID`. Missense rows also need `startCoordinate` and `endCoordinate` columns. The rows name their own genes, so the EWAS you open the dialog from is not used. Click **Choose file…**; each row is checked and listed, with what is wrong with it if it can't be used. **Create *N* variants** then builds, for each usable row, the mutant EWAS and its modified residue. The `name` must follow the pattern of its variant type:
 
 | Variant type | Name | EWAS coordinates | Modified residue |
 |---|---|---|---|
-| Missense (ReplacedResidue) | `KRAS G12D` | the start and end you enter | ReplacedResidue at 12, `psiMod` *glycine removal* and *L-aspartic acid residue* |
+| Missense (ReplacedResidue) | `KRAS G12D` | `startCoordinate` to `endCoordinate` | ReplacedResidue at 12, `psiMod` *glycine removal* and *L-aspartic acid residue* |
 | Nonsense (NonsenseMutation) | `TP53 R213*` | 1 to 212 | NonsenseMutation at 213, `psiMod` *L-arginine removal* |
 | Frameshift (FragmentReplacedModification) | `APC E1309Dfs*4` plus the altered fragment | 1 to 1311 (position + N − 2) | FragmentReplacedModification of 1309 to 1311 with the altered fragment |
 | Fusion (FragmentInsertionModification) | `BCR(1-902)-ABL1(27-1130) fusion`, optional altered fragment | 1 to 902 of the first gene | FragmentInsertionModification at 903 of ABL1 residues 27 to 1130; with a fragment, also a FragmentReplacedModification at 902 |
 
-The EWAS's `referenceEntity` (and the residue's `referenceSequence`) is the ReferenceGeneProduct with that gene name in the chosen species. The defaults are **Homo sapiens**, the disease **cancer** and the reference database **COSMIC**. Type the identifiers (e.g. COSMIC ids) and PMIDs separated by `|`; each identifier becomes a new DatabaseIdentifier in `crossReference`, and a PMID not in the database gets a new LiteratureReference filled from PubMed. Click **Preview** to see every instance that will be created, or a message saying what is wrong (a name that doesn't fit the pattern, a gene with no ReferenceGeneProduct in the species, a PsiMod that can't be found). Any change to the form clears the preview. **Create** then makes the instances. From there, **Open the new EWAS**, or, when you started from a wild-type EWAS, **Clone containers with this variant…** (below).
+The EWAS's `referenceEntity` (and the residue's `referenceSequence`) is the ReferenceGeneProduct with that gene name in the row's species. Identifiers and PMIDs are separated by `|`; each identifier becomes a new DatabaseIdentifier in `crossReference` (in **COSMIC** when the row gives no reference database), and a PMID not in the database gets a new LiteratureReference filled from PubMed. Each row reports whether it was created or what went wrong (a name that doesn't fit the pattern, a gene with no ReferenceGeneProduct in the species, a PsiMod that can't be found), and a row that fails doesn't stop the others. Click a created row to open its EWAS. To make disease versions of the complexes and sets holding the wild type, open the wild-type EWAS and use `call_split` (below).
 
-The **Batch file** tab takes the tab-separated file of the desktop tool's variant import, one variant per row, with the columns `name`, `hasModifiedResidue` (the variant type), `compartment.DB_ID`, `FragmentReplacedModification.alteredAminoAcidFragment`, `DatabaseIdentifer.referenceDatabase.DB_ID`, `DatabaseIdentifier.identifier`, `disease.DB_ID`, `pmid` (optional) and `species.DB_ID`. Missense rows also need `startCoordinate` and `endCoordinate` columns. Each row reports whether it was created or what went wrong, and a row that fails doesn't stop the others. Click a created row to open its EWAS.
-
-**Clone the complexes and sets holding this EWAS for a variant** (`call_split`, on an EWAS with no disease) makes disease versions of the complexes and sets that contain the wild type, with the variant in place of the wild type. Choose the variant EWAS (it is already chosen when you come from **Create variant EWAS**). The dialog finds every Complex and EntitySet that holds the wild type, directly or through each other, and shows them as a tree under the wild type. Complexes and sets that already have a disease are left out and listed below the tree.
+**Clone the complexes and sets holding this EWAS for a variant** (`call_split`, on an EWAS with no disease) makes disease versions of the complexes and sets that contain the wild type, with the variant in place of the wild type. Choose the variant EWAS. The dialog finds every Complex and EntitySet that holds the wild type, directly or through each other, and shows them as a tree under the wild type. Complexes and sets that already have a disease are left out and listed below the tree.
 
 - Tick the containers you want disease versions of. Ticking one also ticks every container between it and the wild type, since those must be cloned for the variant to reach it. You can't untick a container while a ticked container holds it.
 - The table lists the containers that will be cloned, the deepest first, with the proposed name of each disease version. The wild type's name is replaced by the variant's wherever it appears in the container's first name; otherwise the variant's name is put in front. Edit any name before cloning.

@@ -123,3 +123,26 @@ table.simple {
 .preview dd {
   margin-left: 16px;
 }
+
+// File-format help of the variant batch dialog.
+details.format {
+  margin: 8px 0 12px;
+
+  summary {
+    cursor: pointer;
+    font-weight: 500;
+  }
+
+  table.simple {
+    margin: 8px 0;
+    font-size: 13px;
+
+    td {
+      vertical-align: top;
+    }
+  }
+
+  code {
+    word-break: break-word;
+  }
+}

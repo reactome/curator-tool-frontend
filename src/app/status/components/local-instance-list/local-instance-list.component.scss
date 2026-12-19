@@ -137,3 +137,39 @@
 .staged-diagram-row:hover {
   background-color: var(--hover);
 }
+// Filter, class filter and paging above each section (see staged-list-view.ts).
+.staged-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px 4px;
+  font-size: 12px;
+
+  .staged-filter {
+    flex: 1 1 160px;
+    min-width: 120px;
+    font-size: 12px;
+    padding: 2px 4px;
+  }
+
+  .staged-class {
+    max-width: 220px;
+    font-size: 12px;
+  }
+
+  .staged-summary {
+    color: gray;
+    white-space: nowrap;
+  }
+
+  .staged-paginator {
+    background: transparent;
+    font-size: 12px;
+
+    ::ng-deep .mat-mdc-paginator-container {
+      min-height: 32px;
+      padding: 0;
+    }
+  }
+}

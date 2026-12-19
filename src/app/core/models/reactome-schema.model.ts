@@ -105,7 +105,7 @@ export const ACTION_BUTTONS = {
   CLONE_WITH_SUBUNITS: { name: 'library_add', tooltip: 'clone with subunits' },
   CLONE_WITH_EVENTS: { name: 'library_add', tooltip: 'clone with contained events' },
   DEEP_CLONE_SET: { name: 'dynamic_feed', tooltip: 'deep clone set (members, modifications, compartments)' },
-  CREATE_VARIANT_EWAS: { name: 'biotech', tooltip: 'create variant EWAS' },
+  CREATE_VARIANT_EWAS: { name: 'biotech', tooltip: 'create variant EWASs from a batch file' },
   CLONE_VARIANT_CONTAINERS: { name: 'call_split', tooltip: 'clone the complexes and sets holding this EWAS for a variant' },
 }
 

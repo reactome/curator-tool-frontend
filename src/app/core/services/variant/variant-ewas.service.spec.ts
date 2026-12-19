@@ -148,7 +148,7 @@ describe('VariantEwasService', () => {
     const residue = result.modifiedResidues[0];
     expect(residue.schemaClassName).toBe('NonsenseMutation');
     expect(residue.attributes.get('coordinate')).toBe(213);
-    expect(residue.attributes.get('psiMod').dbId).toBe(601);
+    expect(residue.attributes.get('psiMod').map((p: any) => p.dbId)).toEqual([601]);
     expect(residue.attributes.get('referenceSequence').dbId).toBe(tp53.dbId);
     expect(ewas.attributes.get('hasModifiedResidue').map((r: any) => r.dbId)).toEqual([residue.dbId]);
     const xref = result.created.find(i => i.schemaClassName === 'DatabaseIdentifier')!;

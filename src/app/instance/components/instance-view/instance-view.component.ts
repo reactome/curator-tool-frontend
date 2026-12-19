@@ -1119,23 +1119,12 @@ export class InstanceViewComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * Create a variant EWAS, prefilled from the displayed EWAS. From the result the curator can go on
-   * to clone this EWAS's containers with the new variant swapped in.
+   * Create variant EWASs from a batch file. The rows name their own genes, so the displayed EWAS is
+   * not used; the dialog is the same one the status bar opens.
    */
   createVariantEwas() {
-    if (!this.instance)
-      return;
-    const wildType = this.instance;
-    this.variantCurationDialogs.openVariantEwas(wildType).subscribe(result => {
-      if (!result)
-        return;
-      if (result.cloneContainers && this.isWildTypeEwas()) {
-        this.variantCurationDialogs.openVariantContainers(wildType, result.ewas)
-          .subscribe(top => this.openStagedInstance(top ?? result.ewas));
-        return;
-      }
-      this.openStagedInstance(result.ewas);
-    });
+    this.variantCurationDialogs.openVariantEwas()
+      .subscribe(result => this.openStagedInstance(result?.ewas));
   }
 
   /** Clone the complexes and sets holding the displayed wild-type EWAS, with a variant picked by the curator. */

@@ -52,6 +52,11 @@ export class InstanceListTableComponent implements OnInit, OnDestroy {
    * to the browser, so middle-click and "copy link" keep working too.
    */
   @Input() openInNewTab: boolean = false;
+  /**
+   * A short gray note after a row's display name, by dbId, with a hover text. The staged-instances
+   * panel uses it for "+2 parts" when it folds a variant's residue and identifier under its EWAS.
+   */
+  @Input() rowNotes: Map<number, { text: string, title: string }> | null = null;
   @Output() urlClickEvent = new EventEmitter<Instance>();
   @Output() selectionChangeEvent = new EventEmitter<Instance[]>();
   @Output() checkedEvent = new EventEmitter<Instance>();
@@ -61,6 +66,8 @@ export class InstanceListTableComponent implements OnInit, OnDestroy {
   showSecondaryButtons: boolean = false;
   deletedDBIds: number[] = [];
   updatedDBIds: number[] = [];
+  private deletedDbIdSet = new Set<number>();
+  private updatedDbIdSet = new Set<number>();
   checkedMap: Map<number, boolean> = new Map();
   showSchemaClassName: Map<number, boolean> = new Map();
   private storeSubscription!: Subscription;
@@ -84,6 +91,10 @@ export class InstanceListTableComponent implements OnInit, OnDestroy {
     ]).subscribe(([deleted, updated]) => {
       this.deletedDBIds = deleted.map(inst => inst.dbId);
       this.updatedDBIds = updated.map(inst => inst.dbId);
+      // Sets for the per-row checks below, which run on every change detection for every row:
+      // Array.includes made that rows x staged instances.
+      this.deletedDbIdSet = new Set(this.deletedDBIds);
+      this.updatedDbIdSet = new Set(this.updatedDBIds);
     });
   }
 
@@ -163,10 +174,10 @@ export class InstanceListTableComponent implements OnInit, OnDestroy {
   }
 
   isDeleted(row: Instance): boolean {
-    return this.deletedDBIds.includes(row.dbId);
+    return this.deletedDbIdSet.has(row.dbId);
   }
 
   isUpdated(row: Instance): boolean {
-    return this.updatedDBIds.includes(row.dbId);
+    return this.updatedDbIdSet.has(row.dbId);
   }
 }

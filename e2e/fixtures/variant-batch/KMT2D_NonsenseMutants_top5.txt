@@ -1,0 +1,6 @@
+name	referenceEntity.DB_ID	startCoordinate	endCoordinate	compartment.DB_ID	hasModifiedResidue	NonsenseMutation.coordinate	NonsenseMutation.psiMod.DB_ID	NonsenseMutation.referenceSequence.DB_ID	crossReference	DatabaseIdentifer.referenceDatabase.DB_ID	DatabaseIdentifier.identifier	disease.DB_ID	species.DB_ID
+KMT2D Q56*	95334	1	55	7660	NonsenseMutation	56	611061	95334	DatabaseIdentifier	9651084	VCV000829800	9944973	48887
+KMT2D C69*	95334	1	68	7660	NonsenseMutation	69	611077	95334	DatabaseIdentifier	9651084	VCV001033587	9944973	48887
+KMT2D E86*	95334	1	85	7660	NonsenseMutation	86	611100	95334	DatabaseIdentifier	9651084	VCV000158755	9944973	48887
+KMT2D W91*	95334	1	90	7660	NonsenseMutation	91	611097	95334	DatabaseIdentifier	9651084	VCV001453034	9944973	48887
+KMT2D Q117*	95334	1	116	7660	NonsenseMutation	117	611061	95334	DatabaseIdentifier	9651084	VCV002442334	9944973	48887

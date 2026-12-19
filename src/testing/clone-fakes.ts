@@ -38,7 +38,12 @@ export const FAKE_SCHEMA: Record<string, SchemaClass> = {
   Reaction: { name: 'Reaction', attributes: [many('name', 'string'), many('input'), many('output')] },
   ModifiedResidue: { name: 'ModifiedResidue', attributes: [one('psiMod'), one('coordinate', 'int'), one('referenceSequence')] },
   ReplacedResidue: { name: 'ReplacedResidue', attributes: [many('psiMod'), one('coordinate', 'int'), one('referenceSequence')] },
-  NonsenseMutation: { name: 'NonsenseMutation', attributes: [one('psiMod'), one('coordinate', 'int'), one('referenceSequence')] },
+  // psiMod is multi-valued here, as in the real schema: NonsenseMutation is a subclass of
+  // ReplacedResidue, which holds a List<PsiMod> (graph-core). It used to be single-valued in this
+  // fake, so the service stored a bare PsiMod instead of a list, and the display name came out as
+  // "Nonsense mutation at null 213". The specs passed and the app was fine; found by comparing with
+  // the desktop tool's output (variant-ewas-dialog.java-parity.spec.ts).
+  NonsenseMutation: { name: 'NonsenseMutation', attributes: [many('psiMod'), one('coordinate', 'int'), one('referenceSequence')] },
   FragmentReplacedModification: {
     name: 'FragmentReplacedModification', attributes: [one('referenceSequence'), one('alteredAminoAcidFragment', 'string'),
       one('startPositionInReferenceSequence', 'int'), one('endPositionInReferenceSequence', 'int')]

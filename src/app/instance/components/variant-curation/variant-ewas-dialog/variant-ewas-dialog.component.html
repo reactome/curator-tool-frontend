@@ -1,179 +1,91 @@
-<h2 class="dialog_title" mat-dialog-title>Create variant EWAS</h2>
+<h2 class="dialog_title" mat-dialog-title>Create variant EWASs from a batch file</h2>
 <mat-dialog-content>
-  <mat-tab-group [(selectedIndex)]="tabIndex">
-    <!-- ================= Single variant ================= -->
-    <mat-tab label="Single variant">
-      <ng-container *ngIf="!result; else createdTpl">
-        <p *ngIf="data.wildType" class="muted">
-          Prefilled from {{ data.wildType.displayName }} [{{ data.wildType.dbId }}].
-        </p>
-        <div class="row">
-          <mat-form-field appearance="outline">
-            <mat-label>Variant type</mat-label>
-            <mat-select [(ngModel)]="type" (selectionChange)="changed()">
-              <mat-option *ngFor="let t of types" [value]="t.type">{{ t.label }}</mat-option>
-            </mat-select>
-          </mat-form-field>
-          <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Name</mat-label>
-            <input matInput [(ngModel)]="name" (ngModelChange)="changed()" [placeholder]="typeInfo.example">
-            <mat-hint>Pattern: {{ typeInfo.pattern }}, e.g. {{ typeInfo.example }}</mat-hint>
-          </mat-form-field>
-        </div>
-        <div class="row" *ngIf="type === 'ReplacedResidue'">
-          <mat-form-field appearance="outline">
-            <mat-label>EWAS start coordinate</mat-label>
-            <input matInput type="number" min="1" [(ngModel)]="startCoordinate" (ngModelChange)="changed()">
-          </mat-form-field>
-          <mat-form-field appearance="outline">
-            <mat-label>EWAS end coordinate</mat-label>
-            <input matInput type="number" min="1" [(ngModel)]="endCoordinate" (ngModelChange)="changed()">
-          </mat-form-field>
-        </div>
-        <mat-form-field appearance="outline" class="full-width"
-          *ngIf="type === 'FragmentReplacedModification' || type === 'FragmentInsertionModification'">
-          <mat-label>Altered amino acid fragment{{ type === 'FragmentInsertionModification' ? ' (optional)' : '' }}</mat-label>
-          <input matInput [(ngModel)]="alteredAminoAcidFragment" (ngModelChange)="changed()">
-        </mat-form-field>
-
-        <div class="chips">
-          <span class="label">Species</span>
-          <span class="chip">{{ species.displayName }}</span>
-          <button mat-stroked-button (click)="pickSpecies()">Change&hellip;</button>
-        </div>
-        <div class="chips">
-          <span class="label">Compartment</span>
-          <span *ngFor="let c of compartments" class="chip">{{ c.displayName }}
-            <button mat-icon-button (click)="remove('compartments', c)" matTooltip="remove"><mat-icon>close</mat-icon></button>
-          </span>
-          <button mat-stroked-button (click)="pickCompartments()">Add&hellip;</button>
-        </div>
-        <div class="chips">
-          <span class="label">Disease</span>
-          <span *ngFor="let d of diseases" class="chip">{{ d.displayName }}
-            <button mat-icon-button (click)="remove('diseases', d)" matTooltip="remove"><mat-icon>close</mat-icon></button>
-          </span>
-          <button mat-stroked-button (click)="pickDiseases()">Add&hellip;</button>
-        </div>
-        <div class="chips">
-          <span class="label">Reference database</span>
-          <span *ngIf="referenceDatabase" class="chip">{{ referenceDatabase.displayName }}
-            <button mat-icon-button (click)="referenceDatabase = undefined; changed()" matTooltip="remove"><mat-icon>close</mat-icon></button>
-          </span>
-          <button mat-stroked-button (click)="pickReferenceDatabase()">Change&hellip;</button>
-        </div>
-        <div class="row">
-          <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Identifiers in the reference database</mat-label>
-            <input matInput [(ngModel)]="identifiers" (ngModelChange)="changed()" placeholder="COSV55497369|COSV55497479">
-            <mat-hint>Separate several with |. Each becomes a DatabaseIdentifier in crossReference.</mat-hint>
-          </mat-form-field>
-        </div>
-        <div class="row">
-          <mat-form-field appearance="outline" class="full-width">
-            <mat-label>PMIDs (optional)</mat-label>
-            <input matInput [(ngModel)]="pmids" (ngModelChange)="changed()" placeholder="12345678|23456789">
-            <mat-hint>Separate several with |. A PMID not in the database gets a new LiteratureReference.</mat-hint>
-          </mat-form-field>
-        </div>
-
-        <div *ngIf="working" class="loading">
-          <mat-spinner diameter="24"></mat-spinner><span>Working&hellip;</span>
-        </div>
-        <p *ngIf="error" class="error">{{ error }}</p>
-
-        <div *ngIf="plan" class="section preview">
-          <strong>These instances will be created:</strong>
-          <dl>
-            <dt>EntityWithAccessionedSequence</dt>
-            <dd>
-              {{ plan.parsed.name }}, {{ plan.parsed.startCoordinate }}-{{ plan.parsed.endCoordinate }} of
-              {{ plan.referenceGeneProducts.get(plan.parsed.gene)?.displayName }}
-            </dd>
-            <dt>Modified residue{{ plan.parsed.residues.length > 1 ? 's' : '' }}</dt>
-            <dd *ngFor="let line of residueSummary(plan)">{{ line }}</dd>
-            <ng-container *ngIf="plan.request.identifiers.length">
-              <dt>DatabaseIdentifier</dt>
-              <dd>{{ plan.request.referenceDatabase?.displayName }}: {{ plan.request.identifiers.join(', ') }}</dd>
+  <p>
+    Choose a tab-separated file (<code>.tsv</code> or <code>.txt</code>) with one variant per row, in the format
+    of the desktop Curator Tool's variant batch import. For each row, a mutant EWAS and its modified residue are
+    created and staged; nothing reaches the database until you commit.
+  </p>
+  <!-- Open until a file is loaded, then folded away so the results are in view. -->
+  <details class="format" [open]="!batchRows.length">
+    <summary>File format</summary>
+    <p>
+      The first row holds the column names; columns can be in any order. Other columns, such as
+      <code>referenceEntity.DB_ID</code> or <code>crossReference</code>, are ignored. Where a cell takes several
+      values, separate them with <code>|</code>.
+    </p>
+    <table class="simple">
+      <thead>
+        <tr><th>Column</th><th>Needed</th><th>Content</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>name</code></td><td>always</td>
+          <td>The variant name, following the pattern of its type (below). The gene is taken from it.</td></tr>
+        <tr><td><code>hasModifiedResidue</code></td><td>always</td><td>The variant type (below).</td></tr>
+        <tr><td><code>species.DB_ID</code></td><td>always</td><td>dbId of the species.</td></tr>
+        <tr><td><code>compartment.DB_ID</code></td><td>always</td><td>dbIds of the compartments.</td></tr>
+        <tr><td><code>disease.DB_ID</code></td><td>recommended</td>
+          <td>dbIds of the diseases. Without one, the new EWAS looks like a wild type.</td></tr>
+        <tr><td><code>DatabaseIdentifier.identifier</code></td><td>optional</td>
+          <td>Identifiers such as COSMIC or ClinVar ids; each becomes a DatabaseIdentifier in <code>crossReference</code>.</td></tr>
+        <tr><td><code>DatabaseIdentifer.referenceDatabase.DB_ID</code></td><td>optional</td>
+          <td>dbId of the identifiers' database; COSMIC if empty. The desktop tool's misspelling
+            (<code>Identifer</code>) and the correct spelling both work.</td></tr>
+        <tr><td><code>pmid</code></td><td>optional</td>
+          <td>PubMed ids. One not in the database gets a new LiteratureReference.</td></tr>
+        <tr><td><code>FragmentReplacedModification.alteredAminoAcidFragment</code></td><td>frameshift; optional for fusion</td>
+          <td>The altered amino acid sequence.</td></tr>
+        <tr><td><code>startCoordinate</code>, <code>endCoordinate</code></td><td>missense only</td>
+          <td>The EWAS coordinates. For the other types they are worked out from the name, and these columns are ignored.</td></tr>
+      </tbody>
+    </table>
+    <table class="simple">
+      <thead>
+        <tr><th><code>hasModifiedResidue</code></th><th>Variant</th><th>Name pattern</th><th>Example</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let t of types">
+          <td><code>{{ t.type }}</code></td>
+          <td>{{ t.label.split(' (')[0] }}</td>
+          <td><code>{{ t.pattern }}</code></td>
+          <td><code>{{ t.example }}</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </details>
+  <div class="row">
+    <button mat-stroked-button (click)="fileInput.click()" [disabled]="batchRunning">Choose file&hellip;</button>
+    <input #fileInput type="file" accept=".tsv,.txt,.tab" hidden (change)="onBatchFile($event)">
+    <span *ngIf="batchFileName">{{ batchFileName }}</span>
+    <button mat-raised-button color="primary" (click)="runBatch()" [disabled]="batchRunning || batchPending === 0">
+      Create {{ batchPending }} variant{{ batchPending === 1 ? '' : 's' }}
+    </button>
+    <mat-spinner *ngIf="batchRunning" diameter="20"></mat-spinner>
+  </div>
+  <p *ngIf="batchError" class="error">{{ batchError }}</p>
+  <table *ngIf="batchRows.length" class="simple">
+    <thead>
+      <tr><th>Line</th><th>Name</th><th>Type</th><th>Result</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let r of batchRows">
+        <td>{{ r.row.line }}</td>
+        <td>{{ r.row.name }}</td>
+        <td>{{ r.row.type ?? '?' }}</td>
+        <td [class.error]="r.status === 'error'">
+          <ng-container [ngSwitch]="r.status">
+            <span *ngSwitchCase="'pending'" class="muted">ready</span>
+            <span *ngSwitchCase="'working'" class="muted">working&hellip;</span>
+            <ng-container *ngSwitchCase="'done'">
+              <a href="javascript:void(0)" (click)="openBatchEwas(r)">{{ r.message }}</a>
             </ng-container>
-            <ng-container *ngIf="plan.literatureReferences.length || plan.pmidsToCreate.length">
-              <dt>Literature</dt>
-              <dd *ngFor="let r of plan.literatureReferences">{{ r.displayName }} (existing)</dd>
-              <dd *ngFor="let p of plan.pmidsToCreate">PMID {{ p }} (new LiteratureReference)</dd>
-            </ng-container>
-          </dl>
-          <p *ngFor="let w of plan.warnings" class="warning">{{ w }}</p>
-        </div>
-      </ng-container>
-
-      <ng-template #createdTpl>
-        <div class="section">
-          <p><strong>Created {{ result!.created.length }} new instances</strong> (not committed):</p>
-          <ul class="instance-list">
-            <li *ngFor="let inst of result!.created">{{ inst.displayName }} <span class="muted">{{ inst.schemaClassName }} [{{ inst.dbId }}]</span></li>
-          </ul>
-          <p *ngFor="let w of result!.warnings" class="warning">{{ w }}</p>
-        </div>
-      </ng-template>
-    </mat-tab>
-
-    <!-- ================= Batch ================= -->
-    <mat-tab label="Batch file">
-      <p>
-        A tab-separated file, one variant per row, with the header row of the desktop tool's variant batch import:
-        <code>name</code>, <code>hasModifiedResidue</code> (the variant type), <code>compartment.DB_ID</code>,
-        <code>FragmentReplacedModification.alteredAminoAcidFragment</code>,
-        <code>DatabaseIdentifer.referenceDatabase.DB_ID</code>, <code>DatabaseIdentifier.identifier</code>,
-        <code>disease.DB_ID</code>, <code>pmid</code> (optional) and <code>species.DB_ID</code>.
-        Missense (ReplacedResidue) rows also need <code>startCoordinate</code> and <code>endCoordinate</code> columns.
-      </p>
-      <div class="row">
-        <button mat-stroked-button (click)="fileInput.click()" [disabled]="batchRunning">Choose file&hellip;</button>
-        <input #fileInput type="file" accept=".tsv,.txt,.tab" hidden (change)="onBatchFile($event)">
-        <span *ngIf="batchFileName">{{ batchFileName }}</span>
-        <button mat-raised-button color="primary" (click)="runBatch()" [disabled]="batchRunning || batchPending === 0">
-          Create {{ batchPending }} variant{{ batchPending === 1 ? '' : 's' }}
-        </button>
-        <mat-spinner *ngIf="batchRunning" diameter="20"></mat-spinner>
-      </div>
-      <p *ngIf="batchError" class="error">{{ batchError }}</p>
-      <table *ngIf="batchRows.length" class="simple">
-        <thead>
-          <tr><th>Line</th><th>Name</th><th>Type</th><th>Result</th></tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let r of batchRows">
-            <td>{{ r.row.line }}</td>
-            <td>{{ r.row.name }}</td>
-            <td>{{ r.row.type ?? '?' }}</td>
-            <td [class.error]="r.status === 'error'">
-              <ng-container [ngSwitch]="r.status">
-                <span *ngSwitchCase="'pending'" class="muted">ready</span>
-                <span *ngSwitchCase="'working'" class="muted">working&hellip;</span>
-                <ng-container *ngSwitchCase="'done'">
-                  <a href="javascript:void(0)" (click)="openBatchEwas(r)">{{ r.message }}</a>
-                </ng-container>
-                <span *ngSwitchDefault>{{ r.message }}</span>
-              </ng-container>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-      <p *ngIf="batchDone > 0" class="muted">{{ batchDone }} variant{{ batchDone === 1 ? '' : 's' }} created and staged.</p>
-    </mat-tab>
-  </mat-tab-group>
+            <span *ngSwitchDefault>{{ r.message }}</span>
+          </ng-container>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p *ngIf="batchDone > 0" class="muted">{{ batchDone }} variant{{ batchDone === 1 ? '' : 's' }} created and staged.</p>
 </mat-dialog-content>
 <mat-dialog-actions align="end">
-  <button mat-button (click)="close()" [disabled]="working || batchRunning">{{ result ? 'Close' : 'Cancel' }}</button>
-  <ng-container *ngIf="!result && tabIndex === 0">
-    <button mat-stroked-button (click)="preview()" [disabled]="working">Preview</button>
-    <button mat-raised-button color="primary" (click)="create()" [disabled]="working || !plan">Create</button>
-  </ng-container>
-  <ng-container *ngIf="result && tabIndex === 0">
-    <button *ngIf="data.wildType" mat-stroked-button (click)="cloneContainers()"
-      matTooltip="Find the complexes and sets holding the wild type and clone them with this variant">
-      Clone containers with this variant&hellip;
-    </button>
-    <button mat-raised-button color="primary" (click)="openEwas()">Open the new EWAS</button>
-  </ng-container>
+  <button mat-button (click)="close()" [disabled]="batchRunning">{{ batchDone > 0 ? 'Close' : 'Cancel' }}</button>
 </mat-dialog-actions>

@@ -20,6 +20,7 @@ import { CommitWaitDialogComponent } from 'src/app/shared/components/commit-wait
 import { MatchedInstancesDialogService } from 'src/app/shared/components/matched-instances-dialog/matched-instances-dialog.service';
 import { MatchResolutionService } from 'src/app/core/services/match-resolution.service';
 import { COMMIT_REFUSED_REASON, DatabaseSyncService, isInstanceChangedError } from 'src/app/core/services/database-sync.service';
+import { StagedSection, StagedViewDeps } from './staged-list-view';
 
 
 @Component({
@@ -61,6 +62,20 @@ export class UpdatedInstanceListComponent implements OnInit {
   sectionFlexes = [4, 4, 2]; // Initial flex values for new, updated, deleted
   private commitWaitDialogRef?: MatDialogRef<CommitWaitDialogComponent>;
 
+  /**
+   * Filter, class filter and paging for each section, so the panel stays usable with hundreds of
+   * staged instances (a variant batch import stages three per variant). Only new instances fold
+   * their parts; see staged-list-view.ts.
+   */
+  private readonly viewDeps: StagedViewDeps = {
+    isPart: inst => inst.schemaClassName === 'DatabaseIdentifier'
+      || this.instanceUtilities.isSchemaClass(inst, 'AbstractModifiedResidue', this.dataService),
+    full: dbId => this.dataService.getCachedInstance(dbId),
+  };
+  readonly newSection = new StagedSection(true, this.viewDeps);
+  readonly updatedSection = new StagedSection(false, this.viewDeps);
+  readonly deletedSection = new StagedSection(false, this.viewDeps);
+
   constructor(private router: Router,
     private route: ActivatedRoute,
     private store: Store,
@@ -81,8 +96,10 @@ export class UpdatedInstanceListComponent implements OnInit {
 
   ngOnInit(): void {
     let subscription = this.store.select(newInstances()).subscribe((instances) => {
-      if (instances !== undefined)
+      if (instances !== undefined) {
         this.newInstances = instances;
+        this.newSection.setInstances(instances);
+      }
     });
     this.subscriptions.push(subscription);
 
@@ -92,13 +109,16 @@ export class UpdatedInstanceListComponent implements OnInit {
         this.updatedInstances = instances.filter(
           inst => !this.deletedInstances.some(del => del.dbId === inst.dbId)
         );
+        this.updatedSection.setInstances(this.updatedInstances);
       }
     });
     this.subscriptions.push(subscription);
 
     subscription = this.store.select(deleteInstances()).subscribe((instances) => {
-      if (instances !== undefined)
+      if (instances !== undefined) {
         this.deletedInstances = instances;
+        this.deletedSection.setInstances(instances);
+      }
     });
     this.subscriptions.push(subscription);
 

@@ -10,7 +10,7 @@ import { VariantEwasDialogComponent, VariantEwasDialogResult } from './variant-e
 
 /**
  * Opens the deep-clone and variant curation dialogs. Each dialog closes with the instance to open
- * next (the root clone, the new set, the new EWAS, the top-level container clone), or nothing when
+ * next (the root clone, the new set, a new variant EWAS, the top-level container clone), or nothing when
  * cancelled.
  */
 @Injectable({
@@ -36,11 +36,10 @@ export class VariantCurationDialogService {
     }).afterClosed();
   }
 
-  openVariantEwas(wildType?: Instance): Observable<VariantEwasDialogResult | undefined> {
+  openVariantEwas(): Observable<VariantEwasDialogResult | undefined> {
     const ref: MatDialogRef<VariantEwasDialogComponent, VariantEwasDialogResult> = this.dialog.open(VariantEwasDialogComponent, {
       width: '900px',
       maxHeight: '95vh',
-      data: { wildType }
     });
     return ref.afterClosed();
   }
